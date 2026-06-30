@@ -1,0 +1,38 @@
+From 631fa929d39bb377f89b13bcdaa467e9deefe333 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Tue, 23 Aug 2011 14:22:34 +0000
+Subject: [PATCH] Version bump.
+
+---
+ src/core/nginx.h               | 4 ++--
+ src/http/modules/perl/nginx.pm | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/core/nginx.h b/src/core/nginx.h
+index 32b4a88cb5..3a809c4e93 100644
+--- a/src/core/nginx.h
++++ b/src/core/nginx.h
+@@ -8,8 +8,8 @@
+ #define _NGINX_H_INCLUDED_
+ 
+ 
+-#define nginx_version      1001001
+-#define NGINX_VERSION      "1.1.1"
++#define nginx_version      1001002
++#define NGINX_VERSION      "1.1.2"
+ #define NGINX_VER          "nginx/" NGINX_VERSION
+ 
+ #define NGINX_VAR          "NGINX"
+diff --git a/src/http/modules/perl/nginx.pm b/src/http/modules/perl/nginx.pm
+index 99c1d04c6d..39033a9f9a 100644
+--- a/src/http/modules/perl/nginx.pm
++++ b/src/http/modules/perl/nginx.pm
+@@ -48,7 +48,7 @@ our @EXPORT = qw(
+     HTTP_INSUFFICIENT_STORAGE
+ );
+ 
+-our $VERSION = '1.1.1';
++our $VERSION = '1.1.2';
+ 
+ require XSLoader;
+ XSLoader::load('nginx', $VERSION);

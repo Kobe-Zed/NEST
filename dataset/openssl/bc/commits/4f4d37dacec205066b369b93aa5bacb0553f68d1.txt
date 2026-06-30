@@ -1,0 +1,43 @@
+From 4f4d37dacec205066b369b93aa5bacb0553f68d1 Mon Sep 17 00:00:00 2001
+From: Rashmica Gupta <rashmica.g@gmail.com>
+Date: Tue, 7 May 2019 12:42:59 +1000
+Subject: [PATCH] crypto/ppccap.c: Fix which hwcap value used to check for
+ HWCAP_ARCH_3_00
+
+CLA: trivial
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8889)
+
+(cherry picked from commit 99592c73e7167990082626a46ea9286c152f85fd)
+---
+ crypto/ppccap.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/ppccap.c b/crypto/ppccap.c
+index afb9e31b00288..a59485207b167 100644
+--- a/crypto/ppccap.c
++++ b/crypto/ppccap.c
+@@ -314,6 +314,7 @@ void OPENSSL_cpuid_setup(void)
+ #ifdef OSSL_IMPLEMENT_GETAUXVAL
+     {
+         unsigned long hwcap = getauxval(HWCAP);
++        unsigned long hwcap2 = getauxval(HWCAP2);
+ 
+         if (hwcap & HWCAP_FPU) {
+             OPENSSL_ppccap_P |= PPC_FPU;
+@@ -332,11 +333,11 @@ void OPENSSL_cpuid_setup(void)
+         if (hwcap & HWCAP_ALTIVEC) {
+             OPENSSL_ppccap_P |= PPC_ALTIVEC;
+ 
+-            if ((hwcap & HWCAP_VSX) && (getauxval(HWCAP2) & HWCAP_VEC_CRYPTO))
++            if ((hwcap & HWCAP_VSX) && (hwcap2 & HWCAP_VEC_CRYPTO))
+                 OPENSSL_ppccap_P |= PPC_CRYPTO207;
+         }
+ 
+-        if (hwcap & HWCAP_ARCH_3_00) {
++        if (hwcap2 & HWCAP_ARCH_3_00) {
+             OPENSSL_ppccap_P |= PPC_MADD300;
+         }
+     }

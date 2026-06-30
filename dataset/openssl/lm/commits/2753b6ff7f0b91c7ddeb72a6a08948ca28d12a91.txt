@@ -1,0 +1,38 @@
+From 2753b6ff7f0b91c7ddeb72a6a08948ca28d12a91 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Wed, 8 Sep 2021 10:49:27 +0200
+Subject: [PATCH] VMS: Fix misspelt type
+
+'__int64', not 'int64_t'
+
+Ref: commit 2e5cdbc18a1a26bfc817070a52689886fa0669c2
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/16557)
+---
+ crypto/rand/rand_vms.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/rand/rand_vms.c b/crypto/rand/rand_vms.c
+index fe516c3ca56b5..4afc101295686 100644
+--- a/crypto/rand/rand_vms.c
++++ b/crypto/rand/rand_vms.c
+@@ -484,7 +484,7 @@ int rand_pool_add_nonce_data(RAND_POOL *pool)
+     struct {
+         pid_t pid;
+         CRYPTO_THREAD_ID tid;
+-        unsigned __int64_t time;
++        unsigned __int64 time;
+     } data = { 0 };
+ 
+     /*
+@@ -582,7 +582,7 @@ int rand_pool_add_additional_data(RAND_POOL *pool)
+ {
+     struct {
+         CRYPTO_THREAD_ID tid;
+-        unsigned __int64_t time;
++        unsigned __int64 time;
+     } data = { 0 };
+ 
+     /*

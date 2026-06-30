@@ -1,0 +1,22 @@
+From 7e8ee656a86e3e66fc7b1ff44c53d6451747bcc0 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Mon, 12 Sep 2011 13:06:22 +0000
+Subject: [PATCH] Fix of error message.
+
+---
+ src/http/modules/ngx_http_mp4_module.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/http/modules/ngx_http_mp4_module.c b/src/http/modules/ngx_http_mp4_module.c
+index ec4aee7465..4136da7957 100644
+--- a/src/http/modules/ngx_http_mp4_module.c
++++ b/src/http/modules/ngx_http_mp4_module.c
+@@ -2488,7 +2488,7 @@ ngx_http_mp4_update_stco_atom(ngx_http_mp4_file_t *mp4,
+ 
+     if (trak->start_chunk > trak->chunks) {
+         ngx_log_error(NGX_LOG_ERR, mp4->file.log, 0,
+-                      "start time is out mp4 stsc chunks in \"%\"",
++                      "start time is out mp4 stco chunks in \"%\"",
+                       mp4->file.name.data);
+         return NGX_ERROR;
+     }

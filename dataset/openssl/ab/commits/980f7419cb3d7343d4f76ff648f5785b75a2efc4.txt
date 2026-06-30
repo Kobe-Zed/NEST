@@ -1,0 +1,33 @@
+From 980f7419cb3d7343d4f76ff648f5785b75a2efc4 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Fri, 4 Jan 2019 10:24:19 +0000
+Subject: [PATCH] Fix no-cmac
+
+Reviewed-by: Tim Hudson <tjh@openssl.org>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7979)
+
+(cherry picked from commit 87bbbfb1e4fc2035e8f9ec1d6313a41c410a3218)
+---
+ test/recipes/90-test_gost.t | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/test/recipes/90-test_gost.t b/test/recipes/90-test_gost.t
+index c7bbb4edd8d42..0e33f5af6f799 100644
+--- a/test/recipes/90-test_gost.t
++++ b/test/recipes/90-test_gost.t
+@@ -12,11 +12,11 @@ use OpenSSL::Test qw/:DEFAULT srctop_file/;
+ setup("test_gost");
+ 
+ # The GOST ciphers are dynamically loaded via the GOST engine, so we must be
+-# able to support that. The engine also uses DSA and CMS symbols, so we skip
+-# this test on no-dsa or no-cms.
++# able to support that. The engine also uses DSA, CMS and CMAC symbols, so we
++# skip this test on no-dsa, no-cms or no-cmac.
+ plan skip_all => "GOST support is disabled in this OpenSSL build"
+     if disabled("gost") || disabled("engine") || disabled("dynamic-engine")
+-       || disabled("dsa") || disabled("cms");
++       || disabled("dsa") || disabled("cms") || disabled("cmac");
+ 
+ plan skip_all => "TLSv1.3 or TLSv1.2 are disabled in this OpenSSL build"
+     if disabled("tls1_3") || disabled("tls1_2");

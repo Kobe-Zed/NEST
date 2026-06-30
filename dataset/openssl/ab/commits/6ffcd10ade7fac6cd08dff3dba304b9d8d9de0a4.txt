@@ -1,0 +1,39 @@
+From 6ffcd10ade7fac6cd08dff3dba304b9d8d9de0a4 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Thu, 20 Dec 2018 10:17:38 +0100
+Subject: [PATCH] crypto/uid.c: use own macro as guard rather than AT_SECURE
+
+It turns out that AT_SECURE may be defined through other means than
+our inclusion of sys/auxv.h, so to be on the safe side, we define our
+own guard and use that to determine if getauxval() should be used or
+not.
+
+Fixes #7932
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/7933)
+
+(cherry picked from commit aefb980c45134d84f1757de1a9c61d699c8a7e33)
+---
+ crypto/uid.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/crypto/uid.c b/crypto/uid.c
+index f7ae2610b3607..e1c08a7f265b1 100644
+--- a/crypto/uid.c
++++ b/crypto/uid.c
+@@ -34,12 +34,13 @@ int OPENSSL_issetugid(void)
+ # if defined(__GLIBC__) && defined(__GLIBC_PREREQ)
+ #  if __GLIBC_PREREQ(2, 16)
+ #   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
+ #  endif
+ # endif
+ 
+ int OPENSSL_issetugid(void)
+ {
+-# ifdef AT_SECURE
++# ifdef OSSL_IMPLEMENT_GETAUXVAL
+     return getauxval(AT_SECURE) != 0;
+ # else
+     return getuid() != geteuid() || getgid() != getegid();

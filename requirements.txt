@@ -1,0 +1,2 @@
+# The offline implementation uses only the Python standard library.
+# Python 3.11+ is recommended.

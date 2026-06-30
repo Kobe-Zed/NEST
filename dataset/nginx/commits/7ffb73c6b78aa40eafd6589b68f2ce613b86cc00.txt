@@ -1,0 +1,45 @@
+From 7ffb73c6b78aa40eafd6589b68f2ce613b86cc00 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Wed, 14 Sep 2011 14:12:35 +0000
+Subject: [PATCH] Bugfix: open_file_cache did not update file info on retest.
+
+If file inode was not changed, cached file information was not updated
+on retest.  As a result stale information might be cached forever if file
+attributes was changed and/or file was extended.
+
+This fix also makes obsolete r4077 change of is_directio flag handling,
+since this flag is updated together with other file information.
+---
+ src/core/ngx_open_file_cache.c | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/src/core/ngx_open_file_cache.c b/src/core/ngx_open_file_cache.c
+index 1cce9e92b3..1306d14b03 100644
+--- a/src/core/ngx_open_file_cache.c
++++ b/src/core/ngx_open_file_cache.c
+@@ -284,15 +284,11 @@ ngx_open_cached_file(ngx_open_file_cache_t *cache, ngx_str_t *name,
+ 
+             if (of->uniq == file->uniq) {
+ 
+-                file->count++;
+-
+                 if (file->event) {
+                     file->use_event = 1;
+                 }
+ 
+-                of->is_directio = file->is_directio;
+-
+-                goto renew;
++                goto update;
+             }
+ 
+             /* file was changed */
+@@ -396,8 +392,6 @@ ngx_open_cached_file(ngx_open_file_cache_t *cache, ngx_str_t *name,
+         }
+     }
+ 
+-renew:
+-
+     file->created = now;
+ 
+ found:

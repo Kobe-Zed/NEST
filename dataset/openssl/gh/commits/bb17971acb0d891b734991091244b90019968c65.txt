@@ -1,0 +1,27 @@
+From bb17971acb0d891b734991091244b90019968c65 Mon Sep 17 00:00:00 2001
+From: Nicola Tuveri <nic.tuv@gmail.com>
+Date: Tue, 21 Apr 2020 18:34:17 +0300
+Subject: [PATCH] Fix typo from #10631
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Shane Lontis <shane.lontis@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/11595)
+
+(cherry picked from commit 4692e98bdbaebb6f078e89a75c54395839e68b24)
+---
+ crypto/ec/ec_key.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/crypto/ec/ec_key.c b/crypto/ec/ec_key.c
+index 90698b96641d3..261087ce23680 100644
+--- a/crypto/ec/ec_key.c
++++ b/crypto/ec/ec_key.c
+@@ -451,7 +451,7 @@ int EC_KEY_set_private_key(EC_KEY *key, const BIGNUM *priv_key)
+      * This is important also because `BN_dup()` (and `BN_copy()`) do not
+      * propagate the `BN_FLG_CONSTTIME` flag from the source `BIGNUM`, and
+      * this brings an extra risk of inadvertently losing the flag, even when
+-     * the called specifically set it.
++     * the caller specifically set it.
+      *
+      * The propagation has been turned on and off a few times in the past
+      * years because in some conditions has shown unintended consequences in

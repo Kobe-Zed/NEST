@@ -1,0 +1,23 @@
+From 99d42788b278f1db62854589e52e2a01ca3ee96a Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Tue, 23 Aug 2011 10:10:25 +0000
+Subject: [PATCH] Traling spaces removal in text CHANGES files.
+
+---
+ docs/xsls/changes.xsls | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/docs/xsls/changes.xsls b/docs/xsls/changes.xsls
+index c6c31f4281..f9c2efbf73 100644
+--- a/docs/xsls/changes.xsls
++++ b/docs/xsls/changes.xsls
+@@ -85,7 +85,8 @@ X:template wrap(text, prefix) {
+ 
+         !{$prefix}
+ 
+-        !{translate(substring($text, $offset, $length), '&#xA0;', ' ')}
++        !{normalize-space(translate(substring($text, $offset, $length),
++                                    '&#xA0;', ' '))}
+ 
+         X:text {&#10;}
+ 

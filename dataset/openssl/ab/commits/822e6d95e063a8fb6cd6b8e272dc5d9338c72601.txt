@@ -1,0 +1,44 @@
+From 822e6d95e063a8fb6cd6b8e272dc5d9338c72601 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Thu, 31 Jan 2019 13:42:46 +0100
+Subject: [PATCH] Better phrasing around 1.1.0
+
+Fixes #8129
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/8130)
+
+(cherry picked from commit 62b563b9df161a992fde18a0cb0d1a0969158412)
+---
+ INSTALL | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/INSTALL b/INSTALL
+index 3570dea422966..7fe55d428f2fc 100644
+--- a/INSTALL
++++ b/INSTALL
+@@ -964,10 +964,10 @@
+ 
+   *  COMPILING existing applications
+ 
+-     OpenSSL 1.1.0 hides a number of structures that were previously
+-     open.  This includes all internal libssl structures and a number
+-     of EVP types.  Accessor functions have been added to allow
+-     controlled access to the structures' data.
++     Starting with version 1.1.0, OpenSSL hides a number of structures
++     that were previously open.  This includes all internal libssl
++     structures and a number of EVP types.  Accessor functions have
++     been added to allow controlled access to the structures' data.
+ 
+      This means that some software needs to be rewritten to adapt to
+      the new ways of doing things.  This often amounts to allocating
+@@ -1070,7 +1070,7 @@
+ 
+  depend
+                 Rebuild the dependencies in the Makefiles. This is a legacy
+-                option that no longer needs to be used in OpenSSL 1.1.0.
++                option that no longer needs to be used since OpenSSL 1.1.0.
+ 
+  install
+                 Install all OpenSSL components.

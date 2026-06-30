@@ -1,0 +1,633 @@
+Patch 0:
+D1, apps/ciphers.c, 2, -,  * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A1, apps/ciphers.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D2, apps/dgst.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A3, apps/dgst.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D6, apps/s_client.c, 2, -,  * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A9, apps/s_client.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D12, apps/speed.c, 2, -,  * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A17, apps/speed.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D21, crypto/asn1/a_print.c, 2, -,  * Copyright 1995-2017 The OpenSSL Project Authors. All Rights Reserved., 0
+A33, crypto/asn1/a_print.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D28, crypto/bio/bss_dgram.c, 2, -,  * Copyright 2005-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A46, crypto/bio/bss_dgram.c, 2, +,  * Copyright 2005-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D29, crypto/bio/bss_mem.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A51, crypto/bio/bss_mem.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D31, crypto/cms/cms_env.c, 2, -,  * Copyright 2008-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A53, crypto/cms/cms_env.c, 2, +,  * Copyright 2008-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D32, crypto/dh/dh_ameth.c, 2, -,  * Copyright 2006-2016 The OpenSSL Project Authors. All Rights Reserved., 0
+A55, crypto/dh/dh_ameth.c, 2, +,  * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D37, crypto/ec/curve448/field.h, 2, -,  * Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A63, crypto/ec/curve448/field.h, 2, +,  * Copyright 2017-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D40, crypto/ec/ec_curve.c, 2, -,  * Copyright 2002-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A66, crypto/ec/ec_curve.c, 2, +,  * Copyright 2002-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D41, crypto/engine/eng_dyn.c, 2, -,  * Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved., 0
+A94, crypto/engine/eng_dyn.c, 2, +,  * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D43, crypto/engine/eng_lib.c, 2, -,  * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A98, crypto/engine/eng_lib.c, 2, +,  * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D44, crypto/engine/eng_list.c, 2, -,  * Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A101, crypto/engine/eng_list.c, 2, +,  * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D46, crypto/err/err.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A199, crypto/err/err.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D53, crypto/evp/p_lib.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A207, crypto/evp/p_lib.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D57, crypto/objects/o_names.c, 2, -,  * Copyright 1998-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A216, crypto/objects/o_names.c, 2, +,  * Copyright 1998-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D63, crypto/pem/pem_lib.c, 2, -,  * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A226, crypto/pem/pem_lib.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D78, crypto/rand/rand_vms.c, 2, -,  * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A241, crypto/rand/rand_vms.c, 2, +,  * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D108, crypto/x509/x_name.c, 2, -,  * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A282, crypto/x509/x_name.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D111, engines/e_afalg.c, 2, -,  * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A288, engines/e_afalg.c, 2, +,  * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D117, engines/e_dasync.c, 2, -,  * Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A291, engines/e_dasync.c, 2, +,  * Copyright 2015-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D121, include/crypto/rand.h, 2, -,  * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A317, include/crypto/rand.h, 2, +,  * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D122, include/openssl/ec.h, 2, -,  * Copyright 2002-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A328, include/openssl/ec.h, 2, +,  * Copyright 2002-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D136, ssl/s3_cbc.c, 2, -,  * Copyright 2012-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A344, ssl/s3_cbc.c, 2, +,  * Copyright 2012-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D138, ssl/ssl_asn1.c, 2, -,  * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A346, ssl/ssl_asn1.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D140, ssl/ssl_ciph.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A348, ssl/ssl_ciph.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D143, ssl/statem/extensions_cust.c, 2, -,  * Copyright 2014-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A357, ssl/statem/extensions_cust.c, 2, +,  * Copyright 2014-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+D149, ssl/statem/statem_lib.c, 2, -,  * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A364, ssl/statem/statem_lib.c, 2, +,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+
+Patch 1: Sec
+A2, apps/ciphers.c, 175, +,         ret = 0;, 1
+
+Patch 2: Sec
+D3, apps/dgst.c, 319, -,         if (!BIO_get_md_ctx(bmd, &mctx)) {, 2
+A4, apps/dgst.c, 319, +,         if (BIO_get_md_ctx(bmd, &mctx) <= 0) {, 2
+D4, apps/dgst.c, 348, -,         if (!BIO_get_md_ctx(bmd, &mctx)) {, 2
+A5, apps/dgst.c, 348, +,         if (BIO_get_md_ctx(bmd, &mctx) <= 0) {, 2
+
+Patch 3: Sec
+D5, apps/s_cb.c, 822, -,     *cookie_len = temp;, 3
+A6, apps/s_cb.c, 822, +,, 3
+A7, apps/s_cb.c, 823, +,     if (res != 0), 3
+A8, apps/s_cb.c, 824, +,         *cookie_len = temp;, 3
+
+Patch 4: Sec
+A10, apps/s_client.c, 3154, +,     OPENSSL_free(bindhost);, 4
+A11, apps/s_client.c, 3155, +,     OPENSSL_free(bindport);, 4
+
+Patch 5: Sec
+D7, apps/s_server.c, 137, -,     if (SSL_version(ssl) >= TLS1_3_VERSION) {, 5
+A12, apps/s_server.c, 137, +,     if (!SSL_is_dtls(ssl) && SSL_version(ssl) >= TLS1_3_VERSION) {, 5
+D8, apps/s_server.c, 139, -,          * This callback is designed for use in TLSv1.2. It is possible to use, 5
+D9, apps/s_server.c, 140, -,          * a single callback for all protocol versions - but it is preferred to, 5
+D10, apps/s_server.c, 141, -,          * use a dedicated callback for TLSv1.3. For TLSv1.3 we have, 5
+D11, apps/s_server.c, 142, -,          * psk_find_session_cb., 5
+A13, apps/s_server.c, 139, +,          * This callback is designed for use in (D)TLSv1.2 (or below). It is, 5
+A14, apps/s_server.c, 140, +,          * possible to use a single callback for all protocol versions - but it, 5
+A15, apps/s_server.c, 141, +,          * is preferred to use a dedicated callback for TLSv1.3. For TLSv1.3 we, 5
+A16, apps/s_server.c, 142, +,          * have psk_find_session_cb., 5
+
+Patch 6: Sec
+A18, apps/speed.c, 1593, +,             if (multi >= INT_MAX / (int)sizeof(int)) {, 6
+A19, apps/speed.c, 1594, +,                 BIO_printf(bio_err, "%s: multi argument too large\n", prog);, 6
+A20, apps/speed.c, 1595, +,                 return 0;, 6
+A21, apps/speed.c, 1596, +,             }, 6
+
+Patch 7: Sec
+D13, apps/speed.c, 3493, -,             free(fds);, 7
+A22, apps/speed.c, 3497, +,             OPENSSL_free(fds);, 7
+D14, apps/speed.c, 3606, -,     free(fds);, 7
+A23, apps/speed.c, 3610, +,     OPENSSL_free(fds);, 7
+
+Patch 8:
+A24, crypto/armcap.c, 109, +, # ifndef AT_HWCAP, 8
+A25, crypto/armcap.c, 110, +, #  define AT_HWCAP               16, 8
+A26, crypto/armcap.c, 111, +, # endif, 8
+D15, crypto/armcap.c, 110, -, #  define HWCAP                  16, 8
+D16, crypto/armcap.c, 111, -,                                   /* AT_HWCAP */, 8
+A30, crypto/armcap.c, 116, +, #  define HWCAP                  AT_HWCAP, 8
+D19, crypto/armcap.c, 121, -, #  define HWCAP                  16, 8
+D20, crypto/armcap.c, 122, -,                                   /* AT_HWCAP */, 8
+A32, crypto/armcap.c, 125, +, #  define HWCAP                  AT_HWCAP, 8
+
+Patch 9:
+A27, crypto/armcap.c, 112, +, # ifndef AT_HWCAP2, 9
+A28, crypto/armcap.c, 113, +, #  define AT_HWCAP2              26, 9
+A29, crypto/armcap.c, 114, +, # endif, 9
+D17, crypto/armcap.c, 114, -, #  define HWCAP_CE               26, 9
+D18, crypto/armcap.c, 115, -,                                   /* AT_HWCAP2 */, 9
+A31, crypto/armcap.c, 119, +, #  define HWCAP_CE               AT_HWCAP2, 9
+
+Patch 10: Sec
+D22, crypto/asn1/a_print.c, 21, -,     if (len <= 0), 10
+D23, crypto/asn1/a_print.c, 22, -,         len = -1;, 10
+D24, crypto/asn1/a_print.c, 26, -,     while ((*s) && (len-- != 0)) {, 10
+A34, crypto/asn1/a_print.c, 24, +,     if (len < 0), 10
+A35, crypto/asn1/a_print.c, 25, +,         len = strlen((const char *)s);, 10
+A36, crypto/asn1/a_print.c, 26, +,, 10
+A37, crypto/asn1/a_print.c, 27, +,     while (len-- > 0) {, 10
+
+Patch 13: Sec
+D25, crypto/asn1/asn1_lib.c, 297, -,         str->data = OPENSSL_realloc(c, len);, 13
+A38, crypto/asn1/asn1_lib.c, 297, +,         str->data = OPENSSL_realloc(c, len != 0 ? len : 1);, 13
+
+Patch 12:
+D26, crypto/asn1/asn1_lib.c, 310, -, #ifndef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION, 12
+A39, crypto/asn1/asn1_lib.c, 310, +, #ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION, 12
+A40, crypto/asn1/asn1_lib.c, 311, +,         /* Set the unused byte to something non NUL and printable. */, 12
+A41, crypto/asn1/asn1_lib.c, 312, +,         if (len == 0), 12
+A42, crypto/asn1/asn1_lib.c, 313, +,             str->data[len] = '~';, 12
+A43, crypto/asn1/asn1_lib.c, 314, +, #else, 12
+
+Patch 11: Sec
+D27, crypto/asn1/asn1_lib.c, 378, -,         i = memcmp(a->data, b->data, a->length);, 11
+A44, crypto/asn1/asn1_lib.c, 382, +,         if (a->length != 0), 11
+A45, crypto/asn1/asn1_lib.c, 383, +,             i = memcmp(a->data, b->data, a->length);, 11
+
+Patch 14:
+A47, crypto/bio/bss_dgram.c, 10, +, #ifndef _GNU_SOURCE, 14
+A48, crypto/bio/bss_dgram.c, 11, +, # define _GNU_SOURCE, 14
+A49, crypto/bio/bss_dgram.c, 12, +, #endif, 14
+A50, crypto/bio/bss_dgram.c, 13, +,, 14
+
+Patch 15:
+D30, crypto/bio/bss_mem.c, 283, -,             *pptr = (char *)&(bm->data[0]);, 15
+A52, crypto/bio/bss_mem.c, 283, +,             *pptr = (char *)bm->data;, 15
+
+Patch 16: Sec
+A54, crypto/cms/cms_env.c, 740, +,     OPENSSL_clear_free(ec->key, ec->keylen);, 16
+
+Patch 17:
+D33, crypto/dh/dh_ameth.c, 632, -,     if (!pk), 17
+D34, crypto/dh/dh_ameth.c, 633, -,         goto err;, 17
+D35, crypto/dh/dh_ameth.c, 634, -,     if (pk->type != EVP_PKEY_DHX), 17
+A56, crypto/dh/dh_ameth.c, 632, +,     if (pk == NULL || pk->type != EVP_PKEY_DHX), 17
+A57, crypto/dh/dh_ameth.c, 634, +,, 17
+
+Patch 18: Sec
+A58, crypto/dh/dh_ameth.c, 637, +,     if (dhpeer == NULL), 18
+A59, crypto/dh/dh_ameth.c, 638, +,         goto err;, 18
+A60, crypto/dh/dh_ameth.c, 639, +,, 18
+
+Patch 19:
+D36, crypto/dh/dh_ameth.c, 641, -,     if (!p || !plen), 19
+A61, crypto/dh/dh_ameth.c, 643, +,     if (p == NULL || plen == 0), 19
+A62, crypto/dh/dh_ameth.c, 660, +,, 19
+
+Patch 20:
+D38, crypto/ec/curve448/field.h, 65, -, void gf_serialize(uint8_t *serial, const gf x, int with_highbit);, 20
+A64, crypto/ec/curve448/field.h, 65, +, void gf_serialize(uint8_t serial[SER_BYTES], const gf x, int with_highbit);, 20
+
+Patch 21: Sec
+D39, crypto/ec/ec_asn1.c, 551, -,     if (EC_GROUP_get_asn1_flag(group)) {, 21
+A65, crypto/ec/ec_asn1.c, 551, +,     if (EC_GROUP_get_asn1_flag(group) == OPENSSL_EC_NAMED_CURVE) {, 21
+
+Patch 22: Sec
+A67, crypto/ec/ec_curve.c, 15, +, #include <openssl/objects.h>, 22
+A68, crypto/ec/ec_curve.c, 3101, +,, 22
+A69, crypto/ec/ec_curve.c, 3102, +,     if (EC_GROUP_get_asn1_flag(group) == OPENSSL_EC_NAMED_CURVE) {, 22
+A70, crypto/ec/ec_curve.c, 3103, +,         /*, 22
+A71, crypto/ec/ec_curve.c, 3104, +,          * Some curves don't have an associated OID: for those we should not, 22
+A72, crypto/ec/ec_curve.c, 3105, +,          * default to `OPENSSL_EC_NAMED_CURVE` encoding of parameters and, 22
+A73, crypto/ec/ec_curve.c, 3106, +,          * instead set the ASN1 flag to `OPENSSL_EC_EXPLICIT_CURVE`., 22
+A74, crypto/ec/ec_curve.c, 3107, +,          *, 22
+A75, crypto/ec/ec_curve.c, 3108, +,          * Note that `OPENSSL_EC_NAMED_CURVE` is set as the default ASN1 flag on, 22
+A76, crypto/ec/ec_curve.c, 3109, +,          * `EC_GROUP_new()`, when we don't have enough elements to determine if, 22
+A77, crypto/ec/ec_curve.c, 3110, +,          * an OID for the curve name actually exists., 22
+A78, crypto/ec/ec_curve.c, 3111, +,          * We could implement this check on `EC_GROUP_set_curve_name()` but, 22
+A79, crypto/ec/ec_curve.c, 3112, +,          * overloading the simple setter with this lookup could have a negative, 22
+A80, crypto/ec/ec_curve.c, 3113, +,          * performance impact and unexpected consequences., 22
+A81, crypto/ec/ec_curve.c, 3114, +,          */, 22
+A82, crypto/ec/ec_curve.c, 3115, +,         ASN1_OBJECT *asn1obj = OBJ_nid2obj(curve.nid);, 22
+A83, crypto/ec/ec_curve.c, 3116, +,, 22
+A84, crypto/ec/ec_curve.c, 3117, +,         if (asn1obj == NULL) {, 22
+A85, crypto/ec/ec_curve.c, 3118, +,             ECerr(EC_F_EC_GROUP_NEW_FROM_DATA, ERR_R_OBJ_LIB);, 22
+A86, crypto/ec/ec_curve.c, 3119, +,             goto err;, 22
+A87, crypto/ec/ec_curve.c, 3120, +,         }, 22
+A88, crypto/ec/ec_curve.c, 3121, +,         if (OBJ_length(asn1obj) == 0), 22
+A89, crypto/ec/ec_curve.c, 3122, +,             EC_GROUP_set_asn1_flag(group, OPENSSL_EC_EXPLICIT_CURVE);, 22
+A90, crypto/ec/ec_curve.c, 3123, +,, 22
+A91, crypto/ec/ec_curve.c, 3124, +,         ASN1_OBJECT_free(asn1obj);, 22
+A92, crypto/ec/ec_curve.c, 3125, +,     }, 22
+A93, crypto/ec/ec_curve.c, 3126, +,, 22
+
+Patch 23: Sec
+D42, crypto/engine/eng_dyn.c, 480, -,     if (!ctx->bind_engine(e, ctx->engine_id, &fns)) {, 23
+A95, crypto/engine/eng_dyn.c, 480, +,     if (!engine_add_dynamic_id(e, (ENGINE_DYNAMIC_ID)ctx->bind_engine, 1), 23
+A96, crypto/engine/eng_dyn.c, 481, +,             || !ctx->bind_engine(e, ctx->engine_id, &fns)) {, 23
+A97, crypto/engine/eng_dyn.c, 482, +,         engine_remove_dynamic_id(e, 1);, 23
+A99, crypto/engine/eng_lib.c, 70, +,     e->dynamic_id = NULL;, 23
+A100, crypto/engine/eng_lib.c, 96, +,     engine_remove_dynamic_id(e, not_locked);, 23
+A102, crypto/engine/eng_list.c, 27, +, /*, 23
+A103, crypto/engine/eng_list.c, 28, +,  * The linked list of currently loaded dynamic engines., 23
+A104, crypto/engine/eng_list.c, 29, +,  */, 23
+A105, crypto/engine/eng_list.c, 30, +, static ENGINE *engine_dyn_list_head = NULL;, 23
+A106, crypto/engine/eng_list.c, 31, +, static ENGINE *engine_dyn_list_tail = NULL;, 23
+A107, crypto/engine/eng_list.c, 32, +,, 23
+A108, crypto/engine/eng_list.c, 135, +, /* Add engine to dynamic engine list. */, 23
+A109, crypto/engine/eng_list.c, 136, +, int engine_add_dynamic_id(ENGINE *e, ENGINE_DYNAMIC_ID dynamic_id,, 23
+A110, crypto/engine/eng_list.c, 137, +,                           int not_locked), 23
+A111, crypto/engine/eng_list.c, 138, +, {, 23
+A112, crypto/engine/eng_list.c, 139, +,     int result = 0;, 23
+A113, crypto/engine/eng_list.c, 140, +,     ENGINE *iterator = NULL;, 23
+A114, crypto/engine/eng_list.c, 141, +,, 23
+A115, crypto/engine/eng_list.c, 142, +,     if (e == NULL), 23
+A116, crypto/engine/eng_list.c, 143, +,         return 0;, 23
+A117, crypto/engine/eng_list.c, 144, +,, 23
+A118, crypto/engine/eng_list.c, 145, +,     if (e->dynamic_id == NULL && dynamic_id == NULL), 23
+A119, crypto/engine/eng_list.c, 146, +,         return 0;, 23
+A120, crypto/engine/eng_list.c, 147, +,, 23
+A121, crypto/engine/eng_list.c, 148, +,     if (not_locked && !CRYPTO_THREAD_write_lock(global_engine_lock)), 23
+A122, crypto/engine/eng_list.c, 149, +,         return 0;, 23
+A123, crypto/engine/eng_list.c, 150, +,, 23
+A124, crypto/engine/eng_list.c, 151, +,     if (dynamic_id != NULL) {, 23
+A125, crypto/engine/eng_list.c, 152, +,         iterator = engine_dyn_list_head;, 23
+A126, crypto/engine/eng_list.c, 153, +,         while (iterator != NULL) {, 23
+A127, crypto/engine/eng_list.c, 154, +,             if (iterator->dynamic_id == dynamic_id), 23
+A128, crypto/engine/eng_list.c, 155, +,                 goto err;, 23
+A129, crypto/engine/eng_list.c, 156, +,             iterator = iterator->next;, 23
+A130, crypto/engine/eng_list.c, 157, +,         }, 23
+A131, crypto/engine/eng_list.c, 158, +,         if (e->dynamic_id != NULL), 23
+A132, crypto/engine/eng_list.c, 159, +,             goto err;, 23
+A133, crypto/engine/eng_list.c, 160, +,         e->dynamic_id = dynamic_id;, 23
+A134, crypto/engine/eng_list.c, 161, +,     }, 23
+A135, crypto/engine/eng_list.c, 162, +,, 23
+A136, crypto/engine/eng_list.c, 163, +,     if (engine_dyn_list_head == NULL) {, 23
+A137, crypto/engine/eng_list.c, 164, +,         /* We are adding to an empty list. */, 23
+A138, crypto/engine/eng_list.c, 165, +,         if (engine_dyn_list_tail != NULL), 23
+A139, crypto/engine/eng_list.c, 166, +,             goto err;, 23
+A140, crypto/engine/eng_list.c, 167, +,         engine_dyn_list_head = e;, 23
+A141, crypto/engine/eng_list.c, 168, +,         e->prev_dyn = NULL;, 23
+A142, crypto/engine/eng_list.c, 169, +,     } else {, 23
+A143, crypto/engine/eng_list.c, 170, +,         /* We are adding to the tail of an existing list. */, 23
+A144, crypto/engine/eng_list.c, 171, +,         if (engine_dyn_list_tail == NULL, 23
+A145, crypto/engine/eng_list.c, 172, +,             || engine_dyn_list_tail->next_dyn != NULL), 23
+A146, crypto/engine/eng_list.c, 173, +,             goto err;, 23
+A147, crypto/engine/eng_list.c, 174, +,         engine_dyn_list_tail->next_dyn = e;, 23
+A148, crypto/engine/eng_list.c, 175, +,         e->prev_dyn = engine_dyn_list_tail;, 23
+A149, crypto/engine/eng_list.c, 176, +,     }, 23
+A150, crypto/engine/eng_list.c, 177, +,, 23
+A151, crypto/engine/eng_list.c, 178, +,     engine_dyn_list_tail = e;, 23
+A152, crypto/engine/eng_list.c, 179, +,     e->next_dyn = NULL;, 23
+A153, crypto/engine/eng_list.c, 180, +,     result = 1;, 23
+A154, crypto/engine/eng_list.c, 181, +,, 23
+A155, crypto/engine/eng_list.c, 182, +,  err:, 23
+A156, crypto/engine/eng_list.c, 183, +,     if (not_locked), 23
+A157, crypto/engine/eng_list.c, 184, +,         CRYPTO_THREAD_unlock(global_engine_lock);, 23
+A158, crypto/engine/eng_list.c, 185, +,     return result;, 23
+A159, crypto/engine/eng_list.c, 186, +, }, 23
+A160, crypto/engine/eng_list.c, 187, +,, 23
+A161, crypto/engine/eng_list.c, 188, +, /* Remove engine from dynamic engine list. */, 23
+A162, crypto/engine/eng_list.c, 189, +, void engine_remove_dynamic_id(ENGINE *e, int not_locked), 23
+A163, crypto/engine/eng_list.c, 190, +, {, 23
+A164, crypto/engine/eng_list.c, 191, +,     if (e == NULL || e->dynamic_id == NULL), 23
+A165, crypto/engine/eng_list.c, 192, +,         return;, 23
+A166, crypto/engine/eng_list.c, 193, +,, 23
+A167, crypto/engine/eng_list.c, 194, +,     if (not_locked && !CRYPTO_THREAD_write_lock(global_engine_lock)), 23
+A168, crypto/engine/eng_list.c, 195, +,         return;, 23
+A169, crypto/engine/eng_list.c, 196, +,, 23
+A170, crypto/engine/eng_list.c, 197, +,     e->dynamic_id = NULL;, 23
+A171, crypto/engine/eng_list.c, 198, +,, 23
+A172, crypto/engine/eng_list.c, 199, +,     /* un-link e from the chain. */, 23
+A173, crypto/engine/eng_list.c, 200, +,     if (e->next_dyn != NULL), 23
+A174, crypto/engine/eng_list.c, 201, +,         e->next_dyn->prev_dyn = e->prev_dyn;, 23
+A175, crypto/engine/eng_list.c, 202, +,     if (e->prev_dyn != NULL), 23
+A176, crypto/engine/eng_list.c, 203, +,         e->prev_dyn->next_dyn = e->next_dyn;, 23
+A177, crypto/engine/eng_list.c, 204, +,     /* Correct our head/tail if necessary. */, 23
+A178, crypto/engine/eng_list.c, 205, +,     if (engine_dyn_list_head == e), 23
+A179, crypto/engine/eng_list.c, 206, +,         engine_dyn_list_head = e->next_dyn;, 23
+A180, crypto/engine/eng_list.c, 207, +,     if (engine_dyn_list_tail == e), 23
+A181, crypto/engine/eng_list.c, 208, +,         engine_dyn_list_tail = e->prev_dyn;, 23
+A182, crypto/engine/eng_list.c, 209, +,, 23
+A183, crypto/engine/eng_list.c, 210, +,     if (not_locked), 23
+A184, crypto/engine/eng_list.c, 211, +,         CRYPTO_THREAD_unlock(global_engine_lock);, 23
+A185, crypto/engine/eng_list.c, 212, +, }, 23
+A186, crypto/engine/eng_list.c, 213, +,, 23
+A187, crypto/engine/eng_list.c, 360, +,     dest->dynamic_id = src->dynamic_id;, 23
+A188, crypto/engine/eng_list.c, 361, +,     engine_add_dynamic_id(dest, NULL, 0);, 23
+D45, crypto/engine/eng_local.h, 2, -,  * Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved., 23
+A189, crypto/engine/eng_local.h, 2, +,  * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved., 23
+A190, crypto/engine/eng_local.h, 121, +, typedef void (*ENGINE_DYNAMIC_ID)(void);, 23
+A191, crypto/engine/eng_local.h, 122, +, int engine_add_dynamic_id(ENGINE *e, ENGINE_DYNAMIC_ID dynamic_id,, 23
+A192, crypto/engine/eng_local.h, 123, +,                           int not_locked);, 23
+A193, crypto/engine/eng_local.h, 124, +, void engine_remove_dynamic_id(ENGINE *e, int not_locked);, 23
+A194, crypto/engine/eng_local.h, 125, +,, 23
+A195, crypto/engine/eng_local.h, 170, +,     /* Used to maintain the linked-list of dynamic engines. */, 23
+A196, crypto/engine/eng_local.h, 171, +,     struct engine_st *prev_dyn;, 23
+A197, crypto/engine/eng_local.h, 172, +,     struct engine_st *next_dyn;, 23
+A198, crypto/engine/eng_local.h, 173, +,     ENGINE_DYNAMIC_ID dynamic_id;, 23
+
+Patch 24:
+A200, crypto/err/err.c, 132, +,     {ERR_R_PASSED_INVALID_ARGUMENT, "passed invalid argument"},, 24
+
+Patch 25: Sec
+D47, crypto/evp/evp_enc.c, 88, -,         if (ctx->cipher) {, 25
+A201, crypto/evp/evp_enc.c, 88, +,         if (ctx->cipher, 25
+A202, crypto/evp/evp_enc.c, 89, +, #ifndef OPENSSL_NO_ENGINE, 25
+A203, crypto/evp/evp_enc.c, 90, +,                 || ctx->engine, 25
+A204, crypto/evp/evp_enc.c, 91, +, #endif, 25
+A205, crypto/evp/evp_enc.c, 92, +,                 || ctx->cipher_data) {, 25
+
+Patch 26: Sec
+D48, crypto/evp/evp_enc.c, 108, -,                 /*, 26
+D49, crypto/evp/evp_enc.c, 109, -,                  * One positive side-effect of US's export control history,, 26
+D50, crypto/evp/evp_enc.c, 110, -,                  * is that we should at least be able to avoid using US, 26
+D51, crypto/evp/evp_enc.c, 111, -,                  * misspellings of "initialisation"?, 26
+D52, crypto/evp/evp_enc.c, 112, -,                  */, 26
+A206, crypto/evp/evp_enc.c, 112, +,                 ENGINE_finish(impl);, 26
+
+Patch 27: Sec
+D54, crypto/evp/p_lib.c, 215, -,         pkey->engine = e;, 27
+D55, crypto/evp/p_lib.c, 216, -,, 27
+A208, crypto/evp/p_lib.c, 217, +, # ifndef OPENSSL_NO_ENGINE, 27
+A209, crypto/evp/p_lib.c, 218, +,         if (eptr == NULL && e != NULL && !ENGINE_init(e)) {, 27
+A210, crypto/evp/p_lib.c, 219, +,             EVPerr(EVP_F_PKEY_SET_TYPE, EVP_R_INITIALIZATION_ERROR);, 27
+A211, crypto/evp/p_lib.c, 220, +,             return 0;, 27
+A212, crypto/evp/p_lib.c, 221, +,         }, 27
+A213, crypto/evp/p_lib.c, 222, +, # endif, 27
+A214, crypto/evp/p_lib.c, 223, +,         pkey->engine = e;, 27
+
+Patch 28:
+D56, crypto/evp/p_lib.c, 523, -,     if (pkey->type != EVP_PKEY_EC) {, 28
+A215, crypto/evp/p_lib.c, 528, +,     if (EVP_PKEY_base_id(pkey) != EVP_PKEY_EC) {, 28
+
+Patch 30: Sec
+D58, crypto/objects/o_names.c, 70, -,     names_lh = lh_OBJ_NAME_new(obj_name_hash, obj_name_cmp);, 30
+A217, crypto/objects/o_names.c, 70, +,     names_lh = NULL;, 30
+A218, crypto/objects/o_names.c, 72, +,     if (obj_lock != NULL), 30
+A219, crypto/objects/o_names.c, 73, +,         names_lh = lh_OBJ_NAME_new(obj_name_hash, obj_name_cmp);, 30
+A220, crypto/objects/o_names.c, 74, +,     if (names_lh == NULL) {, 30
+A221, crypto/objects/o_names.c, 75, +,         CRYPTO_THREAD_lock_free(obj_lock);, 30
+A222, crypto/objects/o_names.c, 76, +,         obj_lock = NULL;, 30
+A223, crypto/objects/o_names.c, 77, +,     }, 30
+
+Patch 29: Sec
+D59, crypto/objects/o_names.c, 220, -,     if (onp == NULL) {, 29
+D60, crypto/objects/o_names.c, 221, -,         /* ERROR */, 29
+D61, crypto/objects/o_names.c, 222, -,         goto unlock;, 29
+D62, crypto/objects/o_names.c, 223, -,     }, 29
+A224, crypto/objects/o_names.c, 226, +,     if (onp == NULL), 29
+A225, crypto/objects/o_names.c, 227, +,         return 0;, 29
+
+Patch 32: Sec
+D64, crypto/pem/pem_lib.c, 902, -,     EVP_ENCODE_CTX *ctx = EVP_ENCODE_CTX_new();, 32
+A227, crypto/pem/pem_lib.c, 902, +,     EVP_ENCODE_CTX *ctx = NULL;, 32
+D65, crypto/pem/pem_lib.c, 909, -,     if (ctx == NULL) {, 32
+D66, crypto/pem/pem_lib.c, 910, -,         PEMerr(PEM_F_PEM_READ_BIO_EX, ERR_R_MALLOC_FAILURE);, 32
+D67, crypto/pem/pem_lib.c, 911, -,         return 0;, 32
+D68, crypto/pem/pem_lib.c, 912, -,     }, 32
+D69, crypto/pem/pem_lib.c, 913, -,, 32
+D70, crypto/pem/pem_lib.c, 936, -,     EVP_DecodeInit(ctx);, 32
+A228, crypto/pem/pem_lib.c, 933, +,, 32
+A229, crypto/pem/pem_lib.c, 934, +,     /* There was no data in the PEM file */, 32
+A232, crypto/pem/pem_lib.c, 937, +,, 32
+A233, crypto/pem/pem_lib.c, 938, +,     ctx = EVP_ENCODE_CTX_new();, 32
+A234, crypto/pem/pem_lib.c, 939, +,     if (ctx == NULL) {, 32
+A235, crypto/pem/pem_lib.c, 940, +,         PEMerr(PEM_F_PEM_READ_BIO_EX, ERR_R_MALLOC_FAILURE);, 32
+A236, crypto/pem/pem_lib.c, 941, +,         goto end;, 32
+A237, crypto/pem/pem_lib.c, 942, +,     }, 32
+A238, crypto/pem/pem_lib.c, 943, +,, 32
+A239, crypto/pem/pem_lib.c, 944, +,     EVP_DecodeInit(ctx);, 32
+
+Patch 31:
+A230, crypto/pem/pem_lib.c, 935, +,     if (len == 0), 31
+A231, crypto/pem/pem_lib.c, 936, +,         goto end;, 31
+D71, crypto/pem/pem_lib.c, 949, -,     /* There was no data in the PEM file; avoid malloc(0). */, 31
+D72, crypto/pem/pem_lib.c, 950, -,     if (len == 0), 31
+D73, crypto/pem/pem_lib.c, 951, -,         goto end;, 31
+
+Patch 33:
+D74, crypto/rand/rand_unix.c, 37, -, #if defined(__APPLE__), 33
+D75, crypto/rand/rand_unix.c, 38, -, # include <CommonCrypto/CommonRandom.h>, 33
+D76, crypto/rand/rand_unix.c, 39, -, #endif, 33
+D77, crypto/rand/rand_unix.c, 384, -, #  elif defined(__APPLE__), 33
+A240, crypto/rand/rand_unix.c, 381, +, #  elif defined(OPENSSL_APPLE_CRYPTO_RANDOM), 33
+A318, include/crypto/rand.h, 23, +, # if defined(__APPLE__) && !defined(OPENSSL_NO_APPLE_CRYPTO_RANDOM), 33
+A319, include/crypto/rand.h, 24, +, #  include <Availability.h>, 33
+A320, include/crypto/rand.h, 25, +, #  if (defined(__MAC_OS_X_VERSION_MIN_REQUIRED) && __MAC_OS_X_VERSION_MIN_REQUIRED >= 101200) || \, 33
+A321, include/crypto/rand.h, 26, +,      (defined(__IPHONE_OS_VERSION_MIN_REQUIRED) && __IPHONE_OS_VERSION_MIN_REQUIRED >= 80000), 33
+A322, include/crypto/rand.h, 27, +, #   define OPENSSL_APPLE_CRYPTO_RANDOM 1, 33
+A323, include/crypto/rand.h, 28, +, #   include <CommonCrypto/CommonCryptoError.h>, 33
+A324, include/crypto/rand.h, 29, +, #   include <CommonCrypto/CommonRandom.h>, 33
+A325, include/crypto/rand.h, 30, +, #  endif, 33
+A326, include/crypto/rand.h, 31, +, # endif, 33
+A327, include/crypto/rand.h, 32, +,, 33
+
+Patch 34:
+D79, crypto/rand/rand_vms.c, 487, -,         uint64_t time;, 34
+A242, crypto/rand/rand_vms.c, 487, +,         unsigned __int64 time;, 34
+D80, crypto/rand/rand_vms.c, 585, -,         uint64_t time;, 34
+A243, crypto/rand/rand_vms.c, 585, +,         unsigned __int64 time;, 34
+
+Patch 35: Sec
+A244, crypto/ts/ts_verify_ctx.c, 73, +,     OPENSSL_free(ctx->imprint);, 35
+
+Patch 36:
+D81, crypto/uid.c, 20, -, #elif defined(__OpenBSD__) || (defined(__FreeBSD__) && __FreeBSD__ > 2) || defined(__DragonFly__), 36
+A245, crypto/uid.c, 20, +, #elif defined(__OpenBSD__) || (defined(__FreeBSD__) && __FreeBSD__ > 2) || defined(__DragonFly__) || (defined(__GLIBC__) && defined(__FreeBSD_kernel__)), 36
+
+Patch 37:
+A246, crypto/x509/x509_vfy.c, 2927, +, static int augment_stack(STACK_OF(X509) *src, STACK_OF(X509) **dstPtr), 37
+A247, crypto/x509/x509_vfy.c, 2928, +, {, 37
+A248, crypto/x509/x509_vfy.c, 2929, +,     if (src) {, 37
+A249, crypto/x509/x509_vfy.c, 2930, +,         STACK_OF(X509) *dst;, 37
+A250, crypto/x509/x509_vfy.c, 2931, +,         int i;, 37
+A251, crypto/x509/x509_vfy.c, 2932, +,, 37
+A252, crypto/x509/x509_vfy.c, 2933, +,         if (*dstPtr == NULL), 37
+A253, crypto/x509/x509_vfy.c, 2934, +,             return ((*dstPtr = sk_X509_dup(src)) != NULL);, 37
+A254, crypto/x509/x509_vfy.c, 2935, +,, 37
+A255, crypto/x509/x509_vfy.c, 2936, +,         for (dst = *dstPtr, i = 0; i < sk_X509_num(src); ++i) {, 37
+A256, crypto/x509/x509_vfy.c, 2937, +,             if (!sk_X509_push(dst, sk_X509_value(src, i))) {, 37
+A257, crypto/x509/x509_vfy.c, 2938, +,                 sk_X509_free(dst);, 37
+A258, crypto/x509/x509_vfy.c, 2939, +,                 *dstPtr = NULL;, 37
+A259, crypto/x509/x509_vfy.c, 2940, +,                 return 0;, 37
+A260, crypto/x509/x509_vfy.c, 2941, +,             }, 37
+A261, crypto/x509/x509_vfy.c, 2942, +,         }, 37
+A262, crypto/x509/x509_vfy.c, 2943, +,     }, 37
+A263, crypto/x509/x509_vfy.c, 2944, +,     return 1;, 37
+A264, crypto/x509/x509_vfy.c, 2945, +, }, 37
+A265, crypto/x509/x509_vfy.c, 2946, +,, 37
+D82, crypto/x509/x509_vfy.c, 2970, -,      * Shallow-copy the stack of untrusted certificates (with TLS, this is, 37
+D83, crypto/x509/x509_vfy.c, 2971, -,      * typically the content of the peer's certificate message) so can make, 37
+D84, crypto/x509/x509_vfy.c, 2972, -,      * multiple passes over it, while free to remove elements as we go., 37
+D85, crypto/x509/x509_vfy.c, 2973, -,      */, 37
+D86, crypto/x509/x509_vfy.c, 2974, -,     if (ctx->untrusted && (sktmp = sk_X509_dup(ctx->untrusted)) == NULL) {, 37
+D87, crypto/x509/x509_vfy.c, 2975, -,         X509err(X509_F_BUILD_CHAIN, ERR_R_MALLOC_FAILURE);, 37
+D88, crypto/x509/x509_vfy.c, 2976, -,         ctx->error = X509_V_ERR_OUT_OF_MEM;, 37
+D89, crypto/x509/x509_vfy.c, 2977, -,         return 0;, 37
+D90, crypto/x509/x509_vfy.c, 2978, -,     }, 37
+D91, crypto/x509/x509_vfy.c, 2979, -,, 37
+D92, crypto/x509/x509_vfy.c, 2980, -,     /*, 37
+D93, crypto/x509/x509_vfy.c, 2981, -,      * If we got any "DANE-TA(2) Cert(0) Full(0)" trust-anchors from DNS, add, 37
+A266, crypto/x509/x509_vfy.c, 2990, +,      * If we got any "Cert(0) Full(0)" issuer certificates from DNS, *prepend*, 37
+D94, crypto/x509/x509_vfy.c, 2990, -,     if (DANETLS_ENABLED(dane) && dane->certs != NULL) {, 37
+D95, crypto/x509/x509_vfy.c, 2991, -,         if (sktmp == NULL && (sktmp = sk_X509_new_null()) == NULL) {, 37
+D96, crypto/x509/x509_vfy.c, 2992, -,             X509err(X509_F_BUILD_CHAIN, ERR_R_MALLOC_FAILURE);, 37
+D97, crypto/x509/x509_vfy.c, 2993, -,             ctx->error = X509_V_ERR_OUT_OF_MEM;, 37
+D98, crypto/x509/x509_vfy.c, 2994, -,             return 0;, 37
+D99, crypto/x509/x509_vfy.c, 2995, -,         }, 37
+D100, crypto/x509/x509_vfy.c, 2996, -,         for (i = 0; i < sk_X509_num(dane->certs); ++i) {, 37
+D101, crypto/x509/x509_vfy.c, 2997, -,             if (!sk_X509_push(sktmp, sk_X509_value(dane->certs, i))) {, 37
+D102, crypto/x509/x509_vfy.c, 2998, -,                 sk_X509_free(sktmp);, 37
+D103, crypto/x509/x509_vfy.c, 2999, -,                 X509err(X509_F_BUILD_CHAIN, ERR_R_MALLOC_FAILURE);, 37
+D104, crypto/x509/x509_vfy.c, 3000, -,                 ctx->error = X509_V_ERR_OUT_OF_MEM;, 37
+D105, crypto/x509/x509_vfy.c, 3001, -,                 return 0;, 37
+D106, crypto/x509/x509_vfy.c, 3002, -,             }, 37
+D107, crypto/x509/x509_vfy.c, 3003, -,         }, 37
+A267, crypto/x509/x509_vfy.c, 2999, +,     if (DANETLS_ENABLED(dane) && !augment_stack(dane->certs, &sktmp)) {, 37
+A268, crypto/x509/x509_vfy.c, 3000, +,         X509err(X509_F_BUILD_CHAIN, ERR_R_MALLOC_FAILURE);, 37
+A269, crypto/x509/x509_vfy.c, 3001, +,         ctx->error = X509_V_ERR_OUT_OF_MEM;, 37
+A270, crypto/x509/x509_vfy.c, 3002, +,         return 0;, 37
+A271, crypto/x509/x509_vfy.c, 3003, +,     }, 37
+A272, crypto/x509/x509_vfy.c, 3004, +,, 37
+A273, crypto/x509/x509_vfy.c, 3005, +,     /*, 37
+A274, crypto/x509/x509_vfy.c, 3006, +,      * Shallow-copy the stack of untrusted certificates (with TLS, this is, 37
+A275, crypto/x509/x509_vfy.c, 3007, +,      * typically the content of the peer's certificate message) so can make, 37
+A276, crypto/x509/x509_vfy.c, 3008, +,      * multiple passes over it, while free to remove elements as we go., 37
+A277, crypto/x509/x509_vfy.c, 3009, +,      */, 37
+A278, crypto/x509/x509_vfy.c, 3010, +,     if (!augment_stack(ctx->untrusted, &sktmp)) {, 37
+A279, crypto/x509/x509_vfy.c, 3011, +,         X509err(X509_F_BUILD_CHAIN, ERR_R_MALLOC_FAILURE);, 37
+A280, crypto/x509/x509_vfy.c, 3012, +,         ctx->error = X509_V_ERR_OUT_OF_MEM;, 37
+A281, crypto/x509/x509_vfy.c, 3013, +,         return 0;, 37
+
+Patch 38: Sec
+D109, crypto/x509/x_name.c, 220, -,         if (ret < 0), 38
+D110, crypto/x509/x_name.c, 221, -,             return ret;, 38
+A283, crypto/x509/x_name.c, 220, +,         if (!ret), 38
+A284, crypto/x509/x_name.c, 221, +,             return -1;, 38
+
+Patch 39: Sec
+A285, crypto/x509v3/v3_ncons.c, 605, +,             if (memchr(baseptr, 0, baseat - baseptr) ||, 39
+A286, crypto/x509v3/v3_ncons.c, 606, +,                 memchr(emlptr, 0, emlat - emlptr)), 39
+A287, crypto/x509v3/v3_ncons.c, 607, +,                 return X509_V_ERR_UNSUPPORTED_NAME_SYNTAX;, 39
+
+Patch 40:
+D112, engines/e_afalg.c, 627, -,     if (actx == NULL || actx->init_done != MAGIC_INIT_NUM) {, 40
+D113, engines/e_afalg.c, 628, -,         ALG_WARN("%s afalg ctx passed\n",, 40
+D114, engines/e_afalg.c, 629, -,                  ctx == NULL ? "NULL" : "Uninitialised");, 40
+D115, engines/e_afalg.c, 630, -,         return 0;, 40
+D116, engines/e_afalg.c, 631, -,     }, 40
+A289, engines/e_afalg.c, 627, +,     if (actx == NULL || actx->init_done != MAGIC_INIT_NUM), 40
+A290, engines/e_afalg.c, 628, +,         return 1;, 40
+
+Patch 44:
+D118, engines/e_dasync.c, 185, -,     NID_aes_128_cbc,, 44
+A292, engines/e_dasync.c, 186, +,     NID_aes_128_cbc,, 44
+
+Patch 45:
+D119, engines/e_dasync.c, 247, -,                                           | EVP_CIPH_FLAG_PIPELINE), 45
+A293, engines/e_dasync.c, 247, +,                                           | EVP_CIPH_FLAG_PIPELINE, 45
+A294, engines/e_dasync.c, 248, +,                                           | EVP_CIPH_CUSTOM_COPY), 45
+D120, engines/e_dasync.c, 272, -,                                           | EVP_CIPH_FLAG_PIPELINE), 45
+A296, engines/e_dasync.c, 274, +,                                           | EVP_CIPH_FLAG_PIPELINE, 45
+A297, engines/e_dasync.c, 275, +,                                           | EVP_CIPH_CUSTOM_COPY), 45
+
+Patch 43: Sec
+A295, engines/e_dasync.c, 268, +,             || EVP_aes_128_cbc_hmac_sha1() == NULL, 43
+
+Patch 42: Sec
+A298, engines/e_dasync.c, 377, +,         if (dasync_aes_128_cbc_hmac_sha1() == NULL) {, 42
+A299, engines/e_dasync.c, 378, +,             *nids = dasync_cipher_nids + 1;, 42
+A300, engines/e_dasync.c, 379, +,             return 1;, 42
+A301, engines/e_dasync.c, 380, +,         }, 42
+
+Patch 41:
+A302, engines/e_dasync.c, 634, +,         case EVP_CTRL_COPY:, 41
+A303, engines/e_dasync.c, 635, +,         {, 41
+A304, engines/e_dasync.c, 636, +,             const EVP_CIPHER *cipher = aeadcapable, 41
+A305, engines/e_dasync.c, 637, +,                                        ? EVP_aes_128_cbc_hmac_sha1(), 41
+A306, engines/e_dasync.c, 638, +,                                        : EVP_aes_128_cbc();, 41
+A307, engines/e_dasync.c, 639, +,             size_t data_size = EVP_CIPHER_impl_ctx_size(cipher);, 41
+A308, engines/e_dasync.c, 640, +,             void *cipher_data = OPENSSL_malloc(data_size);, 41
+A309, engines/e_dasync.c, 641, +,, 41
+A310, engines/e_dasync.c, 642, +,             if (cipher_data == NULL), 41
+A311, engines/e_dasync.c, 643, +,                 return 0;, 41
+A312, engines/e_dasync.c, 644, +,             memcpy(cipher_data, pipe_ctx->inner_cipher_data, data_size);, 41
+A313, engines/e_dasync.c, 645, +,             pipe_ctx->inner_cipher_data = cipher_data;, 41
+A314, engines/e_dasync.c, 646, +,             return 1;, 41
+A315, engines/e_dasync.c, 647, +,         }, 41
+A316, engines/e_dasync.c, 648, +,, 41
+
+Patch 46:
+D123, include/openssl/ec.h, 796, -, # define d2i_ECPKParameters_bio(bp,x) ASN1_d2i_bio_of(EC_GROUP,NULL,d2i_ECPKParameters,bp,x), 46
+D124, include/openssl/ec.h, 797, -, # define i2d_ECPKParameters_bio(bp,x) ASN1_i2d_bio_of_const(EC_GROUP,i2d_ECPKParameters,bp,x), 46
+D125, include/openssl/ec.h, 798, -, # define d2i_ECPKParameters_fp(fp,x) (EC_GROUP *)ASN1_d2i_fp(NULL, \, 46
+D126, include/openssl/ec.h, 799, -,                 (char *(*)())d2i_ECPKParameters,(fp),(unsigned char **)(x)), 46
+D127, include/openssl/ec.h, 800, -, # define i2d_ECPKParameters_fp(fp,x) ASN1_i2d_fp(i2d_ECPKParameters,(fp), \, 46
+D128, include/openssl/ec.h, 801, -,                 (unsigned char *)(x)), 46
+A329, include/openssl/ec.h, 796, +, # define d2i_ECPKParameters_bio(bp,x) \, 46
+A330, include/openssl/ec.h, 797, +,     ASN1_d2i_bio_of(EC_GROUP, NULL, d2i_ECPKParameters, bp, x), 46
+A331, include/openssl/ec.h, 798, +, # define i2d_ECPKParameters_bio(bp,x) \, 46
+A332, include/openssl/ec.h, 799, +,     ASN1_i2d_bio_of_const(EC_GROUP, i2d_ECPKParameters, bp, x), 46
+A333, include/openssl/ec.h, 800, +, # define d2i_ECPKParameters_fp(fp,x) \, 46
+A334, include/openssl/ec.h, 801, +,     (EC_GROUP *)ASN1_d2i_fp(NULL, (d2i_of_void *)d2i_ECPKParameters, (fp), \, 46
+A335, include/openssl/ec.h, 802, +,                             (void **)(x)), 46
+A336, include/openssl/ec.h, 803, +, # define i2d_ECPKParameters_fp(fp,x) \, 46
+A337, include/openssl/ec.h, 804, +,     ASN1_i2d_fp((i2d_of_void *)i2d_ECPKParameters, (fp), (void *)(x)), 46
+
+Patch 47:
+D129, include/openssl/opensslv.h, 42, -, # define OPENSSL_VERSION_NUMBER  0x101010cfL, 47
+D130, include/openssl/opensslv.h, 43, -, # define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1l  24 Aug 2021", 47
+A338, include/openssl/opensslv.h, 42, +, # define OPENSSL_VERSION_NUMBER  0x101010dfL, 47
+A339, include/openssl/opensslv.h, 43, +, # define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1m  14 Dec 2021", 47
+
+Patch 48:
+D131, ssl/bio_ssl.c, 79, -,     if (bs->ssl != NULL), 48
+D132, ssl/bio_ssl.c, 80, -,         SSL_shutdown(bs->ssl);, 48
+A340, ssl/bio_ssl.c, 80, +,         if (bs->ssl != NULL), 48
+A341, ssl/bio_ssl.c, 81, +,             SSL_shutdown(bs->ssl);, 48
+
+Patch 49:
+D133, ssl/bio_ssl.c, 84, -,         /* Clear all flags */, 49
+D134, ssl/bio_ssl.c, 85, -,         BIO_clear_flags(a, ~0);, 49
+A342, ssl/bio_ssl.c, 84, +,         BIO_clear_flags(a, ~0); /* Clear all flags */, 49
+
+Patch 50: Sec
+D135, ssl/record/ssl3_record.c, 1042, -,                     unsigned char dtlsseq[9], *p = dtlsseq;, 50
+A343, ssl/record/ssl3_record.c, 1042, +,                     unsigned char dtlsseq[8], *p = dtlsseq;, 50
+
+Patch 51: Sec
+D137, ssl/s3_cbc.c, 131, -,                            const unsigned char header[13],, 51
+A345, ssl/s3_cbc.c, 131, +,                            const unsigned char *header,, 51
+D141, ssl/ssl_local.h, 2625, -,                                   const unsigned char header[13],, 51
+A352, ssl/ssl_local.h, 2625, +,                                   const unsigned char *header,, 51
+
+Patch 52: Sec
+D139, ssl/ssl_asn1.c, 228, -,     if (src == NULL) {, 52
+A347, ssl/ssl_asn1.c, 228, +,     if (src == NULL || src->length == 0) {, 52
+
+Patch 53: Sec
+A349, ssl/ssl_ciph.c, 1604, +,             OPENSSL_free(co_list);, 53
+
+Patch 54:
+A350, ssl/ssl_lib.c, 1687, +,, 54
+A351, ssl/ssl_lib.c, 1688, +,     s->rwstate = SSL_NOTHING;, 54
+
+Patch 55:
+D142, ssl/statem/extensions_clnt.c, 1744, -,             && s->s3->tmp.new_cipher->algorithm_enc != SSL_RC4), 55
+A353, ssl/statem/extensions_clnt.c, 1744, +,             && s->s3->tmp.new_cipher->algorithm_enc != SSL_RC4, 55
+A354, ssl/statem/extensions_clnt.c, 1745, +,             && s->s3->tmp.new_cipher->algorithm_enc != SSL_eGOST2814789CNT, 55
+A355, ssl/statem/extensions_clnt.c, 1746, +,             && s->s3->tmp.new_cipher->algorithm_enc != SSL_eGOST2814789CNT12), 55
+
+Patch 56: Sec
+A356, ssl/statem/extensions_clnt.c, 1877, +,         EVP_PKEY_free(skey);, 56
+
+Patch 57: Sec
+D144, ssl/statem/extensions_cust.c, 149, -,      * Extensions received in the ClientHello are marked with the, 57
+D145, ssl/statem/extensions_cust.c, 150, -,      * SSL_EXT_FLAG_RECEIVED. This is so we know to add the equivalent, 57
+D146, ssl/statem/extensions_cust.c, 151, -,      * extensions in the ServerHello/EncryptedExtensions message, 57
+A358, ssl/statem/extensions_cust.c, 149, +,      * Extensions received in the ClientHello or CertificateRequest are marked, 57
+A359, ssl/statem/extensions_cust.c, 150, +,      * with the SSL_EXT_FLAG_RECEIVED. This is so we know to add the equivalent, 57
+A360, ssl/statem/extensions_cust.c, 151, +,      * extensions in the response messages, 57
+D147, ssl/statem/extensions_cust.c, 153, -,     if ((context & SSL_EXT_CLIENT_HELLO) != 0), 57
+A361, ssl/statem/extensions_cust.c, 153, +,     if ((context & (SSL_EXT_CLIENT_HELLO | SSL_EXT_TLS1_3_CERTIFICATE_REQUEST)), 57
+A362, ssl/statem/extensions_cust.c, 154, +,             != 0), 57
+D148, ssl/statem/extensions_cust.c, 195, -,             /* Only send extensions present in ClientHello. */, 57
+A363, ssl/statem/extensions_cust.c, 196, +,             /* Only send extensions present in ClientHello/CertificateRequest */, 57
+
+Patch 58: Sec
+A365, ssl/statem/statem_lib.c, 2413, +,             EVP_MD_CTX_free(s->pha_dgst);, 58
+A366, ssl/statem/statem_lib.c, 2414, +,             s->pha_dgst = NULL;, 58
+

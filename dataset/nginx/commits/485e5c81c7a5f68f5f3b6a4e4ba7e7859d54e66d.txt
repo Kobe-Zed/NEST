@@ -1,0 +1,22 @@
+From 485e5c81c7a5f68f5f3b6a4e4ba7e7859d54e66d Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Tue, 23 Aug 2011 13:39:22 +0000
+Subject: [PATCH] Restore the lost negation.
+
+---
+ docs/xml/nginx/changes.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/docs/xml/nginx/changes.xml b/docs/xml/nginx/changes.xml
+index a9e385730c..523dd166e8 100644
+--- a/docs/xml/nginx/changes.xml
++++ b/docs/xml/nginx/changes.xml
+@@ -115,7 +115,7 @@ nginx hogged CPU if all servers in an upstream were marked as "down".
+ <change type="bugfix">
+ <para lang="ru">
+ при переконфигурации мог произойти segmentation fault,
+-если в предыдущей конфигурации был определён, но использовался
++если в предыдущей конфигурации был определён, но не использовался
+ ssl_session_cache.
+ </para>
+ <para lang="en">

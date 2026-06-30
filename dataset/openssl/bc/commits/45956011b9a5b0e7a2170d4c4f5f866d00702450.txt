@@ -1,0 +1,27 @@
+From 45956011b9a5b0e7a2170d4c4f5f866d00702450 Mon Sep 17 00:00:00 2001
+From: Nicola Tuveri <nic.tuv@gmail.com>
+Date: Wed, 13 Mar 2019 11:38:40 +0200
+Subject: [PATCH] Fix memory leak in ectest
+
+Fixes #8462
+
+(cherry picked from commit 81d61a62faa809e6c51f5fc2b86fb0d31146fd5e)
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8466)
+---
+ test/ectest.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/test/ectest.c b/test/ectest.c
+index afe861598978f..9cd8409aed011 100644
+--- a/test/ectest.c
++++ b/test/ectest.c
+@@ -1466,6 +1466,7 @@ static int underflow_test(void)
+     BN_CTX_end(ctx);
+     EC_POINT_free(P);
+     EC_POINT_free(Q);
++    EC_POINT_free(R);
+     EC_GROUP_free(grp);
+     BN_CTX_free(ctx);
+ 

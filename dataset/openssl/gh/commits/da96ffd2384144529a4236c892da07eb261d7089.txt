@@ -1,0 +1,38 @@
+From da96ffd2384144529a4236c892da07eb261d7089 Mon Sep 17 00:00:00 2001
+From: Maxim Zakharov <5158255+Maxime2@users.noreply.github.com>
+Date: Fri, 8 May 2020 14:58:10 +1000
+Subject: [PATCH] TTY_get() in crypto/ui/ui_openssl.c open_console() can also
+ return errno 1 (EPERM, Linux)
+
+Signed-off-by: Maxim Zakharov <5158255+Maxime2@users.noreply.github.com>
+
+Reviewed-by: Tomas Mraz <tmraz@fedoraproject.org>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/11767)
+
+(cherry picked from commit 082394839ea32386abc7ee33aaa9da864287064c)
+---
+ crypto/ui/ui_openssl.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/crypto/ui/ui_openssl.c b/crypto/ui/ui_openssl.c
+index 168de4630dcc0..6830bd25c2d7d 100644
+--- a/crypto/ui/ui_openssl.c
++++ b/crypto/ui/ui_openssl.c
+@@ -439,6 +439,16 @@ static int open_console(UI *ui)
+             is_a_tty = 0;
+         else
+ #  endif
++#  ifdef EPERM
++            /*
++             * Linux can return EPERM (Operation not permitted),
++             * e.g. if a daemon executes openssl via fork()+execve()
++             * This should be ok
++             */
++        if (errno == EPERM)
++            is_a_tty = 0;
++        else
++#  endif
+ #  ifdef ENODEV
+             /*
+              * MacOS X returns ENODEV (Operation not supported by device),

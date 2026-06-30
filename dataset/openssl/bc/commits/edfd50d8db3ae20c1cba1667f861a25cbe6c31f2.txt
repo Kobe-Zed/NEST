@@ -1,0 +1,69 @@
+From edfd50d8db3ae20c1cba1667f861a25cbe6c31f2 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Wed, 27 Mar 2019 11:16:44 +0000
+Subject: [PATCH] Make OCSP_id_cmp and OCSP_id_issuer_cmp accept const params
+
+Fixes #8589
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8597)
+
+(cherry picked from commit cc6d92619fc3678817b2e09894683b40860563a7)
+---
+ crypto/ocsp/ocsp_lib.c       | 4 ++--
+ doc/man3/OCSP_cert_to_id.pod | 4 ++--
+ include/openssl/ocsp.h       | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/crypto/ocsp/ocsp_lib.c b/crypto/ocsp/ocsp_lib.c
+index 8edd70ac8dd5c..1ee97726c2dfe 100644
+--- a/crypto/ocsp/ocsp_lib.c
++++ b/crypto/ocsp/ocsp_lib.c
+@@ -88,7 +88,7 @@ OCSP_CERTID *OCSP_cert_id_new(const EVP_MD *dgst,
+     return NULL;
+ }
+ 
+-int OCSP_id_issuer_cmp(OCSP_CERTID *a, OCSP_CERTID *b)
++int OCSP_id_issuer_cmp(const OCSP_CERTID *a, const OCSP_CERTID *b)
+ {
+     int ret;
+     ret = OBJ_cmp(a->hashAlgorithm.algorithm, b->hashAlgorithm.algorithm);
+@@ -100,7 +100,7 @@ int OCSP_id_issuer_cmp(OCSP_CERTID *a, OCSP_CERTID *b)
+     return ASN1_OCTET_STRING_cmp(&a->issuerKeyHash, &b->issuerKeyHash);
+ }
+ 
+-int OCSP_id_cmp(OCSP_CERTID *a, OCSP_CERTID *b)
++int OCSP_id_cmp(const OCSP_CERTID *a, const OCSP_CERTID *b)
+ {
+     int ret;
+     ret = OCSP_id_issuer_cmp(a, b);
+diff --git a/doc/man3/OCSP_cert_to_id.pod b/doc/man3/OCSP_cert_to_id.pod
+index f1a4b1512b646..35943ed2c4933 100644
+--- a/doc/man3/OCSP_cert_to_id.pod
++++ b/doc/man3/OCSP_cert_to_id.pod
+@@ -19,8 +19,8 @@ OCSP_id_cmp, OCSP_id_get0_info - OCSP certificate ID utility functions
+ 
+  void OCSP_CERTID_free(OCSP_CERTID *id);
+ 
+- int OCSP_id_issuer_cmp(OCSP_CERTID *a, OCSP_CERTID *b);
+- int OCSP_id_cmp(OCSP_CERTID *a, OCSP_CERTID *b);
++ int OCSP_id_issuer_cmp(const OCSP_CERTID *a, const OCSP_CERTID *b);
++ int OCSP_id_cmp(const OCSP_CERTID *a, const OCSP_CERTID *b);
+ 
+  int OCSP_id_get0_info(ASN1_OCTET_STRING **piNameHash, ASN1_OBJECT **pmd,
+                        ASN1_OCTET_STRING **pikeyHash,
+diff --git a/include/openssl/ocsp.h b/include/openssl/ocsp.h
+index 0a17166b5bf6a..19b9b6e5b76f0 100644
+--- a/include/openssl/ocsp.h
++++ b/include/openssl/ocsp.h
+@@ -229,8 +229,8 @@ int OCSP_request_verify(OCSP_REQUEST *req, STACK_OF(X509) *certs,
+ int OCSP_parse_url(const char *url, char **phost, char **pport, char **ppath,
+                    int *pssl);
+ 
+-int OCSP_id_issuer_cmp(OCSP_CERTID *a, OCSP_CERTID *b);
+-int OCSP_id_cmp(OCSP_CERTID *a, OCSP_CERTID *b);
++int OCSP_id_issuer_cmp(const OCSP_CERTID *a, const OCSP_CERTID *b);
++int OCSP_id_cmp(const OCSP_CERTID *a, const OCSP_CERTID *b);
+ 
+ int OCSP_request_onereq_count(OCSP_REQUEST *req);
+ OCSP_ONEREQ *OCSP_request_onereq_get0(OCSP_REQUEST *req, int i);

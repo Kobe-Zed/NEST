@@ -1,0 +1,41 @@
+From 52d9a1d0448432182a5fab0753c236b29819a2a5 Mon Sep 17 00:00:00 2001
+From: Tomas Mraz <tomas@openssl.org>
+Date: Tue, 28 Dec 2021 13:32:57 +0100
+Subject: [PATCH] close_console: Always unlock as the lock is always held
+
+Fixes #17364
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17395)
+---
+ crypto/ui/ui_openssl.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/ui/ui_openssl.c b/crypto/ui/ui_openssl.c
+index 9526c16536cbe..eab29e288d02c 100644
+--- a/crypto/ui/ui_openssl.c
++++ b/crypto/ui/ui_openssl.c
+@@ -572,6 +572,8 @@ static int echo_console(UI *ui)
+ 
+ static int close_console(UI *ui)
+ {
++    int ret = 1;
++
+     if (tty_in != stdin)
+         fclose(tty_in);
+     if (tty_out != stderr)
+@@ -584,12 +586,12 @@ static int close_console(UI *ui)
+         BIO_snprintf(tmp_num, sizeof(tmp_num) - 1, "%%X%08X", status);
+         UIerr(UI_F_CLOSE_CONSOLE, UI_R_SYSDASSGN_ERROR);
+         ERR_add_error_data(2, "status=", tmp_num);
+-        return 0;
++        ret = 0;
+     }
+ # endif
+     CRYPTO_THREAD_unlock(ui->lock);
+ 
+-    return 1;
++    return ret;
+ }
+ 
+ # if !defined(OPENSSL_SYS_WINCE)

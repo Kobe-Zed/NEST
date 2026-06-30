@@ -1,0 +1,47 @@
+From d9bfd68295146b6afad288ef4145aeb5eb0e6c66 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Thu, 19 Aug 2021 15:25:04 +0100
+Subject: [PATCH] Allow fuzz builds to detect string overruns
+
+If FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION is defined then we don't NUL
+terminate ASN1_STRING datatypes. This shouldn't be necessary but we add it
+any for safety in normal builds.
+
+Reviewed-by: Viktor Dukhovni <viktor@openssl.org>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+---
+ crypto/asn1/asn1_lib.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/crypto/asn1/asn1_lib.c b/crypto/asn1/asn1_lib.c
+index 366afc5f6c6b5..8e62f3307443d 100644
+--- a/crypto/asn1/asn1_lib.c
++++ b/crypto/asn1/asn1_lib.c
+@@ -292,7 +292,12 @@ int ASN1_STRING_set(ASN1_STRING *str, const void *_data, int len_in)
+     }
+     if ((size_t)str->length <= len || str->data == NULL) {
+         c = str->data;
++#ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
++        /* No NUL terminator in fuzzing builds */
++        str->data = OPENSSL_realloc(c, len);
++#else
+         str->data = OPENSSL_realloc(c, len + 1);
++#endif
+         if (str->data == NULL) {
+             ASN1err(ASN1_F_ASN1_STRING_SET, ERR_R_MALLOC_FAILURE);
+             str->data = c;
+@@ -302,8 +307,13 @@ int ASN1_STRING_set(ASN1_STRING *str, const void *_data, int len_in)
+     str->length = len;
+     if (data != NULL) {
+         memcpy(str->data, data, len);
+-        /* an allowance for strings :-) */
++#ifndef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
++        /*
++         * Add a NUL terminator. This should not be necessary - but we add it as
++         * a safety precaution
++         */
+         str->data[len] = '\0';
++#endif
+     }
+     return 1;
+ }

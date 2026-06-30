@@ -1,0 +1,64 @@
+From 8a5dbc182d85eeb5778dcfd17cab945f7061c5ef Mon Sep 17 00:00:00 2001
+From: Alexandros Roussos <thealexroussos@gmail.com>
+Date: Mon, 20 Dec 2021 19:14:57 +0100
+Subject: [PATCH] Fix Configure variable spill
+
+* Evaluating code-refs in Configure can sometimes set the default
+variable `$_`
+* Prevent spillage influencing the target property by using named
+variable in loop
+
+CLA: trivial
+
+Fixes gh-17321
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17322)
+
+(cherry picked from commit a595e3286ae9f033c56452967b3add2145f9085f)
+---
+ Configure | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/Configure b/Configure
+index faf57b155a1cb..4bea49d7da76f 100755
+--- a/Configure
++++ b/Configure
+@@ -3161,25 +3161,25 @@ sub resolve_config {
+         }
+     }
+ 
+-    foreach (sort keys %all_keys) {
+-        my $previous = $combined_inheritance{$_};
++    foreach my $key (sort keys %all_keys) {
++        my $previous = $combined_inheritance{$key};
+ 
+         # Current target doesn't have a value for the current key?
+         # Assign it the default combiner, the rest of this loop body
+         # will handle it just like any other coderef.
+-        if (!exists $table{$target}->{$_}) {
+-            $table{$target}->{$_} = $default_combiner;
++        if (!exists $table{$target}->{$key}) {
++            $table{$target}->{$key} = $default_combiner;
+         }
+ 
+-        $table{$target}->{$_} = process_values($table{$target}->{$_},
+-                                               $combined_inheritance{$_},
+-                                               $target, $_);
+-        unless(defined($table{$target}->{$_})) {
+-            delete $table{$target}->{$_};
++        $table{$target}->{$key} = process_values($table{$target}->{$key},
++                                               $combined_inheritance{$key},
++                                               $target, $key);
++        unless(defined($table{$target}->{$key})) {
++            delete $table{$target}->{$key};
+         }
+ #        if ($extra_checks &&
+-#            $previous && !($add_called ||  $previous ~~ $table{$target}->{$_})) {
+-#            warn "$_ got replaced in $target\n";
++#            $previous && !($add_called ||  $previous ~~ $table{$target}->{$key})) {
++#            warn "$key got replaced in $target\n";
+ #        }
+     }
+ 

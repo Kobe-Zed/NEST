@@ -1,0 +1,33 @@
+From 43bc3d84f82c09b786ae6920ba2086d073fae57a Mon Sep 17 00:00:00 2001
+From: weinholtendian <45032224+weinholtendian@users.noreply.github.com>
+Date: Thu, 31 Jan 2019 15:16:20 +0800
+Subject: [PATCH] Fix error message for s_server -psk option
+
+Previously if -psk was given a bad key it would print "Not a hex
+number 's_server'".
+
+CLA: Trivial
+
+Reviewed-by: Paul Yang <yang.yang@baishancloud.com>
+Reviewed-by: Kurt Roeckx <kurt@roeckx.be>
+Reviewed-by: Ben Kaduk <kaduk@mit.edu>
+(Merged from https://github.com/openssl/openssl/pull/8113)
+
+(cherry picked from commit e57120128fa4e2afa4bda5022a77f73a1e3a0b27)
+---
+ apps/s_server.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/apps/s_server.c b/apps/s_server.c
+index 15b4b430da762..aa0c9ae681b24 100644
+--- a/apps/s_server.c
++++ b/apps/s_server.c
+@@ -1407,7 +1407,7 @@ int s_server_main(int argc, char *argv[])
+             for (p = psk_key = opt_arg(); *p; p++) {
+                 if (isxdigit(_UC(*p)))
+                     continue;
+-                BIO_printf(bio_err, "Not a hex number '%s'\n", *argv);
++                BIO_printf(bio_err, "Not a hex number '%s'\n", psk_key);
+                 goto end;
+             }
+             break;

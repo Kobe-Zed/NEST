@@ -1,0 +1,29 @@
+From b62ef4e137e2eb384d5835502bbfe09908ec5a6a Mon Sep 17 00:00:00 2001
+From: Tomas Mraz <tmraz@fedoraproject.org>
+Date: Thu, 24 Jan 2019 17:58:56 +0100
+Subject: [PATCH] Remove stray -modulus option from the ec manual page.
+
+Reviewed-by: Paul Yang <yang.yang@baishancloud.com>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8082)
+
+(cherry picked from commit d7bcbfd0828616f33008e711eabc6ec00b32e87b)
+---
+ doc/man1/ec.pod | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/doc/man1/ec.pod b/doc/man1/ec.pod
+index 0b836603cab18..6c1d114a34087 100644
+--- a/doc/man1/ec.pod
++++ b/doc/man1/ec.pod
+@@ -101,10 +101,6 @@ Prints out the public, private key components and parameters.
+ 
+ This option prevents output of the encoded version of the key.
+ 
+-=item B<-modulus>
+-
+-This option prints out the value of the public key component of the key.
+-
+ =item B<-pubin>
+ 
+ By default, a private key is read from the input file. With this option a

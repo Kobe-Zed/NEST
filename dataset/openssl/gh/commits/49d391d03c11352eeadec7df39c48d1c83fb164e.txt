@@ -1,0 +1,69 @@
+From 49d391d03c11352eeadec7df39c48d1c83fb164e Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 21 Apr 2020 13:24:21 +0100
+Subject: [PATCH] Prepare for 1.1.1h-dev
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+---
+ CHANGES                    | 4 ++++
+ NEWS                       | 4 ++++
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index 057405b0bff93..228408d9f053a 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,6 +7,10 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
++ Changes between 1.1.1g and 1.1.1h [xx XXX xxxx]
++
++  *)
++
+  Changes between 1.1.1f and 1.1.1g [21 Apr 2020]
+ 
+   *) Fixed segmentation fault in SSL_check_chain()
+diff --git a/NEWS b/NEWS
+index 455b02dcb264b..fc8ff7371a6c4 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,6 +5,10 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
++  Major changes between OpenSSL 1.1.1g and OpenSSL 1.1.1h [under development]
++
++      o
++
+   Major changes between OpenSSL 1.1.1f and OpenSSL 1.1.1g [21 Apr 2020]
+ 
+       o Fixed segmentation fault in SSL_check_chain() (CVE-2020-1967)
+diff --git a/README b/README
+index 46c2b537bed48..c7bf50c5205b7 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1g 21 Apr 2020
++ OpenSSL 1.1.1h-dev
+ 
+  Copyright (c) 1998-2020 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 17d271f54c7f5..e6b5825b81ff2 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x1010107fL
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1g  21 Apr 2020"
++# define OPENSSL_VERSION_NUMBER  0x10101080L
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1h-dev  xx XXX xxxx"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

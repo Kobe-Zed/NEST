@@ -1,0 +1,31 @@
+From e766153451aec9b5cb6790805ed6ad6403d9ce9d Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Tue, 30 Aug 2011 13:07:33 +0000
+Subject: [PATCH] ngx_http_range_parse() should be static.
+
+---
+ src/http/modules/ngx_http_range_filter_module.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/http/modules/ngx_http_range_filter_module.c b/src/http/modules/ngx_http_range_filter_module.c
+index 52e45ae453..57a5025363 100644
+--- a/src/http/modules/ngx_http_range_filter_module.c
++++ b/src/http/modules/ngx_http_range_filter_module.c
+@@ -58,7 +58,7 @@ typedef struct {
+ } ngx_http_range_filter_ctx_t;
+ 
+ 
+-ngx_int_t ngx_http_range_parse(ngx_http_request_t *r,
++static ngx_int_t ngx_http_range_parse(ngx_http_request_t *r,
+     ngx_http_range_filter_ctx_t *ctx);
+ static ngx_int_t ngx_http_range_singlepart_header(ngx_http_request_t *r,
+     ngx_http_range_filter_ctx_t *ctx);
+@@ -230,7 +230,7 @@ ngx_http_range_header_filter(ngx_http_request_t *r)
+ }
+ 
+ 
+-ngx_int_t
++static ngx_int_t
+ ngx_http_range_parse(ngx_http_request_t *r, ngx_http_range_filter_ctx_t *ctx)
+ {
+     u_char            *p;

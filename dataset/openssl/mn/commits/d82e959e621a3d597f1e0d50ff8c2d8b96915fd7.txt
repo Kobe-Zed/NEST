@@ -1,0 +1,65 @@
+From d82e959e621a3d597f1e0d50ff8c2d8b96915fd7 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 15 Mar 2022 14:37:47 +0000
+Subject: [PATCH] Prepare for 1.1.1n release
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+---
+ CHANGES                    | 2 +-
+ NEWS                       | 2 +-
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index a455201f5224e..3ef3fa28cfa82 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,7 +7,7 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
+- Changes between 1.1.1m and 1.1.1n [xx XXX xxxx]
++ Changes between 1.1.1m and 1.1.1n [15 Mar 2022]
+ 
+   *) Fixed a bug in the BN_mod_sqrt() function that can cause it to loop forever
+      for non-prime moduli.
+diff --git a/NEWS b/NEWS
+index 8ba42afa3dffb..f4ac262888ad3 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,7 +5,7 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
+-  Major changes between OpenSSL 1.1.1m and OpenSSL 1.1.1n [under development]
++  Major changes between OpenSSL 1.1.1m and OpenSSL 1.1.1n [15 Mar 2022]
+ 
+       o Fixed a bug in the BN_mod_sqrt() function that can cause it to loop
+         forever for non-prime moduli ([CVE-2022-0778])
+diff --git a/README b/README
+index faf32e4cc90ce..3e100933f3880 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1n-dev
++ OpenSSL 1.1.1n 15 Mar 2022
+ 
+  Copyright (c) 1998-2021 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 094082bd99e33..c48626447036d 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x101010e0L
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1n-dev  xx XXX xxxx"
++# define OPENSSL_VERSION_NUMBER  0x101010efL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1n  15 Mar 2022"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

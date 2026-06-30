@@ -1,0 +1,36 @@
+From a9e3c65d22ad68b994ad7046b243ae459b242ffa Mon Sep 17 00:00:00 2001
+From: Maxim Dounin <mdounin@mdounin.ru>
+Date: Thu, 1 Sep 2011 13:49:36 +0000
+Subject: [PATCH] Proper SSL shutdown handling.
+
+If connection has unsent alerts, SSL_shutdown() tries to send them even
+if SSL_set_shutdown(SSL_RECEIVED_SHUTDOWN|SSL_SENT_SHUTDOWN) was used.
+This can be prevented by SSL_set_quiet_shutdown().  SSL_set_shutdown()
+is required nevertheless to preserve session.
+---
+ src/event/ngx_event_openssl.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/event/ngx_event_openssl.c b/src/event/ngx_event_openssl.c
+index bb689488a8..259b1d8f26 100644
+--- a/src/event/ngx_event_openssl.c
++++ b/src/event/ngx_event_openssl.c
+@@ -1205,6 +1205,7 @@ ngx_ssl_shutdown(ngx_connection_t *c)
+ 
+     if (c->timedout) {
+         mode = SSL_RECEIVED_SHUTDOWN|SSL_SENT_SHUTDOWN;
++        SSL_set_quiet_shutdown(c->ssl->connection, 1);
+ 
+     } else {
+         mode = SSL_get_shutdown(c->ssl->connection);
+@@ -1216,6 +1217,10 @@ ngx_ssl_shutdown(ngx_connection_t *c)
+         if (c->ssl->no_send_shutdown) {
+             mode |= SSL_SENT_SHUTDOWN;
+         }
++
++        if (c->ssl->no_wait_shutdown && c->ssl->no_send_shutdown) {
++            SSL_set_quiet_shutdown(c->ssl->connection, 1);
++        }
+     }
+ 
+     SSL_set_shutdown(c->ssl->connection, mode);

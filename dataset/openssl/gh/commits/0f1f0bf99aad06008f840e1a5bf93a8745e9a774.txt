@@ -1,0 +1,37 @@
+From 0f1f0bf99aad06008f840e1a5bf93a8745e9a774 Mon Sep 17 00:00:00 2001
+From: Benjamin Kaduk <bkaduk@akamai.com>
+Date: Wed, 1 Apr 2020 13:51:40 -0700
+Subject: [PATCH] sslapitest: only compile test when it will be used
+
+The test_ccs_change_cipher() test routine is used only when TLS 1.2
+is enabled; to fix the strict-warnings build we should not try to
+compile it when TLS 1.2 is disabled, either.
+
+Reviewed-by: Tomas Mraz <tmraz@fedoraproject.org>
+(Merged from https://github.com/openssl/openssl/pull/11458)
+
+(cherry picked from commit fb121631e702352d47049ac8e2e709b11c3318e4)
+---
+ test/sslapitest.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/test/sslapitest.c b/test/sslapitest.c
+index 5c118108efeef..b3cd30d9a8640 100644
+--- a/test/sslapitest.c
++++ b/test/sslapitest.c
+@@ -590,7 +590,6 @@ static int test_client_hello_cb(void)
+ 
+     return testresult;
+ }
+-#endif
+ 
+ /*
+  * Very focused test to exercise a single case in the server-side state
+@@ -702,6 +701,7 @@ static int test_ccs_change_cipher(void)
+ 
+     return testresult;
+ }
++#endif
+ 
+ static int execute_test_large_message(const SSL_METHOD *smeth,
+                                       const SSL_METHOD *cmeth,

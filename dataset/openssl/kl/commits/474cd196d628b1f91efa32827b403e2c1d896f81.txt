@@ -1,0 +1,33 @@
+From 474cd196d628b1f91efa32827b403e2c1d896f81 Mon Sep 17 00:00:00 2001
+From: Daiki Ueno <dueno@redhat.com>
+Date: Thu, 8 Jul 2021 19:22:36 +0200
+Subject: [PATCH] BIO_lookup_ex: use AI_ADDRCONFIG only if explicit host name
+ is given
+
+The flag only affects which record types are queried via DNS (A or
+AAAA, or both).  When node is NULL and AF_UNSPEC is used, it prevents
+getaddrinfo returning the right address associated with the loopback
+interface.
+
+Signed-off-by: Daiki Ueno <dueno@redhat.com>
+
+Reviewed-by: Dmitry Belyavskiy <beldmit@gmail.com>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/16039)
+---
+ crypto/bio/b_addr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/crypto/bio/b_addr.c b/crypto/bio/b_addr.c
+index b023bbda406b0..ea15601f3d51e 100644
+--- a/crypto/bio/b_addr.c
++++ b/crypto/bio/b_addr.c
+@@ -689,7 +689,7 @@ int BIO_lookup_ex(const char *host, const char *service, int lookup_type,
+         hints.ai_protocol = protocol;
+ # ifdef AI_ADDRCONFIG
+ #  ifdef AF_UNSPEC
+-        if (family == AF_UNSPEC)
++        if (host != NULL && family == AF_UNSPEC)
+ #  endif
+             hints.ai_flags |= AI_ADDRCONFIG;
+ # endif

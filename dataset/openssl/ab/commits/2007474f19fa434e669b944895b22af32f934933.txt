@@ -1,0 +1,26 @@
+From 2007474f19fa434e669b944895b22af32f934933 Mon Sep 17 00:00:00 2001
+From: Andy Polyakov <appro@openssl.org>
+Date: Mon, 12 Nov 2018 15:13:48 +0100
+Subject: [PATCH] Configure: recognize div3w modules and add -DBN_DIV3W.
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7589)
+
+(cherry picked from commit 31703da3b8e743c07a9fdb6025aa526594c2a319)
+---
+ Configure | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Configure b/Configure
+index d5dc36c285bab..28f6eb746f687 100755
+--- a/Configure
++++ b/Configure
+@@ -1370,6 +1370,7 @@ unless ($disabled{asm}) {
+     push @{$config{lib_defines}}, "OPENSSL_BN_ASM_MONT" if ($target{bn_asm_src} =~ /-mont/);
+     push @{$config{lib_defines}}, "OPENSSL_BN_ASM_MONT5" if ($target{bn_asm_src} =~ /-mont5/);
+     push @{$config{lib_defines}}, "OPENSSL_BN_ASM_GF2m" if ($target{bn_asm_src} =~ /-gf2m/);
++    push @{$config{lib_defines}}, "BN_DIV3W" if ($target{bn_asm_src} =~ /-div3w/);
+ 
+     if ($target{sha1_asm_src}) {
+ 	push @{$config{lib_defines}}, "SHA1_ASM"   if ($target{sha1_asm_src} =~ /sx86/ || $target{sha1_asm_src} =~ /sha1/);

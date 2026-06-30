@@ -1,0 +1,42 @@
+From 143ee7b673b4544e3e749218548c8671c4414270 Mon Sep 17 00:00:00 2001
+From: Hubert Kario <hkario@redhat.com>
+Date: Wed, 20 Feb 2019 16:21:18 +0100
+Subject: [PATCH] SSL_CONF_cmd: fix doc for NoRenegotiation
+
+The option is a flag for Options, not a standalone setting.
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8292)
+
+(cherry picked from commit 4ac5e43da6d9ee828240e6d347c48c8fae6573a2)
+---
+ doc/man3/SSL_CONF_cmd.pod | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/doc/man3/SSL_CONF_cmd.pod b/doc/man3/SSL_CONF_cmd.pod
+index a263c618a17f2..2d86ce448a9c4 100644
+--- a/doc/man3/SSL_CONF_cmd.pod
++++ b/doc/man3/SSL_CONF_cmd.pod
+@@ -308,11 +308,6 @@ Attempts to pad TLSv1.3 records so that they are a multiple of B<value> in
+ length on send. A B<value> of 0 or 1 turns off padding. Otherwise, the
+ B<value> must be >1 or <=16384.
+ 
+-=item B<NoRenegotiation>
+-
+-Disables all attempts at renegotiation in TLSv1.2 and earlier, same as setting
+-B<SSL_OP_NO_RENEGOTIATION>.
+-
+ =item B<SignatureAlgorithms>
+ 
+ This sets the supported signature algorithms for TLSv1.2 and TLSv1.3.
+@@ -456,6 +451,9 @@ Only used by servers.
+ B<NoResumptionOnRenegotiation>: set
+ B<SSL_OP_NO_SESSION_RESUMPTION_ON_RENEGOTIATION> flag. Only used by servers.
+ 
++B<NoRenegotiation>: disables all attempts at renegotiation in TLSv1.2 and
++earlier, same as setting B<SSL_OP_NO_RENEGOTIATION>.
++
+ B<UnsafeLegacyRenegotiation>: permits the use of unsafe legacy renegotiation.
+ Equivalent to B<SSL_OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION>.
+ 

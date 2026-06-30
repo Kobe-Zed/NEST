@@ -1,0 +1,30 @@
+From 4e72846c60531d49c06ed8e8c459f159af463267 Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Mon, 12 Sep 2011 09:50:33 +0000
+Subject: [PATCH] Regenerate after previous commits.
+
+---
+ docs/xslt/content.xslt | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/docs/xslt/content.xslt b/docs/xslt/content.xslt
+index 0245ae7255..b7c830777f 100644
+--- a/docs/xslt/content.xslt
++++ b/docs/xslt/content.xslt
+@@ -90,14 +90,9 @@
+ 
+    <xsl:template match="http-error">
+ 
+-      <i>
+-         <xsl:text>"</xsl:text>
+-         <xsl:value-of select="@text"/>
+-         <xsl:text>"</xsl:text>
+-      </i>
+-
+-      <xsl:text> (</xsl:text>
+       <xsl:value-of select="@code"/>
++      <xsl:text> (</xsl:text>
++      <xsl:value-of select="@text"/>
+       <xsl:text>)</xsl:text>
+    </xsl:template>
+ 

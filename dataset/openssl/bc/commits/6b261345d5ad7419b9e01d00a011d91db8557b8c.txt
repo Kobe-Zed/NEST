@@ -1,0 +1,27 @@
+From 6b261345d5ad7419b9e01d00a011d91db8557b8c Mon Sep 17 00:00:00 2001
+From: Sambit Kumar Dash <sambitdash@gmail.com>
+Date: Fri, 24 May 2019 12:26:22 +1000
+Subject: [PATCH] Doc update: minor typo in CMS_verify.pod CLA: trivial
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+Reviewed-by: Shane Lontis <shane.lontis@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8952)
+
+(cherry picked from commit 55e09d17d4c84213d372651b0c91bdc9ef786728)
+---
+ doc/man3/CMS_verify.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/CMS_verify.pod b/doc/man3/CMS_verify.pod
+index 7187d9840ab66..cdf542267f695 100644
+--- a/doc/man3/CMS_verify.pod
++++ b/doc/man3/CMS_verify.pod
+@@ -46,7 +46,7 @@ are used as untrusted CAs. If CRL checking is enabled in B<store> any internal
+ CRLs are used in addition to attempting to look them up in B<store>. If any
+ chain verify fails an error code is returned.
+ 
+-Finally the signed content is read (and written to B<out> is it is not NULL)
++Finally the signed content is read (and written to B<out> if it is not NULL)
+ and the signature's checked.
+ 
+ If all signature's verify correctly then the function is successful.

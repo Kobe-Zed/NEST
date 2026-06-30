@@ -1,0 +1,69 @@
+From c97a75bf1348e252239bb88ab4ff8ac2e0e7e092 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 20 Nov 2018 13:38:03 +0000
+Subject: [PATCH] Prepare for 1.1.1b-dev
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+---
+ CHANGES                    | 4 ++++
+ NEWS                       | 4 ++++
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index 4b68f4832909b..9cc29b7fdf235 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,6 +7,10 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
++ Changes between 1.1.1a and 1.1.1b [xx XXX xxxx]
++
++  *)
++
+  Changes between 1.1.1 and 1.1.1a [20 Nov 2018]
+ 
+   *) Timing vulnerability in DSA signature generation
+diff --git a/NEWS b/NEWS
+index b95e93027f830..6d2b97dcbaa9c 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,6 +5,10 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
++  Major changes between OpenSSL 1.1.1a and OpenSSL 1.1.1b [under development]
++
++      o
++
+   Major changes between OpenSSL 1.1.1 and OpenSSL 1.1.1a [20 Nov 2018]
+ 
+       o Timing vulnerability in DSA signature generation (CVE-2018-0734)
+diff --git a/README b/README
+index affb172e8ba82..5b614cb98c9de 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1a 20 Nov 2018
++ OpenSSL 1.1.1b-dev
+ 
+  Copyright (c) 1998-2018 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index af7a3b564e9de..308091f4421c2 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x1010101fL
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1a  20 Nov 2018"
++# define OPENSSL_VERSION_NUMBER  0x10101020L
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1b-dev  xx XXX xxxx"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

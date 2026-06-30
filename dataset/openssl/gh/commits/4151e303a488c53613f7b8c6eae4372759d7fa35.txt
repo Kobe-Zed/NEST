@@ -1,0 +1,29 @@
+From 4151e303a488c53613f7b8c6eae4372759d7fa35 Mon Sep 17 00:00:00 2001
+From: olszomal <Malgorzata.Olszowka@stunnel.org>
+Date: Fri, 12 Jun 2020 12:09:02 +0200
+Subject: [PATCH] CMS_get0_signers() description
+
+CLA: trivial
+
+Reviewed-by: Shane Lontis <shane.lontis@oracle.com>
+Reviewed-by: Tomas Mraz <tmraz@fedoraproject.org>
+(Merged from https://github.com/openssl/openssl/pull/12055)
+
+(cherry picked from commit 9ac916c7529a21cd01d1b539362abf8402719e30)
+---
+ doc/man3/CMS_verify.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/CMS_verify.pod b/doc/man3/CMS_verify.pod
+index be688681cbc62..b6650fdeb63ba 100644
+--- a/doc/man3/CMS_verify.pod
++++ b/doc/man3/CMS_verify.pod
+@@ -24,7 +24,7 @@ present in B<cms>. The content is written to B<out> if it is not NULL.
+ B<flags> is an optional set of flags, which can be used to modify the verify
+ operation.
+ 
+-CMS_get0_signers() retrieves the signing certificate(s) from B<cms>, it must
++CMS_get0_signers() retrieves the signing certificate(s) from B<cms>, it may only
+ be called after a successful CMS_verify() operation.
+ 
+ =head1 VERIFY PROCESS

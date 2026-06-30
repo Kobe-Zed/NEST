@@ -1,0 +1,87 @@
+From 6398f974e9cb26a8508584e732b9683797125652 Mon Sep 17 00:00:00 2001
+From: Nicola Tuveri <nic.tuv@gmail.com>
+Date: Sat, 7 Aug 2021 09:54:08 +0300
+Subject: [PATCH] [github-ci][ci.yml] Disable pyca external tests
+
+This commit temporarily disables pyca external tests,
+due to failures to be investigated in a dedicated PR.
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/16252)
+---
+ .github/workflows/ci.yml | 65 ++++++++++++++++++++--------------------
+ 1 file changed, 33 insertions(+), 32 deletions(-)
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index b423ce6947ef4..370d1e7e330cf 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -246,35 +246,36 @@ jobs:
+ #    - name: test external krb5
+ #      run: make test TESTS="test_external_krb5" VERBOSE=1
+ 
+-  external-test-pyca:
+-    runs-on: ubuntu-latest
+-    strategy:
+-      matrix:
+-        RUST:
+-        - 1.51.0
+-        PYTHON:
+-        - 3.9
+-    steps:
+-    - uses: actions/checkout@v2
+-      with:
+-        submodules: recursive
+-    - name: package installs
+-      run: |
+-        sudo apt-get update
+-        sudo apt-get -yq install python3-virtualenv virtualenv
+-    - name: Configure OpenSSL
+-      run: ./config --strict-warnings --debug enable-external-tests && perl configdata.pm --dump
+-    - name: make
+-      run: make -s -j4
+-    - name: Setup Python
+-      uses: actions/setup-python@v2.2.2
+-      with:
+-        python-version: ${{ matrix.PYTHON }}
+-    - uses: actions-rs/toolchain@v1
+-      with:
+-        profile: minimal
+-        toolchain: ${{ matrix.RUST }}
+-        override: true
+-        default: true
+-    - name: test external pyca
+-      run: make test TESTS="test_external_pyca" VERBOSE=1
++# pyca testing temporarily disabled due to failures to be investigated separately
++#  external-test-pyca:
++#    runs-on: ubuntu-latest
++#    strategy:
++#      matrix:
++#        RUST:
++#        - 1.51.0
++#        PYTHON:
++#        - 3.9
++#    steps:
++#    - uses: actions/checkout@v2
++#      with:
++#        submodules: recursive
++#    - name: package installs
++#      run: |
++#        sudo apt-get update
++#        sudo apt-get -yq install python3-virtualenv virtualenv
++#    - name: Configure OpenSSL
++#      run: ./config --strict-warnings --debug enable-external-tests && perl configdata.pm --dump
++#    - name: make
++#      run: make -s -j4
++#    - name: Setup Python
++#      uses: actions/setup-python@v2.2.2
++#      with:
++#        python-version: ${{ matrix.PYTHON }}
++#    - uses: actions-rs/toolchain@v1
++#      with:
++#        profile: minimal
++#        toolchain: ${{ matrix.RUST }}
++#        override: true
++#        default: true
++#    - name: test external pyca
++#      run: make test TESTS="test_external_pyca" VERBOSE=1

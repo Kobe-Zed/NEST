@@ -1,0 +1,47 @@
+From be4c4237ce26d1f484add07e6e34e2650c7b7102 Mon Sep 17 00:00:00 2001
+From: aSoujyuTanaka <soujyu.tanaka@access-company.com>
+Date: Sun, 12 Apr 2020 04:00:17 +0900
+Subject: [PATCH] To generate makefile with correct parameters for WinCE.
+
+Reviewed-by: Mark J. Cox <mark@awe.com>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/11526)
+
+(cherry picked from commit a1736f37aee855fecf463b9f15519e12c333ecfc)
+---
+ Configurations/10-main.conf          | 6 +++---
+ Configurations/windows-makefile.tmpl | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/Configurations/10-main.conf b/Configurations/10-main.conf
+index 3b07731db8fce..eb92c24f48df5 100644
+--- a/Configurations/10-main.conf
++++ b/Configurations/10-main.conf
+@@ -1365,9 +1365,9 @@ my %targets = (
+             }
+             push @ex_libs, '$(PORTSDK_LIBPATH)/portlib.lib'
+                 if (defined(env('PORTSDK_LIBPATH')));
+-            push @ex_libs, ' /nodefaultlib coredll.lib corelibc.lib'
+-                if (env('TARGETCPU') eq "X86");
+-            return @ex_libs;
++            push @ex_libs, '/nodefaultlib coredll.lib corelibc.lib'
++                if (env('TARGETCPU') =~ /^X86|^ARMV4[IT]/);
++            return join(" ", @ex_libs);
+         }),
+     },
+ 
+diff --git a/Configurations/windows-makefile.tmpl b/Configurations/windows-makefile.tmpl
+index 8ef70b8699f88..9351149fe8e1b 100644
+--- a/Configurations/windows-makefile.tmpl
++++ b/Configurations/windows-makefile.tmpl
+@@ -211,8 +211,8 @@ CNF_CPPFLAGS={- our $cppfags2 =
+                     join(' ', $target{cppflags} || (),
+                               (map { '-D'.quotify1($_) } @{$target{defines}},
+                                                          @{$config{defines}}),
+-                              (map { '-I'.quotify1($_) } @{$target{includes}},
+-                                                         @{$config{includes}}),
++                              (map { '-I'.'"'.$_.'"' } @{$target{includes}},
++                                                       @{$config{includes}}),
+                               @{$config{cppflags}}) -}
+ CNF_CFLAGS={- join(' ', $target{cflags} || (),
+                         @{$config{cflags}}) -}

@@ -1,0 +1,319 @@
+From 28499baca599413fe775c59433159b6188d9bedb Mon Sep 17 00:00:00 2001
+From: Jung-uk Kim <jkim@FreeBSD.org>
+Date: Wed, 26 Aug 2020 14:00:56 -0400
+Subject: [PATCH] Ignore vendor name in Clang version number.
+
+For example, FreeBSD prepends "FreeBSD" to version string, e.g.,
+
+FreeBSD clang version 11.0.0 (git@github.com:llvm/llvm-project.git llvmorg-11.0.0-rc2-0-g414f32a9e86)
+Target: x86_64-unknown-freebsd13.0
+Thread model: posix
+InstalledDir: /usr/bin
+
+This prevented us from properly detecting AVX support, etc.
+
+CLA: trivial
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+Reviewed-by: Ben Kaduk <kaduk@mit.edu>
+(Merged from https://github.com/openssl/openssl/pull/12725)
+
+(cherry picked from commit cd84d8832d274357a5ba5433640d7ef76691b1ac)
+---
+ crypto/aes/asm/aesni-mb-x86_64.pl      | 2 +-
+ crypto/aes/asm/aesni-sha1-x86_64.pl    | 2 +-
+ crypto/aes/asm/aesni-sha256-x86_64.pl  | 2 +-
+ crypto/bn/asm/rsaz-avx2.pl             | 2 +-
+ crypto/bn/asm/rsaz-x86_64.pl           | 2 +-
+ crypto/bn/asm/x86_64-mont.pl           | 2 +-
+ crypto/bn/asm/x86_64-mont5.pl          | 2 +-
+ crypto/chacha/asm/chacha-x86.pl        | 2 +-
+ crypto/chacha/asm/chacha-x86_64.pl     | 2 +-
+ crypto/ec/asm/ecp_nistz256-x86_64.pl   | 2 +-
+ crypto/ec/asm/x25519-x86_64.pl         | 2 +-
+ crypto/modes/asm/aesni-gcm-x86_64.pl   | 2 +-
+ crypto/modes/asm/ghash-x86_64.pl       | 2 +-
+ crypto/poly1305/asm/poly1305-x86.pl    | 2 +-
+ crypto/poly1305/asm/poly1305-x86_64.pl | 2 +-
+ crypto/sha/asm/sha1-586.pl             | 2 +-
+ crypto/sha/asm/sha1-mb-x86_64.pl       | 2 +-
+ crypto/sha/asm/sha1-x86_64.pl          | 2 +-
+ crypto/sha/asm/sha256-586.pl           | 2 +-
+ crypto/sha/asm/sha256-mb-x86_64.pl     | 2 +-
+ crypto/sha/asm/sha512-x86_64.pl        | 2 +-
+ 21 files changed, 21 insertions(+), 21 deletions(-)
+
+diff --git a/crypto/aes/asm/aesni-mb-x86_64.pl b/crypto/aes/asm/aesni-mb-x86_64.pl
+index be2434f120415..a80cfdc139480 100644
+--- a/crypto/aes/asm/aesni-mb-x86_64.pl
++++ b/crypto/aes/asm/aesni-mb-x86_64.pl
+@@ -70,7 +70,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/aes/asm/aesni-sha1-x86_64.pl b/crypto/aes/asm/aesni-sha1-x86_64.pl
+index 42fe5d469ea6c..04fd13be5e09f 100644
+--- a/crypto/aes/asm/aesni-sha1-x86_64.pl
++++ b/crypto/aes/asm/aesni-sha1-x86_64.pl
+@@ -108,7 +108,7 @@
+ $avx=1 if (!$avx && $win64 && ($flavour =~ /masm/ || $ENV{ASM} =~ /ml64/) &&
+ 	   `ml64 2>&1` =~ /Version ([0-9]+)\./ &&
+ 	   $1>=10);
+-$avx=1 if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/ && $2>=3.0);
++$avx=1 if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/ && $2>=3.0);
+ 
+ $shaext=1;	### set to zero if compiling for 1.0.1
+ 
+diff --git a/crypto/aes/asm/aesni-sha256-x86_64.pl b/crypto/aes/asm/aesni-sha256-x86_64.pl
+index f1b144eccbdd1..ff9b18507da0f 100644
+--- a/crypto/aes/asm/aesni-sha256-x86_64.pl
++++ b/crypto/aes/asm/aesni-sha256-x86_64.pl
+@@ -70,7 +70,7 @@
+ 	$avx = ($1>=10) + ($1>=12);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/bn/asm/rsaz-avx2.pl b/crypto/bn/asm/rsaz-avx2.pl
+index 9b54f9d9ed3ce..0be771febc16e 100755
+--- a/crypto/bn/asm/rsaz-avx2.pl
++++ b/crypto/bn/asm/rsaz-avx2.pl
+@@ -66,7 +66,7 @@
+ 	$addx = ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|based on LLVM) ([0-9]+)\.([0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|based on LLVM) ([0-9]+)\.([0-9]+)/) {
+ 	my $ver = $2 + $3/100.0;	# 3.1->3.01, 3.10->3.10
+ 	$avx = ($ver>=3.0) + ($ver>=3.01);
+ 	$addx = ($ver>=3.03);
+diff --git a/crypto/bn/asm/rsaz-x86_64.pl b/crypto/bn/asm/rsaz-x86_64.pl
+index 8172dace74ee7..cf08ce9b83560 100755
+--- a/crypto/bn/asm/rsaz-x86_64.pl
++++ b/crypto/bn/asm/rsaz-x86_64.pl
+@@ -81,7 +81,7 @@
+ 	$addx = ($1>=12);
+ }
+ 
+-if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
++if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
+ 	my $ver = $2 + $3/100.0;	# 3.1->3.01, 3.10->3.10
+ 	$addx = ($ver>=3.03);
+ }
+diff --git a/crypto/bn/asm/x86_64-mont.pl b/crypto/bn/asm/x86_64-mont.pl
+index e00cac448b894..f14d4e63b9752 100755
+--- a/crypto/bn/asm/x86_64-mont.pl
++++ b/crypto/bn/asm/x86_64-mont.pl
+@@ -75,7 +75,7 @@
+ 	$addx = ($1>=12);
+ }
+ 
+-if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
++if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
+ 	my $ver = $2 + $3/100.0;	# 3.1->3.01, 3.10->3.10
+ 	$addx = ($ver>=3.03);
+ }
+diff --git a/crypto/bn/asm/x86_64-mont5.pl b/crypto/bn/asm/x86_64-mont5.pl
+index 887770b30db13..8c37d132e4767 100755
+--- a/crypto/bn/asm/x86_64-mont5.pl
++++ b/crypto/bn/asm/x86_64-mont5.pl
+@@ -60,7 +60,7 @@
+ 	$addx = ($1>=12);
+ }
+ 
+-if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
++if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
+ 	my $ver = $2 + $3/100.0;	# 3.1->3.01, 3.10->3.10
+ 	$addx = ($ver>=3.03);
+ }
+diff --git a/crypto/chacha/asm/chacha-x86.pl b/crypto/chacha/asm/chacha-x86.pl
+index a1f5694b691e6..492fda5f114cf 100755
+--- a/crypto/chacha/asm/chacha-x86.pl
++++ b/crypto/chacha/asm/chacha-x86.pl
+@@ -62,7 +62,7 @@
+ 		$1>=10);	# first version supporting AVX
+ 
+ $ymm=1 if ($xmm && !$ymm &&
+-		`$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/ &&
++		`$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/ &&
+ 		$2>=3.0);	# first version supporting AVX
+ 
+ $a="eax";
+diff --git a/crypto/chacha/asm/chacha-x86_64.pl b/crypto/chacha/asm/chacha-x86_64.pl
+index 647d2537ceaeb..227ee59ff2ba5 100755
+--- a/crypto/chacha/asm/chacha-x86_64.pl
++++ b/crypto/chacha/asm/chacha-x86_64.pl
+@@ -85,7 +85,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/ec/asm/ecp_nistz256-x86_64.pl b/crypto/ec/asm/ecp_nistz256-x86_64.pl
+index de9b194510bf0..b50ee70191b23 100755
+--- a/crypto/ec/asm/ecp_nistz256-x86_64.pl
++++ b/crypto/ec/asm/ecp_nistz256-x86_64.pl
+@@ -72,7 +72,7 @@
+ 	$addx = ($1>=12);
+ }
+ 
+-if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
++if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
+ 	my $ver = $2 + $3/100.0;	# 3.1->3.01, 3.10->3.10
+ 	$avx = ($ver>=3.0) + ($ver>=3.01);
+ 	$addx = ($ver>=3.03);
+diff --git a/crypto/ec/asm/x25519-x86_64.pl b/crypto/ec/asm/x25519-x86_64.pl
+index 3d9d1dc1ad0c5..62599dacaccd2 100755
+--- a/crypto/ec/asm/x25519-x86_64.pl
++++ b/crypto/ec/asm/x25519-x86_64.pl
+@@ -90,7 +90,7 @@
+ 	$addx = ($1>=12);
+ }
+ 
+-if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
++if (!$addx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+)\.([0-9]+)/) {
+ 	my $ver = $2 + $3/100.0;	# 3.1->3.01, 3.10->3.10
+ 	$addx = ($ver>=3.03);
+ }
+diff --git a/crypto/modes/asm/aesni-gcm-x86_64.pl b/crypto/modes/asm/aesni-gcm-x86_64.pl
+index 959efedb0de71..60f03e4fe25b9 100644
+--- a/crypto/modes/asm/aesni-gcm-x86_64.pl
++++ b/crypto/modes/asm/aesni-gcm-x86_64.pl
+@@ -66,7 +66,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/modes/asm/ghash-x86_64.pl b/crypto/modes/asm/ghash-x86_64.pl
+index 0a0bfd575ceeb..9bdba41d1de55 100644
+--- a/crypto/modes/asm/ghash-x86_64.pl
++++ b/crypto/modes/asm/ghash-x86_64.pl
+@@ -116,7 +116,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/poly1305/asm/poly1305-x86.pl b/crypto/poly1305/asm/poly1305-x86.pl
+index 4aaf63a0a1dd4..2ae16a230b661 100755
+--- a/crypto/poly1305/asm/poly1305-x86.pl
++++ b/crypto/poly1305/asm/poly1305-x86.pl
+@@ -71,7 +71,7 @@
+ 	$avx = ($1>=2.09) + ($1>=2.10);
+ 	}
+ 
+-	if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/) {
++	if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 		$avx = ($2>=3.0) + ($2>3.0);
+ 	}
+ }
+diff --git a/crypto/poly1305/asm/poly1305-x86_64.pl b/crypto/poly1305/asm/poly1305-x86_64.pl
+index c014be1ca9fae..5f834d8faf2ae 100755
+--- a/crypto/poly1305/asm/poly1305-x86_64.pl
++++ b/crypto/poly1305/asm/poly1305-x86_64.pl
+@@ -90,7 +90,7 @@
+ 	$avx = ($1>=10) + ($1>=12);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/sha/asm/sha1-586.pl b/crypto/sha/asm/sha1-586.pl
+index f7b85e6c6d7ef..b72869b86d4af 100644
+--- a/crypto/sha/asm/sha1-586.pl
++++ b/crypto/sha/asm/sha1-586.pl
+@@ -144,7 +144,7 @@
+ 		`ml 2>&1` =~ /Version ([0-9]+)\./ &&
+ 		$1>=10);	# first version supporting AVX
+ 
+-$ymm=1 if ($xmm && !$ymm && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/ &&
++$ymm=1 if ($xmm && !$ymm && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/ &&
+ 		$2>=3.0);	# first version supporting AVX
+ 
+ $shaext=$xmm;	### set to zero if compiling for 1.0.1
+diff --git a/crypto/sha/asm/sha1-mb-x86_64.pl b/crypto/sha/asm/sha1-mb-x86_64.pl
+index a78266d62fc3d..47c5887151631 100644
+--- a/crypto/sha/asm/sha1-mb-x86_64.pl
++++ b/crypto/sha/asm/sha1-mb-x86_64.pl
+@@ -66,7 +66,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/sha/asm/sha1-x86_64.pl b/crypto/sha/asm/sha1-x86_64.pl
+index 0680d6d0a2b2a..89146d137b9b2 100755
+--- a/crypto/sha/asm/sha1-x86_64.pl
++++ b/crypto/sha/asm/sha1-x86_64.pl
+@@ -119,7 +119,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/sha/asm/sha256-586.pl b/crypto/sha/asm/sha256-586.pl
+index 6989d59bd735e..7523dbc165fa6 100644
+--- a/crypto/sha/asm/sha256-586.pl
++++ b/crypto/sha/asm/sha256-586.pl
+@@ -96,7 +96,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if ($xmm && !$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/) {
++if ($xmm && !$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/sha/asm/sha256-mb-x86_64.pl b/crypto/sha/asm/sha256-mb-x86_64.pl
+index 81ac814effc46..c8cc6efac95c5 100644
+--- a/crypto/sha/asm/sha256-mb-x86_64.pl
++++ b/crypto/sha/asm/sha256-mb-x86_64.pl
+@@ -67,7 +67,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 
+diff --git a/crypto/sha/asm/sha512-x86_64.pl b/crypto/sha/asm/sha512-x86_64.pl
+index 64ae641c14075..ad37850e61301 100755
+--- a/crypto/sha/asm/sha512-x86_64.pl
++++ b/crypto/sha/asm/sha512-x86_64.pl
+@@ -135,7 +135,7 @@
+ 	$avx = ($1>=10) + ($1>=11);
+ }
+ 
+-if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:^clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
++if (!$avx && `$ENV{CC} -v 2>&1` =~ /((?:clang|LLVM) version|.*based on LLVM) ([0-9]+\.[0-9]+)/) {
+ 	$avx = ($2>=3.0) + ($2>3.0);
+ }
+ 

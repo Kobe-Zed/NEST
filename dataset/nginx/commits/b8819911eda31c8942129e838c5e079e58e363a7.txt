@@ -1,0 +1,18 @@
+From b8819911eda31c8942129e838c5e079e58e363a7 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Mon, 5 Sep 2011 13:14:34 +0000
+Subject: [PATCH] release-1.1.2 tag
+
+---
+ .hgtags | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.hgtags b/.hgtags
+index 4073f5da22..c1d263d170 100644
+--- a/.hgtags
++++ b/.hgtags
+@@ -316,3 +316,4 @@ c9c2805ac9245cc48ce6efeba2b4a444f859d6aa release-1.0.4
+ fa2c37b1122c2c983b6e91d1188e387d72dde4d6 release-1.0.5
+ f31aea5b06654c9163be5acd6d9b7aaf0fdf6b33 release-1.1.0
+ 44bf95f670656fae01ccb266b3863843ea13d324 release-1.1.1
++da1289482a143dfa016769649bdff636c26f53c8 release-1.1.2

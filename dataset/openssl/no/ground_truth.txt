@@ -1,0 +1,269 @@
+Patch 1: Sec
+A1, apps/apps.c, 310, +,         else if (!verify), 1
+A2, apps/apps.c, 311, +,             pw_min_len = 0;, 1
+
+Patch 0:
+D1, apps/x509.c, 2, -,  * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A3, apps/x509.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D4, crypto/bn/bn_div.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A6, crypto/bn/bn_div.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D7, crypto/bn/bn_exp.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A11, crypto/bn/bn_exp.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D9, crypto/ec/curve448/curve448.c, 2, -,  * Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A14, crypto/ec/curve448/curve448.c, 2, +,  * Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D10, crypto/ec/ecp_nistz256.c, 2, -,  * Copyright 2014-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A16, crypto/ec/ecp_nistz256.c, 2, +,  * Copyright 2014-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D22, crypto/err/err.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A40, crypto/err/err.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D29, crypto/evp/evp_enc.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A78, crypto/evp/evp_enc.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D33, crypto/evp/evp_local.h, 2, -,  * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A84, crypto/evp/evp_local.h, 2, +,  * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D35, crypto/init.c, 2, -,  * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A86, crypto/init.c, 2, +,  * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D46, crypto/s390x_arch.h, 2, -,  * Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A88, crypto/s390x_arch.h, 2, +,  * Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D47, crypto/s390xcap.c, 2, -,  * Copyright 2010-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A92, crypto/s390xcap.c, 2, +,  * Copyright 2010-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D48, include/openssl/opensslv.h, 2, -,  * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A96, include/openssl/opensslv.h, 2, +,  * Copyright 1999-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D51, ssl/s3_enc.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A99, ssl/s3_enc.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D52, ssl/ssl_init.c, 2, -,  * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A102, ssl/ssl_init.c, 2, +,  * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D69, ssl/ssl_lib.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A104, ssl/ssl_lib.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D70, ssl/ssl_txt.c, 2, -,  * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A107, ssl/ssl_txt.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D73, ssl/statem/statem_clnt.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A110, ssl/statem/statem_clnt.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D74, ssl/statem/statem_dtls.c, 2, -,  * Copyright 2005-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A116, ssl/statem/statem_dtls.c, 2, +,  * Copyright 2005-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D78, ssl/statem/statem_srvr.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A120, ssl/statem/statem_srvr.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D85, ssl/t1_enc.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A136, ssl/t1_enc.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+
+Patch 2:
+A4, apps/x509.c, 593, +,         if (!X509_set_issuer_name(x, X509_get_subject_name(xca))), 2
+A5, apps/x509.c, 594, +,             goto end;, 2
+D2, apps/x509.c, 990, -,     if (!X509_set_issuer_name(x, X509_get_subject_name(xca))), 2
+D3, apps/x509.c, 991, -,         goto end;, 2
+
+Patch 3: Sec
+D5, crypto/bn/bn_div.c, 449, -,     if (rm != NULL), 3
+D6, crypto/bn/bn_div.c, 450, -,         bn_rshift_fixed_top(rm, snum, norm_shift);, 3
+A7, crypto/bn/bn_div.c, 449, +,, 3
+A8, crypto/bn/bn_div.c, 450, +,     if (rm != NULL && bn_rshift_fixed_top(rm, snum, norm_shift) == 0), 3
+A9, crypto/bn/bn_div.c, 451, +,         goto err;, 3
+A10, crypto/bn/bn_div.c, 452, +,, 3
+
+Patch 4:
+A12, crypto/bn/bn_exp.c, 191, +,     BN_RECP_CTX_init(&recp);, 4
+A13, crypto/bn/bn_exp.c, 192, +,, 4
+D8, crypto/bn/bn_exp.c, 197, -,     BN_RECP_CTX_init(&recp);, 4
+
+Patch 5: Sec
+A15, crypto/ec/curve448/curve448.c, 580, +,             assert(pos < 32);       /* can't fail since current & 0xFFFF != 0 */, 5
+
+Patch 6: Sec
+A17, crypto/ec/ecp_nistz256.c, 976, +,     memset(&p, 0, sizeof(p));, 6
+
+Patch 7: Sec
+A18, crypto/engine/eng_dyn.c, 396, +, /*, 7
+A19, crypto/engine/eng_dyn.c, 397, +,  * Unfortunately the version checker does not distinguish between, 7
+A20, crypto/engine/eng_dyn.c, 398, +,  * engines built for openssl 1.1.x and openssl 3.x, but loading, 7
+A21, crypto/engine/eng_dyn.c, 399, +,  * an engine that is built for openssl 3.x will cause a fatal, 7
+A22, crypto/engine/eng_dyn.c, 400, +,  * error.  Detect such engines, since EVP_PKEY_get_base_id is exported, 7
+A23, crypto/engine/eng_dyn.c, 401, +,  * as a function in openssl 3.x, while it is named EVP_PKEY_base_id, 7
+A24, crypto/engine/eng_dyn.c, 402, +,  * in openssl 1.1.x.  Therefore we take the presence of that symbol, 7
+A25, crypto/engine/eng_dyn.c, 403, +,  * as an indication that the engine will be incompatible., 7
+A26, crypto/engine/eng_dyn.c, 404, +,  */, 7
+A27, crypto/engine/eng_dyn.c, 405, +, static int using_libcrypto_3(dynamic_data_ctx *ctx), 7
+A28, crypto/engine/eng_dyn.c, 406, +, {, 7
+A29, crypto/engine/eng_dyn.c, 407, +,     int ret;, 7
+A30, crypto/engine/eng_dyn.c, 408, +,, 7
+A31, crypto/engine/eng_dyn.c, 409, +,     ERR_set_mark();, 7
+A32, crypto/engine/eng_dyn.c, 410, +,     ret = DSO_bind_func(ctx->dynamic_dso, "EVP_PKEY_get_base_id") != NULL;, 7
+A33, crypto/engine/eng_dyn.c, 411, +,     ERR_pop_to_mark();, 7
+A34, crypto/engine/eng_dyn.c, 412, +,, 7
+A35, crypto/engine/eng_dyn.c, 413, +,     return ret;, 7
+A36, crypto/engine/eng_dyn.c, 414, +, }, 7
+A37, crypto/engine/eng_dyn.c, 415, +,, 7
+D11, crypto/engine/eng_dyn.c, 445, -,          * old., 7
+D12, crypto/engine/eng_dyn.c, 446, -,          * Unfortunately the version checker does not distinguish between, 7
+D13, crypto/engine/eng_dyn.c, 447, -,          * engines built for openssl 1.1.x and openssl 3.x, but loading, 7
+D14, crypto/engine/eng_dyn.c, 448, -,          * an engine that is built for openssl 3.x will cause a fatal, 7
+D15, crypto/engine/eng_dyn.c, 449, -,          * error.  Detect such engines, since EVP_PKEY_get_base_id is exported, 7
+D16, crypto/engine/eng_dyn.c, 450, -,          * as a function in openssl 3.x, while it is named EVP_PKEY_base_id, 7
+D17, crypto/engine/eng_dyn.c, 451, -,          * in openssl 1.1.x.  Therefore we take the presence of that symbol, 7
+D18, crypto/engine/eng_dyn.c, 452, -,          * as an indication that the engine will be incompatible., 7
+A38, crypto/engine/eng_dyn.c, 465, +,          * old. Also fail if this is engine for openssl 3.x., 7
+D19, crypto/engine/eng_dyn.c, 454, -,         if (vcheck_res < OSSL_DYNAMIC_OLDEST, 7
+D20, crypto/engine/eng_dyn.c, 455, -,                 || DSO_bind_func(ctx->dynamic_dso,, 7
+D21, crypto/engine/eng_dyn.c, 456, -,                                  "EVP_PKEY_get_base_id") != NULL) {, 7
+A39, crypto/engine/eng_dyn.c, 467, +,         if (vcheck_res < OSSL_DYNAMIC_OLDEST || using_libcrypto_3(ctx)) {, 7
+
+Patch 9:
+A41, crypto/err/err.c, 26, +, #ifndef OPENSSL_NO_ERR, 9
+A42, crypto/err/err.c, 28, +, #endif, 9
+A46, crypto/err/err.c, 148, +, #ifndef OPENSSL_NO_ERR, 9
+A47, crypto/err/err.c, 150, +, #endif, 9
+A48, crypto/err/err.c, 156, +, #ifndef OPENSSL_NO_ERR, 9
+A49, crypto/err/err.c, 158, +, #endif, 9
+A50, crypto/err/err.c, 165, +, #ifndef OPENSSL_NO_ERR, 9
+D26, crypto/err/err.c, 187, -, #ifndef OPENSSL_NO_ERR, 9
+A51, crypto/err/err.c, 308, +, #ifndef OPENSSL_NO_ERR, 9
+A52, crypto/err/err.c, 316, +, #endif, 9
+A53, crypto/err/err.c, 326, +, #ifndef OPENSSL_NO_ERR, 9
+A54, crypto/err/err.c, 329, +, #endif, 9
+A55, crypto/err/err.c, 332, +, #ifndef OPENSSL_NO_ERR, 9
+A56, crypto/err/err.c, 356, +, #endif, 9
+A57, crypto/err/err.c, 375, +, #ifndef OPENSSL_NO_ERR, 9
+A58, crypto/err/err.c, 381, +, #endif, 9
+A59, crypto/err/err.c, 382, +,, 9
+A60, crypto/err/err.c, 388, +, #ifndef OPENSSL_NO_ERR, 9
+A61, crypto/err/err.c, 392, +, #endif, 9
+A62, crypto/err/err.c, 393, +,, 9
+A63, crypto/err/err.c, 399, +, #ifndef OPENSSL_NO_ERR, 9
+A64, crypto/err/err.c, 411, +, #endif, 9
+A65, crypto/err/err.c, 418, +,     /* obsolete */, 9
+A66, crypto/err/err.c, 658, +, #ifndef OPENSSL_NO_ERR, 9
+A67, crypto/err/err.c, 670, +, #else, 9
+A68, crypto/err/err.c, 671, +,     return NULL;, 9
+A69, crypto/err/err.c, 672, +, #endif, 9
+A70, crypto/err/err.c, 677, +, #ifndef OPENSSL_NO_ERR, 9
+A71, crypto/err/err.c, 690, +, #else, 9
+A72, crypto/err/err.c, 691, +,     return NULL;, 9
+A73, crypto/err/err.c, 692, +, #endif, 9
+A74, crypto/err/err.c, 697, +, #ifndef OPENSSL_NO_ERR, 9
+A75, crypto/err/err.c, 714, +, #else, 9
+A76, crypto/err/err.c, 715, +,     return NULL;, 9
+A77, crypto/err/err.c, 716, +, #endif, 9
+
+Patch 8:
+D23, crypto/err/err.c, 79, -, # ifdef OPENSSL_SYS_WINDOWS, 8
+A43, crypto/err/err.c, 81, +, #ifdef OPENSSL_SYS_WINDOWS, 8
+D24, crypto/err/err.c, 81, -, # endif, 8
+A44, crypto/err/err.c, 83, +, #endif, 8
+
+Patch 10: Sec
+D25, crypto/err/err.c, 144, -, static CRYPTO_RWLOCK *err_string_lock;, 10
+A45, crypto/err/err.c, 146, +, static CRYPTO_RWLOCK *err_string_lock = NULL;, 10
+
+Patch 11:
+D27, crypto/err/err.c, 398, -,     if (!RUN_ONCE(&err_string_init, do_err_strings_init)), 11
+D28, crypto/err/err.c, 399, -,         return;, 11
+
+Patch 12:
+D30, crypto/evp/evp_enc.c, 284, -, int is_partially_overlapping(const void *ptr1, const void *ptr2, int len), 12
+A79, crypto/evp/evp_enc.c, 284, +, int is_partially_overlapping(const void *ptr1, const void *ptr2, size_t len), 12
+D31, crypto/evp/evp_enc.c, 302, -,     int i, j, bl, cmpl = inl;, 12
+A80, crypto/evp/evp_enc.c, 302, +,     int i, j, bl;, 12
+A81, crypto/evp/evp_enc.c, 303, +,     size_t cmpl = (size_t)inl;, 12
+D32, crypto/evp/evp_enc.c, 467, -,     int fix_len, cmpl = inl;, 12
+A82, crypto/evp/evp_enc.c, 468, +,     int fix_len;, 12
+A83, crypto/evp/evp_enc.c, 470, +,     size_t cmpl = (size_t)inl;, 12
+D34, crypto/evp/evp_local.h, 68, -, int is_partially_overlapping(const void *ptr1, const void *ptr2, int len);, 12
+A85, crypto/evp/evp_local.h, 68, +, int is_partially_overlapping(const void *ptr1, const void *ptr2, size_t len);, 12
+
+Patch 13:
+D36, crypto/init.c, 214, -, static int load_crypto_strings_inited = 0;, 13
+A87, crypto/init.c, 214, +,, 13
+D37, crypto/init.c, 228, -,     load_crypto_strings_inited = 1;, 13
+D38, crypto/init.c, 552, -,     if (load_crypto_strings_inited) {, 13
+D39, crypto/init.c, 553, -, #ifdef OPENSSL_INIT_DEBUG, 13
+D40, crypto/init.c, 554, -,         fprintf(stderr, "OPENSSL_INIT: OPENSSL_cleanup: ", 13
+D41, crypto/init.c, 555, -,                         "err_free_strings_int()\n");, 13
+D42, crypto/init.c, 556, -, #endif, 13
+D43, crypto/init.c, 557, -,         err_free_strings_int();, 13
+D44, crypto/init.c, 558, -,     }, 13
+D45, crypto/init.c, 559, -,, 13
+D53, ssl/ssl_init.c, 119, -, static int ssl_strings_inited = 0;, 13
+A103, ssl/ssl_init.c, 119, +,, 13
+D54, ssl/ssl_init.c, 132, -,     ssl_strings_inited = 1;, 13
+D55, ssl/ssl_init.c, 160, -,, 13
+D56, ssl/ssl_init.c, 161, -,     if (ssl_strings_inited) {, 13
+D57, ssl/ssl_init.c, 162, -, #ifdef OPENSSL_INIT_DEBUG, 13
+D58, ssl/ssl_init.c, 163, -,         fprintf(stderr, "OPENSSL_INIT: ssl_library_stop: ", 13
+D59, ssl/ssl_init.c, 164, -,                 "err_free_strings_int()\n");, 13
+D60, ssl/ssl_init.c, 165, -, #endif, 13
+D61, ssl/ssl_init.c, 166, -,         /*, 13
+D62, ssl/ssl_init.c, 167, -,          * If both crypto and ssl error strings are inited we will end up, 13
+D63, ssl/ssl_init.c, 168, -,          * calling err_free_strings_int() twice - but that's ok. The second, 13
+D64, ssl/ssl_init.c, 169, -,          * time will be a no-op. It's easier to do that than to try and track, 13
+D65, ssl/ssl_init.c, 170, -,          * between the two libraries whether they have both been inited., 13
+D66, ssl/ssl_init.c, 171, -,          */, 13
+D67, ssl/ssl_init.c, 172, -,         err_free_strings_int();, 13
+D68, ssl/ssl_init.c, 173, -,     }, 13
+
+Patch 14:
+A89, crypto/s390x_arch.h, 50, +, #if defined(__GNUC__) && defined(__linux), 14
+A90, crypto/s390x_arch.h, 51, +, __attribute__ ((visibility("hidden"))), 14
+A91, crypto/s390x_arch.h, 52, +, #endif, 14
+A93, crypto/s390xcap.c, 29, +, #if defined(__GNUC__) && defined(__linux), 14
+A94, crypto/s390xcap.c, 30, +, __attribute__ ((visibility("hidden"))), 14
+A95, crypto/s390xcap.c, 31, +, #endif, 14
+
+Patch 15:
+D49, include/openssl/opensslv.h, 42, -, # define OPENSSL_VERSION_NUMBER  0x101010efL, 15
+D50, include/openssl/opensslv.h, 43, -, # define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1n  15 Mar 2022", 15
+A97, include/openssl/opensslv.h, 42, +, # define OPENSSL_VERSION_NUMBER  0x101010ffL, 15
+A98, include/openssl/opensslv.h, 43, +, # define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1o  3 May 2022", 15
+
+Patch 16: Sec
+A100, ssl/s3_enc.c, 592, +,     case SSL_AD_MISSING_EXTENSION:, 16
+A101, ssl/s3_enc.c, 593, +,         return SSL_AD_HANDSHAKE_FAILURE;, 16
+A137, ssl/t1_enc.c, 675, +,     case SSL_AD_MISSING_EXTENSION:, 16
+A138, ssl/t1_enc.c, 676, +,         return SSL_AD_HANDSHAKE_FAILURE;, 16
+
+Patch 17: Sec
+A105, ssl/ssl_lib.c, 2087, +,             memset(&args, 0, sizeof(args));, 17
+A106, ssl/ssl_lib.c, 3713, +,             memset(&args, 0, sizeof(args));, 17
+
+Patch 18:
+D71, ssl/ssl_txt.c, 133, -,         if (BIO_printf(bp, "\n    Start Time: %ld", x->time) <= 0), 18
+A108, ssl/ssl_txt.c, 133, +,         if (BIO_printf(bp, "\n    Start Time: %lld", (long long)x->time) <= 0), 18
+D72, ssl/ssl_txt.c, 137, -,         if (BIO_printf(bp, "\n    Timeout   : %ld (sec)", x->timeout) <= 0), 18
+A109, ssl/ssl_txt.c, 137, +,         if (BIO_printf(bp, "\n    Timeout   : %lld (sec)", (long long)x->timeout) <= 0), 18
+
+Patch 19: Sec
+A111, ssl/statem/statem_clnt.c, 1425, +,         if (s->hello_retry_request != SSL_HRR_NONE) {, 19
+A112, ssl/statem/statem_clnt.c, 1426, +,             SSLfatal(s, SSL_AD_UNEXPECTED_MESSAGE,, 19
+A113, ssl/statem/statem_clnt.c, 1427, +,                      SSL_F_TLS_PROCESS_SERVER_HELLO, SSL_R_UNEXPECTED_MESSAGE);, 19
+A114, ssl/statem/statem_clnt.c, 1428, +,             goto err;, 19
+A115, ssl/statem/statem_clnt.c, 1429, +,         }, 19
+
+Patch 20:
+D75, ssl/statem/statem_dtls.c, 221, -,         if (len > s->max_send_fragment), 20
+D76, ssl/statem/statem_dtls.c, 222, -,             len = s->max_send_fragment;, 20
+A117, ssl/statem/statem_dtls.c, 221, +,         if (len > ssl_get_max_send_fragment(s)), 20
+A118, ssl/statem/statem_dtls.c, 222, +,             len = ssl_get_max_send_fragment(s);, 20
+
+Patch 21: Sec
+D77, ssl/statem/statem_dtls.c, 244, -,         if (ret < 0) {, 21
+A119, ssl/statem/statem_dtls.c, 244, +,         if (ret <= 0) {, 21
+
+Patch 22:
+A121, ssl/statem/statem_srvr.c, 3823, +,     uint32_t timeout = (uint32_t)s->session->timeout;, 22
+A122, ssl/statem/statem_srvr.c, 3824, +,, 22
+D79, ssl/statem/statem_srvr.c, 3824, -,      * Ticket lifetime hint: For TLSv1.2 this is advisory only and we leave this, 22
+D80, ssl/statem/statem_srvr.c, 3825, -,      * unspecified for resumed session (for simplicity)., 22
+A123, ssl/statem/statem_srvr.c, 3826, +,      * Ticket lifetime hint:, 22
+D81, ssl/statem/statem_srvr.c, 3827, -,      * timeout., 22
+A124, ssl/statem/statem_srvr.c, 3828, +,      * timeout, limited to a 1 week period per RFC8446., 22
+A125, ssl/statem/statem_srvr.c, 3829, +,      * For TLSv1.2 this is advisory only and we leave this unspecified for, 22
+A126, ssl/statem/statem_srvr.c, 3830, +,      * resumed session (for simplicity)., 22
+D82, ssl/statem/statem_srvr.c, 3829, -,     if (!WPACKET_put_bytes_u32(pkt,, 22
+D83, ssl/statem/statem_srvr.c, 3830, -,                                (s->hit && !SSL_IS_TLS13(s)), 22
+D84, ssl/statem/statem_srvr.c, 3831, -,                                ? 0 : s->session->timeout)) {, 22
+A127, ssl/statem/statem_srvr.c, 3832, +, #define ONE_WEEK_SEC (7 * 24 * 60 * 60), 22
+A128, ssl/statem/statem_srvr.c, 3833, +,, 22
+A129, ssl/statem/statem_srvr.c, 3834, +,     if (SSL_IS_TLS13(s)) {, 22
+A130, ssl/statem/statem_srvr.c, 3835, +,         if (s->session->timeout > ONE_WEEK_SEC), 22
+A131, ssl/statem/statem_srvr.c, 3836, +,             timeout = ONE_WEEK_SEC;, 22
+A132, ssl/statem/statem_srvr.c, 3837, +,     } else if (s->hit), 22
+A133, ssl/statem/statem_srvr.c, 3838, +,         timeout = 0;, 22
+A134, ssl/statem/statem_srvr.c, 3839, +,, 22
+A135, ssl/statem/statem_srvr.c, 3840, +,     if (!WPACKET_put_bytes_u32(pkt, timeout)) {, 22
+

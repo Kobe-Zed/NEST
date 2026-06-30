@@ -1,0 +1,955 @@
+diff --git a/apps/apps.c b/apps/apps.c
+index c06241abb9..1a92271595 100644
+--- a/apps/apps.c
++++ b/apps/apps.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -302,0 +303 @@ int password_callback(char *buf, int bufsiz, int verify, PW_CB_DATA *cb_tmp)
++        int pw_min_len = PW_MIN_LENGTH;
+@@ -305,0 +307,3 @@ int password_callback(char *buf, int bufsiz, int verify, PW_CB_DATA *cb_tmp)
++        if (cb_data != NULL && cb_data->password != NULL
++                && *(const char*)cb_data->password != '\0')
++            pw_min_len = 1;
+@@ -320 +324 @@ int password_callback(char *buf, int bufsiz, int verify, PW_CB_DATA *cb_tmp)
+-                                 PW_MIN_LENGTH, bufsiz - 1);
++                                 pw_min_len, bufsiz - 1);
+@@ -325 +329 @@ int password_callback(char *buf, int bufsiz, int verify, PW_CB_DATA *cb_tmp)
+-                                      PW_MIN_LENGTH, bufsiz - 1, buf);
++                                      pw_min_len, bufsiz - 1, buf);
+diff --git a/apps/openssl.c b/apps/openssl.c
+index ff7b759a40..f35d57f264 100644
+--- a/apps/openssl.c
++++ b/apps/openssl.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -123 +122,0 @@ int main(int argc, char *argv[])
+-    char **copied_argv = NULL;
+@@ -140 +139 @@ int main(int argc, char *argv[])
+-    copied_argv = argv = copy_argv(&argc, argv);
++    argv = copy_argv(&argc, argv);
+@@ -261 +259,0 @@ int main(int argc, char *argv[])
+-    OPENSSL_free(copied_argv);
+diff --git a/apps/passwd.c b/apps/passwd.c
+index d741d05335..af08ccd4ac 100644
+--- a/apps/passwd.c
++++ b/apps/passwd.c
+@@ -2 +2 @@
+- * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -410 +410 @@ static char *md5crypt(const char *passwd, const char *magic, const char *salt)
+-        return NULL;
++        goto err;
+@@ -636 +636 @@ static char *shacrypt(const char *passwd, const char *magic, const char *salt)
+-        return NULL;
++        goto err;
+@@ -647 +647 @@ static char *shacrypt(const char *passwd, const char *magic, const char *salt)
+-        return NULL;
++        goto err;
+@@ -664 +664 @@ static char *shacrypt(const char *passwd, const char *magic, const char *salt)
+-        return NULL;
++        goto err;
+diff --git a/apps/s_client.c b/apps/s_client.c
+index 121cd1444f..00effc8037 100644
+--- a/apps/s_client.c
++++ b/apps/s_client.c
+@@ -940,0 +941 @@ int s_client_main(int argc, char **argv)
++    char *sname_alloc = NULL;
+@@ -1590,0 +1592,9 @@ int s_client_main(int argc, char **argv)
++        if (servername == NULL && !noservername) {
++            res = BIO_parse_hostserv(connectstr, &sname_alloc, NULL, BIO_PARSE_PRIO_HOST);
++            if (!res) {
++                BIO_printf(bio_err,
++                        "%s: -connect argument malformed or ambiguous\n", prog);
++                goto end;
++            }
++            servername = sname_alloc;
++        }
+@@ -3151,0 +3162 @@ int s_client_main(int argc, char **argv)
++    OPENSSL_free(sname_alloc);
+diff --git a/apps/s_socket.c b/apps/s_socket.c
+index aee366d5f4..96f16d2931 100644
+--- a/apps/s_socket.c
++++ b/apps/s_socket.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -150 +150 @@ int init_client(int *sock, const char *host, const char *port,
+-                         protocol == IPPROTO_TCP ? BIO_SOCK_NODELAY : 0)) {
++                         BIO_ADDRINFO_protocol(ai) == IPPROTO_TCP ? BIO_SOCK_NODELAY : 0)) {
+diff --git a/apps/vms_decc_argv.c b/apps/vms_decc_argv.c
+new file mode 100644
+index 0000000000..1771246a2e
+--- /dev/null
++++ b/apps/vms_decc_argv.c
+@@ -0,0 +1,66 @@
++/*
++ * Copyright 2015-2022 The OpenSSL Project Authors. All Rights Reserved.
++ *
++ * Licensed under the Apache License 2.0 (the "License").  You may not use
++ * this file except in compliance with the License.  You can obtain a copy
++ * in the file LICENSE in the source distribution or at
++ * https://www.openssl.org/source/license.html
++ */
++
++#include <stdlib.h>
++#include <openssl/crypto.h>
++#include "apps.h"                /* for app_malloc() and copy_argv() */
++
++char **newargv = NULL;
++
++static void cleanup_argv(void)
++{
++    OPENSSL_free(newargv);
++    newargv = NULL;
++}
++
++char **copy_argv(int *argc, char *argv[])
++{
++    /*-
++     * The note below is for historical purpose.  On VMS now we always
++     * copy argv "safely."
++     *
++     * 2011-03-22 SMS.
++     * If we have 32-bit pointers everywhere, then we're safe, and
++     * we bypass this mess, as on non-VMS systems.
++     * Problem 1: Compaq/HP C before V7.3 always used 32-bit
++     * pointers for argv[].
++     * Fix 1: For a 32-bit argv[], when we're using 64-bit pointers
++     * everywhere else, we always allocate and use a 64-bit
++     * duplicate of argv[].
++     * Problem 2: Compaq/HP C V7.3 (Alpha, IA64) before ECO1 failed
++     * to NULL-terminate a 64-bit argv[].  (As this was written, the
++     * compiler ECO was available only on IA64.)
++     * Fix 2: Unless advised not to (VMS_TRUST_ARGV), we test a
++     * 64-bit argv[argc] for NULL, and, if necessary, use a
++     * (properly) NULL-terminated (64-bit) duplicate of argv[].
++     * The same code is used in either case to duplicate argv[].
++     * Some of these decisions could be handled in preprocessing,
++     * but the code tends to get even uglier, and the penalty for
++     * deciding at compile- or run-time is tiny.
++     */
++
++    int i, count = *argc;
++    char **p = newargv;
++
++    cleanup_argv();
++
++    newargv = app_malloc(sizeof(*newargv) * (count + 1), "argv copy");
++    if (newargv == NULL)
++        return NULL;
++
++    /* Register automatic cleanup on first use */
++    if (p == NULL)
++        OPENSSL_atexit(cleanup_argv);
++
++    for (i = 0; i < count; i++)
++        newargv[i] = argv[i];
++    newargv[i] = NULL;
++    *argc = i;
++    return newargv;
++}
+diff --git a/apps/vms_decc_init.c b/apps/vms_decc_init.c
+index f83f7168ef..a2dc268cb2 100644
+--- a/apps/vms_decc_init.c
++++ b/apps/vms_decc_init.c
+@@ -2 +2 @@
+- * Copyright 2010-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2010-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -28,2 +27,0 @@
+-# include "apps.h"
+-
+@@ -66,36 +63,0 @@ decc_feat_t decc_feat_array[] = {
+-char **copy_argv(int *argc, char *argv[])
+-{
+-    /*-
+-     * The note below is for historical purpose.  On VMS now we always
+-     * copy argv "safely."
+-     *
+-     * 2011-03-22 SMS.
+-     * If we have 32-bit pointers everywhere, then we're safe, and
+-     * we bypass this mess, as on non-VMS systems.
+-     * Problem 1: Compaq/HP C before V7.3 always used 32-bit
+-     * pointers for argv[].
+-     * Fix 1: For a 32-bit argv[], when we're using 64-bit pointers
+-     * everywhere else, we always allocate and use a 64-bit
+-     * duplicate of argv[].
+-     * Problem 2: Compaq/HP C V7.3 (Alpha, IA64) before ECO1 failed
+-     * to NULL-terminate a 64-bit argv[].  (As this was written, the
+-     * compiler ECO was available only on IA64.)
+-     * Fix 2: Unless advised not to (VMS_TRUST_ARGV), we test a
+-     * 64-bit argv[argc] for NULL, and, if necessary, use a
+-     * (properly) NULL-terminated (64-bit) duplicate of argv[].
+-     * The same code is used in either case to duplicate argv[].
+-     * Some of these decisions could be handled in preprocessing,
+-     * but the code tends to get even uglier, and the penalty for
+-     * deciding at compile- or run-time is tiny.
+-     */
+-
+-    int i, count = *argc;
+-    char **newargv = app_malloc(sizeof(*newargv) * (count + 1), "argv copy");
+-
+-    for (i = 0; i < count; i++)
+-        newargv[i] = argv[i];
+-    newargv[i] = NULL;
+-    *argc = i;
+-    return newargv;
+-}
+-
+diff --git a/crypto/asn1/charmap.h b/crypto/asn1/charmap.h
+index e234c9e615..5630291bd5 100644
+--- a/crypto/asn1/charmap.h
++++ b/crypto/asn1/charmap.h
+@@ -5 +5 @@
+- * Copyright 2000-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+diff --git a/crypto/bio/b_addr.c b/crypto/bio/b_addr.c
+index 8ea32bce40..0af7a330bc 100644
+--- a/crypto/bio/b_addr.c
++++ b/crypto/bio/b_addr.c
+@@ -2 +2 @@
+- * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -747 +747 @@ int BIO_lookup_ex(const char *host, const char *service, int lookup_type,
+-#ifdef OPENSSL_SYS_WINDOWS
++#if defined(OPENSSL_SYS_WINDOWS) || defined(OPENSSL_SYS_MSDOS)
+diff --git a/crypto/bn/bn_exp2.c b/crypto/bn/bn_exp2.c
+index e542abe46f..eac0896e68 100644
+--- a/crypto/bn/bn_exp2.c
++++ b/crypto/bn/bn_exp2.c
+@@ -2 +2 @@
+- * Copyright 1995-2017 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -35 +35 @@ int BN_mod_exp2_mont(BIGNUM *rr, const BIGNUM *a1, const BIGNUM *p1,
+-    if (!(m->d[0] & 1)) {
++    if (!BN_is_odd(m)) {
+diff --git a/crypto/bn/bn_prime.h b/crypto/bn/bn_prime.h
+index 1a25c28577..8f2d7e995a 100644
+--- a/crypto/bn/bn_prime.h
++++ b/crypto/bn/bn_prime.h
+@@ -5 +5 @@
+- * Copyright 1998-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1998-2022 The OpenSSL Project Authors. All Rights Reserved.
+diff --git a/crypto/bn/bn_print.c b/crypto/bn/bn_print.c
+index 69749a9fa7..17ac6e7cac 100644
+--- a/crypto/bn/bn_print.c
++++ b/crypto/bn/bn_print.c
+@@ -145 +145 @@ int BN_hex2bn(BIGNUM **bn, const char *a)
+-        goto err;
++        return 0;
+diff --git a/crypto/bn/bn_sqrt.c b/crypto/bn/bn_sqrt.c
+index 1723d5ded5..6a42ce8a94 100644
+--- a/crypto/bn/bn_sqrt.c
++++ b/crypto/bn/bn_sqrt.c
+@@ -2 +2 @@
+- * Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -17 +17,2 @@ BIGNUM *BN_mod_sqrt(BIGNUM *in, const BIGNUM *a, const BIGNUM *p, BN_CTX *ctx)
+- * Theory", algorithm 1.5.1). 'p' must be prime!
++ * Theory", algorithm 1.5.1). 'p' must be prime, otherwise an error or
++ * an incorrect "result" will be returned.
+@@ -304,9 +305,9 @@ BIGNUM *BN_mod_sqrt(BIGNUM *in, const BIGNUM *a, const BIGNUM *p, BN_CTX *ctx)
+-        /* find smallest  i  such that  b^(2^i) = 1 */
+-        i = 1;
+-        if (!BN_mod_sqr(t, b, p, ctx))
+-            goto end;
+-        while (!BN_is_one(t)) {
+-            i++;
+-            if (i == e) {
+-                BNerr(BN_F_BN_MOD_SQRT, BN_R_NOT_A_SQUARE);
+-                goto end;
++        /* Find the smallest i, 0 < i < e, such that b^(2^i) = 1. */
++        for (i = 1; i < e; i++) {
++            if (i == 1) {
++                if (!BN_mod_sqr(t, b, p, ctx))
++                    goto end;
++
++            } else {
++                if (!BN_mod_mul(t, t, t, p, ctx))
++                    goto end;
+@@ -314,2 +315,7 @@ BIGNUM *BN_mod_sqrt(BIGNUM *in, const BIGNUM *a, const BIGNUM *p, BN_CTX *ctx)
+-            if (!BN_mod_mul(t, t, t, p, ctx))
+-                goto end;
++            if (BN_is_one(t))
++                break;
++        }
++        /* If not found, a is not a square or p is not prime. */
++        if (i >= e) {
++            BNerr(BN_F_BN_MOD_SQRT, BN_R_NOT_A_SQUARE);
++            goto end;
+diff --git a/crypto/conf/conf_def.h b/crypto/conf/conf_def.h
+index 1e4a03e10b..0490236287 100644
+--- a/crypto/conf/conf_def.h
++++ b/crypto/conf/conf_def.h
+@@ -5 +5 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+diff --git a/crypto/engine/eng_all.c b/crypto/engine/eng_all.c
+index b675ed7892..474a60c9bf 100644
+--- a/crypto/engine/eng_all.c
++++ b/crypto/engine/eng_all.c
+@@ -2 +2 @@
+- * Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -15,3 +14,0 @@ void ENGINE_load_builtin_engines(void)
+-    /* Some ENGINEs need this */
+-    OPENSSL_cpuid_setup();
+-
+diff --git a/crypto/engine/eng_dyn.c b/crypto/engine/eng_dyn.c
+index 87c762edb8..6a0ddc162d 100644
+--- a/crypto/engine/eng_dyn.c
++++ b/crypto/engine/eng_dyn.c
+@@ -2 +2 @@
+- * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -445,0 +446,7 @@ static int dynamic_load(ENGINE *e, dynamic_data_ctx *ctx)
++         * Unfortunately the version checker does not distinguish between
++         * engines built for openssl 1.1.x and openssl 3.x, but loading
++         * an engine that is built for openssl 3.x will cause a fatal
++         * error.  Detect such engines, since EVP_PKEY_get_base_id is exported
++         * as a function in openssl 3.x, while it is named EVP_PKEY_base_id
++         * in openssl 1.1.x.  Therefore we take the presence of that symbol
++         * as an indication that the engine will be incompatible.
+@@ -447 +454,3 @@ static int dynamic_load(ENGINE *e, dynamic_data_ctx *ctx)
+-        if (vcheck_res < OSSL_DYNAMIC_OLDEST) {
++        if (vcheck_res < OSSL_DYNAMIC_OLDEST
++                || DSO_bind_func(ctx->dynamic_dso,
++                                 "EVP_PKEY_get_base_id") != NULL) {
+diff --git a/crypto/evp/digest.c b/crypto/evp/digest.c
+index d1bfa274ca..01a6f251f5 100644
+--- a/crypto/evp/digest.c
++++ b/crypto/evp/digest.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -17,0 +18,16 @@
++
++static void cleanup_old_md_data(EVP_MD_CTX *ctx, int force)
++{
++    if (ctx->digest != NULL) {
++        if (ctx->digest->cleanup != NULL
++                && !EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_CLEANED))
++            ctx->digest->cleanup(ctx);
++        if (ctx->md_data != NULL && ctx->digest->ctx_size > 0
++                && (!EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_REUSE)
++                    || force)) {
++            OPENSSL_clear_free(ctx->md_data, ctx->digest->ctx_size);
++            ctx->md_data = NULL;
++        }
++    }
++}
++
+@@ -28,7 +44,2 @@ int EVP_MD_CTX_reset(EVP_MD_CTX *ctx)
+-    if (ctx->digest && ctx->digest->cleanup
+-        && !EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_CLEANED))
+-        ctx->digest->cleanup(ctx);
+-    if (ctx->digest && ctx->digest->ctx_size && ctx->md_data
+-        && !EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_REUSE)) {
+-        OPENSSL_clear_free(ctx->md_data, ctx->digest->ctx_size);
+-    }
++    cleanup_old_md_data(ctx, 0);
++
+@@ -78,0 +90 @@ int EVP_DigestInit_ex(EVP_MD_CTX *ctx, const EVP_MD *type, ENGINE *impl)
++
+@@ -122,4 +134,2 @@ int EVP_DigestInit_ex(EVP_MD_CTX *ctx, const EVP_MD *type, ENGINE *impl)
+-        if (ctx->digest && ctx->digest->ctx_size) {
+-            OPENSSL_clear_free(ctx->md_data, ctx->digest->ctx_size);
+-            ctx->md_data = NULL;
+-        }
++        cleanup_old_md_data(ctx, 1);
++
+diff --git a/crypto/lhash/lhash.c b/crypto/lhash/lhash.c
+index 9dc887d91e..603224975c 100644
+--- a/crypto/lhash/lhash.c
++++ b/crypto/lhash/lhash.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -346 +346,2 @@ unsigned long OPENSSL_LH_strhash(const char *c)
+-        ret = (ret << r) | (ret >> (32 - r));
++        /* cast to uint64_t to avoid 32 bit shift of 32 bit value */
++        ret = (ret << r) | (unsigned long)((uint64_t)ret >> (32 - r));
+@@ -367 +368,2 @@ unsigned long openssl_lh_strcasehash(const char *c)
+-        ret = (ret << r) | (ret >> (32 - r));
++        /* cast to uint64_t to avoid 32 bit shift of 32 bit value */
++        ret = (ret << r) | (unsigned long)((uint64_t)ret >> (32 - r));
+diff --git a/crypto/objects/obj_dat.c b/crypto/objects/obj_dat.c
+index 46006fe6cf..7e8de727f3 100644
+--- a/crypto/objects/obj_dat.c
++++ b/crypto/objects/obj_dat.c
+@@ -2 +2 @@
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -231 +231,2 @@ ASN1_OBJECT *OBJ_nid2obj(int n)
+-    } else if (added == NULL)
++    } else if (added == NULL) {
++        OBJerr(OBJ_F_OBJ_NID2OBJ, OBJ_R_UNKNOWN_NID);
+@@ -233 +234 @@ ASN1_OBJECT *OBJ_nid2obj(int n)
+-    else {
++    } else {
+diff --git a/crypto/objects/obj_dat.h b/crypto/objects/obj_dat.h
+index 24b49a2df2..63bf69e443 100644
+--- a/crypto/objects/obj_dat.h
++++ b/crypto/objects/obj_dat.h
+@@ -5 +5 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+diff --git a/crypto/objects/obj_xref.h b/crypto/objects/obj_xref.h
+index 5c3561ab7d..5ef094bbfd 100644
+--- a/crypto/objects/obj_xref.h
++++ b/crypto/objects/obj_xref.h
+@@ -5 +5 @@
+- * Copyright 1998-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1998-2022 The OpenSSL Project Authors. All Rights Reserved.
+diff --git a/crypto/ui/ui_openssl.c b/crypto/ui/ui_openssl.c
+index 9526c16536..0f630a5bd9 100644
+--- a/crypto/ui/ui_openssl.c
++++ b/crypto/ui/ui_openssl.c
+@@ -2 +2 @@
+- * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -574,0 +575,2 @@ static int close_console(UI *ui)
++    int ret = 1;
++
+@@ -587 +589 @@ static int close_console(UI *ui)
+-        return 0;
++        ret = 0;
+@@ -592 +594 @@ static int close_console(UI *ui)
+-    return 1;
++    return ret;
+diff --git a/crypto/x509/x509_vfy.c b/crypto/x509/x509_vfy.c
+index e404fcc602..b18489f67f 100644
+--- a/crypto/x509/x509_vfy.c
++++ b/crypto/x509/x509_vfy.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -2203,0 +2204,6 @@ int X509_STORE_CTX_purpose_inherit(X509_STORE_CTX *ctx, int def_purpose,
++    /*
++     * If purpose is set but we don't have a default then set the default to
++     * the current purpose
++     */
++    else if (def_purpose == 0)
++        def_purpose = purpose;
+@@ -2216,5 +2221,0 @@ int X509_STORE_CTX_purpose_inherit(X509_STORE_CTX *ctx, int def_purpose,
+-            /*
+-             * XXX: In the two callers above def_purpose is always 0, which is
+-             * not a known value, so idx will always be -1.  How is the
+-             * X509_TRUST_DEFAULT case actually supposed to be handled?
+-             */
+diff --git a/crypto/x509v3/v3_utl.c b/crypto/x509v3/v3_utl.c
+index f41c699b5a..a7ff4b4fb4 100644
+--- a/crypto/x509v3/v3_utl.c
++++ b/crypto/x509v3/v3_utl.c
+@@ -2 +2 @@
+- * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -541 +541,3 @@ static int append_ia5(STACK_OF(OPENSSL_STRING) **sk, const ASN1_IA5STRING *email
+-    if (emtmp == NULL)
++    if (emtmp == NULL) {
++        X509_email_free(*sk);
++        *sk = NULL;
+@@ -542,0 +545 @@ static int append_ia5(STACK_OF(OPENSSL_STRING) **sk, const ASN1_IA5STRING *email
++    }
+@@ -831 +834 @@ static int do_check_string(const ASN1_STRING *a, int cmp_type, equal_fn equal,
+-        if (rv > 0 && peername)
++        if (rv > 0 && peername != NULL) {
+@@ -832,0 +836,3 @@ static int do_check_string(const ASN1_STRING *a, int cmp_type, equal_fn equal,
++            if (*peername == NULL)
++                return -1;
++        }
+@@ -845 +851 @@ static int do_check_string(const ASN1_STRING *a, int cmp_type, equal_fn equal,
+-        if (rv > 0 && peername)
++        if (rv > 0 && peername != NULL) {
+@@ -846,0 +853,5 @@ static int do_check_string(const ASN1_STRING *a, int cmp_type, equal_fn equal,
++            if (*peername == NULL) {
++                OPENSSL_free(astr);
++                return -1;
++            }
++        }
+diff --git a/include/internal/sockets.h b/include/internal/sockets.h
+index 39186efef2..4fc1aecdbb 100644
+--- a/include/internal/sockets.h
++++ b/include/internal/sockets.h
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -32,0 +33,2 @@
++#   include <arpa/inet.h>
++#   include <netinet/tcp.h>
+diff --git a/include/openssl/engine.h b/include/openssl/engine.h
+index 0780f0fb5f..d707eaeb6e 100644
+--- a/include/openssl/engine.h
++++ b/include/openssl/engine.h
+@@ -2 +2 @@
+- * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -724,0 +725 @@ typedef int (*dynamic_bind_engine) (ENGINE *e, const char *id,
++            OPENSSL_init_crypto(OPENSSL_INIT_NO_ATEXIT, NULL); \
+diff --git a/include/openssl/obj_mac.h b/include/openssl/obj_mac.h
+index eb812ed18d..53516a06c6 100644
+--- a/include/openssl/obj_mac.h
++++ b/include/openssl/obj_mac.h
+@@ -5 +5 @@
+- * Copyright 2000-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 261d7cb326..c486264470 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -42,2 +42,2 @@ extern "C" {
+-# define OPENSSL_VERSION_NUMBER  0x101010dfL
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1m  14 Dec 2021"
++# define OPENSSL_VERSION_NUMBER  0x101010efL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1n  15 Mar 2022"
+diff --git a/ssl/s3_lib.c b/ssl/s3_lib.c
+index b256a4b935..e4cf007f82 100644
+--- a/ssl/s3_lib.c
++++ b/ssl/s3_lib.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -2174 +2174 @@ static SSL_CIPHER ssl3_ciphers[] = {
+-     SSL_kEDH,
++     SSL_kDHE,
+@@ -2190 +2190 @@ static SSL_CIPHER ssl3_ciphers[] = {
+-     SSL_kEDH,
++     SSL_kDHE,
+@@ -2206 +2206 @@ static SSL_CIPHER ssl3_ciphers[] = {
+-     SSL_kEDH,
++     SSL_kDHE,
+@@ -2238 +2238 @@ static SSL_CIPHER ssl3_ciphers[] = {
+-     SSL_kEDH,
++     SSL_kDHE,
+@@ -2254 +2254 @@ static SSL_CIPHER ssl3_ciphers[] = {
+-     SSL_kEDH,
++     SSL_kDHE,
+@@ -2270 +2270 @@ static SSL_CIPHER ssl3_ciphers[] = {
+-     SSL_kEDH,
++     SSL_kDHE,
+diff --git a/ssl/ssl_cert.c b/ssl/ssl_cert.c
+index e7feda81d0..eba96b207e 100644
+--- a/ssl/ssl_cert.c
++++ b/ssl/ssl_cert.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -904 +904 @@ static int ssl_security_default_callback(const SSL *s, const SSL_CTX *ctx,
+-    int level, minbits;
++    int level, minbits, pfs_mask;
+@@ -938,0 +939 @@ static int ssl_security_default_callback(const SSL *s, const SSL_CTX *ctx,
++            pfs_mask = SSL_kDHE | SSL_kECDHE | SSL_kDHEPSK | SSL_kECDHEPSK;
+@@ -940 +941 @@ static int ssl_security_default_callback(const SSL *s, const SSL_CTX *ctx,
+-                               !(c->algorithm_mkey & (SSL_kEDH | SSL_kEECDH)))
++                               !(c->algorithm_mkey & pfs_mask))
+diff --git a/test/asn1_internal_test.c b/test/asn1_internal_test.c
+index 865e058421..7414a4442c 100644
+--- a/test/asn1_internal_test.c
++++ b/test/asn1_internal_test.c
+@@ -2 +2 @@
+- * Copyright 1999-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -109,0 +110,26 @@ static int test_standard_methods(void)
++/**********************************************************************
++ *
++ * Regression test for issue where OBJ_nid2obj does not raise
++ * an error when a NID is not registered.
++ *
++ ***/
++static int test_nid2obj_nonexist(void)
++{
++    ASN1_OBJECT *obj;
++    unsigned long err;
++
++    obj = OBJ_nid2obj(INT_MAX);
++    if (!TEST_true(obj == NULL))
++        return 0;
++
++    err = ERR_get_error();
++
++    if (!TEST_int_eq(ERR_GET_FUNC(err), OBJ_F_OBJ_NID2OBJ))
++        return 0;
++
++    if (!TEST_int_eq(ERR_GET_REASON(err), OBJ_R_UNKNOWN_NID))
++        return 0;
++
++    return 1;
++}
++
+@@ -113,0 +140 @@ int setup_tests(void)
++    ADD_TEST(test_nid2obj_nonexist);
+diff --git a/test/bntest.c b/test/bntest.c
+index bab34ba54b..9273e86566 100644
+--- a/test/bntest.c
++++ b/test/bntest.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -1731,0 +1732,9 @@ static int file_modsqrt(STANZA *s)
++    if (BN_is_negative(mod_sqrt)) {
++        /* A negative testcase */
++        if (!TEST_ptr_null(BN_mod_sqrt(ret, a, p, ctx)))
++            goto err;
++
++        st = 1;
++        goto err;
++    }
++
+@@ -1733 +1742 @@ static int file_modsqrt(STANZA *s)
+-    if (!TEST_true(BN_mod_sqrt(ret, a, p, ctx))
++    if (!TEST_ptr(BN_mod_sqrt(ret, a, p, ctx))
+@@ -2800,0 +2810,44 @@ static int test_mod_exp_consttime(int i)
++/*
++ * Regression test to ensure BN_mod_exp2_mont fails safely if argument m is
++ * zero.
++ */
++static int test_mod_exp2_mont(void)
++{
++    int res = 0;
++    BIGNUM *exp_result = NULL;
++    BIGNUM *exp_a1 = NULL, *exp_p1 = NULL, *exp_a2 = NULL, *exp_p2 = NULL,
++           *exp_m = NULL;
++
++    if (!TEST_ptr(exp_result = BN_new())
++            || !TEST_ptr(exp_a1 = BN_new())
++            || !TEST_ptr(exp_p1 = BN_new())
++            || !TEST_ptr(exp_a2 = BN_new())
++            || !TEST_ptr(exp_p2 = BN_new())
++            || !TEST_ptr(exp_m = BN_new()))
++        goto err;
++
++    if (!TEST_true(BN_one(exp_a1))
++            || !TEST_true(BN_one(exp_p1))
++            || !TEST_true(BN_one(exp_a2))
++            || !TEST_true(BN_one(exp_p2)))
++        goto err;
++
++    BN_zero(exp_m);
++
++    /* input of 0 is even, so must fail */
++    if (!TEST_int_eq(BN_mod_exp2_mont(exp_result, exp_a1, exp_p1, exp_a2,
++                exp_p2, exp_m, ctx, NULL), 0))
++        goto err;
++
++    res = 1;
++
++err:
++    BN_free(exp_result);
++    BN_free(exp_a1);
++    BN_free(exp_p1);
++    BN_free(exp_a2);
++    BN_free(exp_p2);
++    BN_free(exp_m);
++    return res;
++}
++
+@@ -2908,0 +2962 @@ int setup_tests(void)
++        ADD_TEST(test_mod_exp2_mont);
+diff --git a/test/evp_extra_test.c b/test/evp_extra_test.c
+index e4a0b180d7..a0d1de94a2 100644
+--- a/test/evp_extra_test.c
++++ b/test/evp_extra_test.c
+@@ -2 +2 @@
+- * Copyright 2015-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2015-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -1764,0 +1765,77 @@ static int test_EVP_PKEY_set1_DH(void)
++typedef struct {
++        int data;
++} custom_dgst_ctx;
++
++static int custom_md_init_called = 0;
++static int custom_md_cleanup_called = 0;
++
++static int custom_md_init(EVP_MD_CTX *ctx)
++{
++    custom_dgst_ctx *p = EVP_MD_CTX_md_data(ctx);
++
++    if (p == NULL)
++        return 0;
++
++    custom_md_init_called++;
++    return 1;
++}
++
++static int custom_md_cleanup(EVP_MD_CTX *ctx)
++{
++    custom_dgst_ctx *p = EVP_MD_CTX_md_data(ctx);
++
++    if (p == NULL)
++        /* Nothing to do */
++        return 1;
++
++    custom_md_cleanup_called++;
++    return 1;
++}
++
++static int test_custom_md_meth(void)
++{
++    EVP_MD_CTX *mdctx = NULL;
++    EVP_MD *tmp = NULL;
++    char mess[] = "Test Message\n";
++    unsigned char md_value[EVP_MAX_MD_SIZE];
++    unsigned int md_len;
++    int testresult = 0;
++    int nid;
++
++    custom_md_init_called = custom_md_cleanup_called = 0;
++
++    nid = OBJ_create("1.3.6.1.4.1.16604.998866.1", "custom-md", "custom-md");
++    if (!TEST_int_ne(nid, NID_undef))
++        goto err;
++    tmp = EVP_MD_meth_new(nid, NID_undef);
++    if (!TEST_ptr(tmp))
++        goto err;
++
++    if (!TEST_true(EVP_MD_meth_set_init(tmp, custom_md_init))
++            || !TEST_true(EVP_MD_meth_set_cleanup(tmp, custom_md_cleanup))
++            || !TEST_true(EVP_MD_meth_set_app_datasize(tmp,
++                                                       sizeof(custom_dgst_ctx))))
++        goto err;
++
++    mdctx = EVP_MD_CTX_new();
++    if (!TEST_ptr(mdctx)
++               /*
++                * Initing our custom md and then initing another md should
++                * result in the init and cleanup functions of the custom md
++                * from being called.
++                */
++            || !TEST_true(EVP_DigestInit_ex(mdctx, tmp, NULL))
++            || !TEST_true(EVP_DigestInit_ex(mdctx, EVP_sha256(), NULL))
++            || !TEST_true(EVP_DigestUpdate(mdctx, mess, strlen(mess)))
++            || !TEST_true(EVP_DigestFinal_ex(mdctx, md_value, &md_len))
++            || !TEST_int_eq(custom_md_init_called, 1)
++            || !TEST_int_eq(custom_md_cleanup_called, 1))
++        goto err;
++
++    testresult = 1;
++ err:
++    EVP_MD_CTX_free(mdctx);
++    EVP_MD_meth_free(tmp);
++    return testresult;
++}
++
+@@ -1967,0 +2045 @@ int setup_tests(void)
++    ADD_TEST(test_custom_md_meth);
+diff --git a/test/ssltest_old.c b/test/ssltest_old.c
+index cb450cb05d..3601066b50 100644
+--- a/test/ssltest_old.c
++++ b/test/ssltest_old.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -98,0 +99 @@ static DH *get_dh2048(void);
++static DH *get_dh4096(void);
+@@ -646 +647,3 @@ static void sv_usage(void)
+-            " -dhe2048      - use 2048 bit key (rfc3526 pime) for DHE\n");
++            " -dhe2048      - use 2048 bit key (rfc3526 prime) for DHE\n");
++    fprintf(stderr,
++            " -dhe4096      - use 4096 bit key (rfc3526 prime) for DHE\n");
+@@ -660,0 +664,6 @@ static void sv_usage(void)
++#ifndef OPENSSL_NO_TLS1_1
++    fprintf(stderr, " -tls1_1       - use TLSv1.1\n");
++#endif
++#ifndef OPENSSL_NO_TLS1_2
++    fprintf(stderr, " -tls1_2       - use TLSv1.2\n");
++#endif
+@@ -886 +895 @@ int main(int argc, char *argv[])
+-    int dtls1 = 0, dtls12 = 0, dtls = 0, tls1 = 0, tls1_2 = 0, ssl3 = 0;
++    int dtls1 = 0, dtls12 = 0, dtls = 0, tls1 = 0, tls1_1 = 0, tls1_2 = 0, ssl3 = 0;
+@@ -903 +912 @@ int main(int argc, char *argv[])
+-    int dhe2048 = 0;
++    int dhe2048 = 0, dhe4096 = 0;
+@@ -997,0 +1007,7 @@ int main(int argc, char *argv[])
++#endif
++        } else if (strcmp(*argv, "-dhe4096") == 0) {
++#ifndef OPENSSL_NO_DH
++            dhe4096 = 1;
++#else
++            fprintf(stderr,
++                    "ignoring -dhe4096, since I'm compiled without DH\n");
+@@ -1031,0 +1048,2 @@ int main(int argc, char *argv[])
++        } else if (strcmp(*argv, "-tls1_1") == 0) {
++            tls1_1 = 1;
+@@ -1242,2 +1260,2 @@ int main(int argc, char *argv[])
+-    if (ssl3 + tls1 + tls1_2 + dtls + dtls1 + dtls12 > 1) {
+-        fprintf(stderr, "At most one of -ssl3, -tls1, -tls1_2, -dtls, -dtls1 or -dtls12 should "
++    if (ssl3 + tls1 + tls1_1 + tls1_2 + dtls + dtls1 + dtls12 > 1) {
++        fprintf(stderr, "At most one of -ssl3, -tls1, -tls1_1, -tls1_2, -dtls, -dtls1 or -dtls12 should "
+@@ -1257,0 +1276,5 @@ int main(int argc, char *argv[])
++#ifdef OPENSSL_NO_TLS1_1
++    if (tls1_1)
++        no_protocol = 1;
++    else
++#endif
+@@ -1287 +1310 @@ int main(int argc, char *argv[])
+-    if (!ssl3 && !tls1 && !tls1_2 && !dtls && !dtls1 && !dtls12 && number > 1
++    if (!ssl3 && !tls1 && !tls1_1 && !tls1_2 && !dtls && !dtls1 && !dtls12 && number > 1
+@@ -1291 +1314 @@ int main(int argc, char *argv[])
+-                "or add one of -ssl3, -tls1, -tls1_2, -dtls, -dtls1, -dtls12, -reuse\n"
++                "or add one of -ssl3, -tls1, -tls1_1, -tls1_2, -dtls, -dtls1, -dtls12, -reuse\n"
+@@ -1342,0 +1366,3 @@ int main(int argc, char *argv[])
++    } else if (tls1_1) {
++        min_version = TLS1_1_VERSION;
++        max_version = TLS1_1_VERSION;
+@@ -1499,0 +1526,2 @@ int main(int argc, char *argv[])
++        else if (dhe4096)
++            dh = get_dh4096();
+@@ -3055,0 +3084,28 @@ static DH *get_dh2048(void)
++
++    return dh;
++
++ err:
++    DH_free(dh);
++    BN_free(p);
++    BN_free(g);
++    return NULL;
++}
++
++static DH *get_dh4096(void)
++{
++    BIGNUM *p = NULL, *g = NULL;
++    DH *dh = NULL;
++
++    if ((dh = DH_new()) == NULL)
++        return NULL;
++
++    g = BN_new();
++    if (g == NULL || !BN_set_word(g, 2))
++        goto err;
++
++    p = BN_get_rfc3526_prime_4096(NULL);
++    if (p == NULL)
++        goto err;
++
++    if (!DH_set0_pqg(dh, p, NULL, g))
++        goto err;
+diff --git a/test/verify_extra_test.c b/test/verify_extra_test.c
+index b9959e0c66..b6bffde91e 100644
+--- a/test/verify_extra_test.c
++++ b/test/verify_extra_test.c
+@@ -2 +2 @@
+- * Copyright 2015-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2015-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -13,0 +14 @@
++#include <openssl/x509v3.h>
+@@ -18,4 +19,8 @@
+-static const char *roots_f;
+-static const char *untrusted_f;
+-static const char *bad_f;
+-static const char *good_f;
++static const char *certs_dir;
++static char *roots_f = NULL;
++static char *untrusted_f = NULL;
++static char *bad_f = NULL;
++static char *good_f = NULL;
++static char *sroot_cert = NULL;
++static char *ca_cert = NULL;
++static char *ee_cert = NULL;
+@@ -233,0 +239,68 @@ static int test_self_signed_bad(void)
++static int do_test_purpose(int purpose, int expected)
++{
++    X509 *eecert = load_cert_pem(ee_cert); /* may result in NULL */
++    X509 *untrcert = load_cert_pem(ca_cert);
++    X509 *trcert = load_cert_pem(sroot_cert);
++    STACK_OF(X509) *trusted = sk_X509_new_null();
++    STACK_OF(X509) *untrusted = sk_X509_new_null();
++    X509_STORE_CTX *ctx = X509_STORE_CTX_new();
++    int testresult = 0;
++
++    if (!TEST_ptr(eecert)
++            || !TEST_ptr(untrcert)
++            || !TEST_ptr(trcert)
++            || !TEST_ptr(trusted)
++            || !TEST_ptr(untrusted)
++            || !TEST_ptr(ctx))
++        goto err;
++
++
++    if (!TEST_true(sk_X509_push(trusted, trcert)))
++        goto err;
++    trcert = NULL;
++    if (!TEST_true(sk_X509_push(untrusted, untrcert)))
++        goto err;
++    untrcert = NULL;
++
++    if (!TEST_true(X509_STORE_CTX_init(ctx, NULL, eecert, untrusted)))
++        goto err;
++
++    if (!TEST_true(X509_STORE_CTX_set_purpose(ctx, purpose)))
++        goto err;
++
++    /*
++     * X509_STORE_CTX_set0_trusted_stack() is bady named. Despite the set0 name
++     * we are still responsible for freeing trusted after we have finished with
++     * it.
++     */
++    X509_STORE_CTX_set0_trusted_stack(ctx, trusted);
++
++    if (!TEST_int_eq(X509_verify_cert(ctx), expected))
++        goto err;
++
++    testresult = 1;
++ err:
++    sk_X509_pop_free(trusted, X509_free);
++    sk_X509_pop_free(untrusted, X509_free);
++    X509_STORE_CTX_free(ctx);
++    X509_free(eecert);
++    X509_free(untrcert);
++    X509_free(trcert);
++    return testresult;
++}
++
++static int test_purpose_ssl_client(void)
++{
++    return do_test_purpose(X509_PURPOSE_SSL_CLIENT, 0);
++}
++
++static int test_purpose_ssl_server(void)
++{
++    return do_test_purpose(X509_PURPOSE_SSL_SERVER, 1);
++}
++
++static int test_purpose_any(void)
++{
++    return do_test_purpose(X509_PURPOSE_ANY, 1);
++}
++
+@@ -236,5 +309,2 @@ int setup_tests(void)
+-    if (!TEST_ptr(roots_f = test_get_argument(0))
+-            || !TEST_ptr(untrusted_f = test_get_argument(1))
+-            || !TEST_ptr(bad_f = test_get_argument(2))
+-            || !TEST_ptr(good_f = test_get_argument(3))) {
+-        TEST_error("usage: verify_extra_test roots.pem untrusted.pem bad.pem good.pem\n");
++    if (!TEST_ptr(certs_dir = test_get_argument(0))) {
++        TEST_error("usage: verify_extra_test certs-dir\n");
+@@ -243,0 +314,9 @@ int setup_tests(void)
++    if (!TEST_ptr(roots_f = test_mk_file_path(certs_dir, "roots.pem"))
++            || !TEST_ptr(untrusted_f = test_mk_file_path(certs_dir, "untrusted.pem"))
++            || !TEST_ptr(bad_f = test_mk_file_path(certs_dir, "bad.pem"))
++            || !TEST_ptr(good_f = test_mk_file_path(certs_dir, "rootCA.pem"))
++            || !TEST_ptr(sroot_cert = test_mk_file_path(certs_dir, "sroot-cert.pem"))
++            || !TEST_ptr(ca_cert = test_mk_file_path(certs_dir, "ca-cert.pem"))
++            || !TEST_ptr(ee_cert = test_mk_file_path(certs_dir, "ee-cert.pem")))
++        goto err;
++
+@@ -247,0 +327,3 @@ int setup_tests(void)
++    ADD_TEST(test_purpose_ssl_client);
++    ADD_TEST(test_purpose_ssl_server);
++    ADD_TEST(test_purpose_any);
+@@ -248,0 +331,14 @@ int setup_tests(void)
++ err:
++    cleanup_tests();
++    return 0;
++}
++
++void cleanup_tests(void)
++{
++    OPENSSL_free(roots_f);
++    OPENSSL_free(untrusted_f);
++    OPENSSL_free(bad_f);
++    OPENSSL_free(good_f);
++    OPENSSL_free(sroot_cert);
++    OPENSSL_free(ca_cert);
++    OPENSSL_free(ee_cert);
+

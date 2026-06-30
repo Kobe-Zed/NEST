@@ -1,0 +1,66 @@
+From ca2e0784d2c38edcefd5d68028f4d954bd8faddb Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 3 May 2022 14:41:15 +0100
+Subject: [PATCH] Prepare for 1.1.1o release
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Release: yes
+---
+ CHANGES                    | 2 +-
+ NEWS                       | 2 +-
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index 1c521ce38526b..a5522e5fa5645 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,7 +7,7 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
+- Changes between 1.1.1n and 1.1.1o [xx XXX xxxx]
++ Changes between 1.1.1n and 1.1.1o [3 May 2022]
+ 
+   *) Fixed a bug in the c_rehash script which was not properly sanitising shell
+     metacharacters to prevent command injection.  This script is distributed by
+diff --git a/NEWS b/NEWS
+index 7d6bec7ba9010..d32cf5bb48dd0 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,7 +5,7 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
+-  Major changes between OpenSSL 1.1.1n and OpenSSL 1.1.1o [under development]
++  Major changes between OpenSSL 1.1.1n and OpenSSL 1.1.1o [3 May 2022]
+ 
+       o Fixed a bug in the c_rehash script which was not properly sanitising
+         shell metacharacters to prevent command injection (CVE-2022-1292)
+diff --git a/README b/README
+index 14d955f9f3a27..a56311a4d1867 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1o-dev
++ OpenSSL 1.1.1o 3 May 2022
+ 
+  Copyright (c) 1998-2022 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 670f74fed2bd5..bd9dc9209163b 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x101010f0L
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1o-dev  xx XXX xxxx"
++# define OPENSSL_VERSION_NUMBER  0x101010ffL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1o  3 May 2022"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

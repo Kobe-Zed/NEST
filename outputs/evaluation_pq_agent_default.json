@@ -1,0 +1,28 @@
+{
+  "aggregate": {
+    "cases": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "exact_boundary_match": 1.0,
+    "bloated_patch": 0.0,
+    "fragmented_patch": 0.0,
+    "predicted": 26,
+    "gold": 26,
+    "true_positive": 26
+  },
+  "cases": [
+    {
+      "case_id": "pq",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_boundary_match": 1.0,
+      "bloated_patch": 0.0,
+      "fragmented_patch": 0.0,
+      "predicted": 26,
+      "gold": 26,
+      "true_positive": 26
+    }
+  ]
+}

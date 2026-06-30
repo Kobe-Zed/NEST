@@ -1,0 +1,34 @@
+From a2854abe54df44d01a147ebaf8ca810361904783 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Tue, 26 Feb 2019 11:22:16 +0100
+Subject: [PATCH] Disable 02-test_errstr.t on msys/mingw as well as MSWin32
+
+There is too high a risk that perl and OpenSSL are linked with
+different C RTLs, and thereby get different messages for even the most
+mundane error numbers.
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8343)
+
+(cherry picked from commit 565a19eef35926b4b9675f6cc3964fb290a5b380)
+---
+ test/recipes/02-test_errstr.t | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/test/recipes/02-test_errstr.t b/test/recipes/02-test_errstr.t
+index 35a802f4c80d2..6db47611af5ef 100644
+--- a/test/recipes/02-test_errstr.t
++++ b/test/recipes/02-test_errstr.t
+@@ -31,6 +31,12 @@ setup('test_errstr');
+ plan skip_all => 'This is unsupported for cross compiled configurations'
+     if config('CROSS_COMPILE');
+ 
++# The same can be said when compiling OpenSSL with mingw configuration
++# on Windows when built with msys perl.  Similar problems are also observed
++# in MSVC builds, depending on the perl implementation used.
++plan skip_all => 'This is unsupported on MSYS/MinGW or MSWin32'
++    if $^O eq 'msys' or $^O eq 'MSWin32';
++
+ plan skip_all => 'OpenSSL is configured "no-autoerrinit" or "no-err"'
+     if disabled('autoerrinit') || disabled('err');
+ 

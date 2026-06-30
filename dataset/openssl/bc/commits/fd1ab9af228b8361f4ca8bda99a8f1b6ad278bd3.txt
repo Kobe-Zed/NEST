@@ -1,0 +1,28 @@
+From fd1ab9af228b8361f4ca8bda99a8f1b6ad278bd3 Mon Sep 17 00:00:00 2001
+From: Soujyu Tanaka <soujyu.tanaka@access-company.com>
+Date: Wed, 27 Mar 2019 16:21:58 +0900
+Subject: [PATCH] Circumvent a problem of lacking GetEnvironmentVariable() in
+ WindowsCE.
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8596)
+
+(cherry picked from commit 3d098890b23598d1f9455b354f46045a231459cd)
+---
+ crypto/rand/randfile.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/crypto/rand/randfile.c b/crypto/rand/randfile.c
+index 1b737d1ba2ba3..f61c48139c12c 100644
+--- a/crypto/rand/randfile.c
++++ b/crypto/rand/randfile.c
+@@ -254,7 +254,7 @@ const char *RAND_file_name(char *buf, size_t size)
+     size_t len;
+     int use_randfile = 1;
+ 
+-#if defined(_WIN32) && defined(CP_UTF8)
++#if defined(_WIN32) && defined(CP_UTF8) && !defined(_WIN32_WCE)
+     DWORD envlen;
+     WCHAR *var;
+ 

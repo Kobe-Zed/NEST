@@ -1,0 +1,708 @@
+From 18bad53564e10b92832475dfce0c56665b5d3bed Mon Sep 17 00:00:00 2001
+From: Joshua Lock <jlock@vmware.com>
+Date: Tue, 9 Apr 2019 15:13:55 +0100
+Subject: [PATCH] Update various man pages to place HISTORY section after SEE
+ ALSO
+
+SEE ALSO before HISTORY is the more common pattern in OpenSSL manual
+pages and seems to be the prevalent order based on sampling my system
+manual pages.
+
+Fixes #8631
+
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+
+(cherry picked from commit b5c4bbbe54e112b976155004b3d702e47ce7d9d9)
+
+ Conflicts:
+	doc/man3/RAND_DRBG_generate.pod
+	doc/man3/RAND_DRBG_reseed.pod
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8736)
+---
+ doc/man3/BIO_connect.pod                     | 10 +++++-----
+ doc/man3/BN_rand.pod                         | 20 ++++++++++----------
+ doc/man3/BN_security_bits.pod                | 10 +++++-----
+ doc/man3/DES_random_key.pod                  | 12 ++++++------
+ doc/man3/PEM_read_bio_PrivateKey.pod         | 12 ++++++------
+ doc/man3/RAND_DRBG_generate.pod              | 10 +++++-----
+ doc/man3/RAND_DRBG_get0_master.pod           | 11 +++++------
+ doc/man3/RAND_DRBG_new.pod                   | 10 +++++-----
+ doc/man3/RAND_DRBG_reseed.pod                | 10 +++++-----
+ doc/man3/RAND_DRBG_set_callbacks.pod         | 11 +++++------
+ doc/man3/RAND_add.pod                        | 12 ++++++------
+ doc/man3/RAND_bytes.pod                      | 20 ++++++++++----------
+ doc/man3/RAND_cleanup.pod                    | 10 +++++-----
+ doc/man3/SSL_CIPHER_get_name.pod             | 12 ++++++------
+ doc/man3/SSL_CTX_new.pod                     | 12 ++++++------
+ doc/man3/SSL_CTX_set_default_passwd_cb.pod   | 12 ++++++------
+ doc/man3/SSL_CTX_set_min_proto_version.pod   | 10 +++++-----
+ doc/man3/SSL_CTX_set_split_send_fragment.pod | 10 +++++-----
+ doc/man3/SSL_read.pod                        | 10 +++++-----
+ doc/man3/SSL_write.pod                       | 10 +++++-----
+ doc/man3/X509_get_subject_name.pod           | 18 +++++++++---------
+ 21 files changed, 125 insertions(+), 127 deletions(-)
+
+diff --git a/doc/man3/BIO_connect.pod b/doc/man3/BIO_connect.pod
+index 454832e7e032f..ed2e533cf97f1 100644
+--- a/doc/man3/BIO_connect.pod
++++ b/doc/man3/BIO_connect.pod
+@@ -95,19 +95,19 @@ B<INVALID_SOCKET> (-1) on error.  When an error has occurred, the
+ OpenSSL error stack will hold the error data and errno has the system
+ error.
+ 
++=head1 SEE ALSO
++
++L<BIO_ADDR(3)>
++
+ =head1 HISTORY
+ 
+ BIO_gethostname(), BIO_get_port(), BIO_get_host_ip(),
+ BIO_get_accept_socket() and BIO_accept() were deprecated in
+ OpenSSL 1.1.0.  Use the functions described above instead.
+ 
+-=head1 SEE ALSO
+-
+-L<BIO_ADDR(3)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BN_rand.pod b/doc/man3/BN_rand.pod
+index 90b50ffc311e3..d57348e62b8cf 100644
+--- a/doc/man3/BN_rand.pod
++++ b/doc/man3/BN_rand.pod
+@@ -59,6 +59,15 @@ seeded with enough randomness to ensure an unpredictable byte sequence.
+ The functions return 1 on success, 0 on error.
+ The error codes can be obtained by L<ERR_get_error(3)>.
+ 
++=head1 SEE ALSO
++
++L<ERR_get_error(3)>,
++L<RAND_add(3)>,
++L<RAND_bytes(3)>,
++L<RAND_priv_bytes(3)>,
++L<RAND(7)>,
++L<RAND_DRBG(7)>
++
+ =head1 HISTORY
+ 
+ =over 2
+@@ -78,18 +87,9 @@ BN_priv_rand() and BN_priv_rand_range() functions were added in OpenSSL 1.1.1.
+ 
+ =back
+ 
+-=head1 SEE ALSO
+-
+-L<ERR_get_error(3)>,
+-L<RAND_add(3)>,
+-L<RAND_bytes(3)>,
+-L<RAND_priv_bytes(3)>,
+-L<RAND(7)>,
+-L<RAND_DRBG(7)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BN_security_bits.pod b/doc/man3/BN_security_bits.pod
+index f6e5857a4eed3..acf59027ba241 100644
+--- a/doc/man3/BN_security_bits.pod
++++ b/doc/man3/BN_security_bits.pod
+@@ -31,17 +31,17 @@ Number of security bits.
+ ECC (Elliptic Curve Cryptography) is not covered by the BN_security_bits()
+ function. The symmetric algorithms are not covered neither.
+ 
+-=head1 HISTORY
+-
+-The BN_security_bits() function was added in OpenSSL 1.1.0.
+-
+ =head1 SEE ALSO
+ 
+ L<DH_security_bits(3)>, L<DSA_security_bits(3)>, L<RSA_security_bits(3)>
+ 
++=head1 HISTORY
++
++The BN_security_bits() function was added in OpenSSL 1.1.0.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/DES_random_key.pod b/doc/man3/DES_random_key.pod
+index 6e0394d637b24..bd4bd9750cd3c 100644
+--- a/doc/man3/DES_random_key.pod
++++ b/doc/man3/DES_random_key.pod
+@@ -296,6 +296,11 @@ last 4 bytes of the checksum of the input.
+ DES_fcrypt() returns a pointer to the caller-provided buffer and DES_crypt() -
+ to a static buffer on success; otherwise they return NULL.
+ 
++=head1 SEE ALSO
++
++L<des_modes(7)>,
++L<EVP_EncryptInit(3)>
++
+ =head1 HISTORY
+ 
+ The requirement that the B<salt> parameter to DES_crypt() and DES_fcrypt()
+@@ -304,14 +309,9 @@ OpenSSL 1.1.0.  Previous versions tried to use the letter uppercase B<A>
+ if both character were not present, and could crash when given non-ASCII
+ on some platforms.
+ 
+-=head1 SEE ALSO
+-
+-L<des_modes(7)>,
+-L<EVP_EncryptInit(3)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/PEM_read_bio_PrivateKey.pod b/doc/man3/PEM_read_bio_PrivateKey.pod
+index 434861fd3975c..7c381e85feff7 100644
+--- a/doc/man3/PEM_read_bio_PrivateKey.pod
++++ b/doc/man3/PEM_read_bio_PrivateKey.pod
+@@ -460,20 +460,20 @@ Skeleton pass phrase callback:
+      return len;
+  }
+ 
++=head1 SEE ALSO
++
++L<EVP_EncryptInit(3)>, L<EVP_BytesToKey(3)>,
++L<passphrase-encoding(7)>
++
+ =head1 HISTORY
+ 
+ The old Netscape certificate sequences were no longer documented
+ in OpenSSL 1.1.0; applications should use the PKCS7 standard instead
+ as they will be formally deprecated in a future releases.
+ 
+-=head1 SEE ALSO
+-
+-L<EVP_EncryptInit(3)>, L<EVP_BytesToKey(3)>,
+-L<passphrase-encoding(7)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_DRBG_generate.pod b/doc/man3/RAND_DRBG_generate.pod
+index b39ee93f51421..bee2d6c176ef4 100644
+--- a/doc/man3/RAND_DRBG_generate.pod
++++ b/doc/man3/RAND_DRBG_generate.pod
+@@ -65,10 +65,6 @@ Since the default DRBG implementation does not have access to such an approved
+ entropy source, a request for prediction resistance will always fail.
+ In other words, prediction resistance is currently not supported yet by the DRBG.
+ 
+-=head1 HISTORY
+-
+-The RAND_DRBG functions were added in OpenSSL 1.1.1.
+-
+ =head1 SEE ALSO
+ 
+ L<RAND_bytes(3)>,
+@@ -76,9 +72,13 @@ L<RAND_DRBG_set_reseed_interval(3)>,
+ L<RAND_DRBG_set_reseed_time_interval(3)>,
+ L<RAND_DRBG(7)>
+ 
++=head1 HISTORY
++
++The RAND_DRBG functions were added in OpenSSL 1.1.1.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_DRBG_get0_master.pod b/doc/man3/RAND_DRBG_get0_master.pod
+index c958bf20ec0fd..55d1eab7c21f3 100644
+--- a/doc/man3/RAND_DRBG_get0_master.pod
++++ b/doc/man3/RAND_DRBG_get0_master.pod
+@@ -53,11 +53,6 @@ During initialization, it is possible to change the reseed interval
+ and reseed time interval.
+ It is also possible to exchange the reseeding callbacks entirely.
+ 
+-
+-=head1 HISTORY
+-
+-The RAND_DRBG functions were added in OpenSSL 1.1.1.
+-
+ =head1 SEE ALSO
+ 
+ L<RAND_DRBG_set_callbacks(3)>,
+@@ -68,9 +63,13 @@ L<RAND_DRBG_set_callbacks(3)>,
+ L<RAND_DRBG_generate(3)>,
+ L<RAND_DRBG(7)>
+ 
++=head1 HISTORY
++
++The RAND_DRBG functions were added in OpenSSL 1.1.1.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_DRBG_new.pod b/doc/man3/RAND_DRBG_new.pod
+index dcd7a944190f3..5da91be9dfabb 100644
+--- a/doc/man3/RAND_DRBG_new.pod
++++ b/doc/man3/RAND_DRBG_new.pod
+@@ -104,10 +104,6 @@ To ensure that they are applied to the global and thread-local DRBG instances
+ RAND_DRBG_set_defaults() before creating any thread and before calling any
+ cryptographic routines that obtain random data directly or indirectly.
+ 
+-=head1 HISTORY
+-
+-The RAND_DRBG functions were added in OpenSSL 1.1.1.
+-
+ =head1 SEE ALSO
+ 
+ L<OPENSSL_zalloc(3)>,
+@@ -115,9 +111,13 @@ L<OPENSSL_secure_zalloc(3)>,
+ L<RAND_DRBG_generate(3)>,
+ L<RAND_DRBG(7)>
+ 
++=head1 HISTORY
++
++The RAND_DRBG functions were added in OpenSSL 1.1.1.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_DRBG_reseed.pod b/doc/man3/RAND_DRBG_reseed.pod
+index a0a4e561239c7..3610c1301e09c 100644
+--- a/doc/man3/RAND_DRBG_reseed.pod
++++ b/doc/man3/RAND_DRBG_reseed.pod
+@@ -93,10 +93,6 @@ To ensure that they are applied to the global and thread-local DRBG instances
+ RAND_DRBG_set_reseed_defaults() before creating any thread and before calling any
+  cryptographic routines that obtain random data directly or indirectly.
+ 
+-=head1 HISTORY
+-
+-The RAND_DRBG functions were added in OpenSSL 1.1.1.
+-
+ =head1 SEE ALSO
+ 
+ L<RAND_DRBG_generate(3)>,
+@@ -104,9 +100,13 @@ L<RAND_DRBG_bytes(3)>,
+ L<RAND_DRBG_set_callbacks(3)>.
+ L<RAND_DRBG(7)>
+ 
++=head1 HISTORY
++
++The RAND_DRBG functions were added in OpenSSL 1.1.1.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_DRBG_set_callbacks.pod b/doc/man3/RAND_DRBG_set_callbacks.pod
+index a927d6a7dacc9..3da051e696aa0 100644
+--- a/doc/man3/RAND_DRBG_set_callbacks.pod
++++ b/doc/man3/RAND_DRBG_set_callbacks.pod
+@@ -124,20 +124,19 @@ In this case the DRBG will automatically request an extra amount of entropy
+ utilize for the nonce, following the recommendations of [NIST SP 800-90A Rev. 1],
+ section 8.6.7.
+ 
+-
+-=head1 HISTORY
+-
+-The RAND_DRBG functions were added in OpenSSL 1.1.1.
+-
+ =head1 SEE ALSO
+ 
+ L<RAND_DRBG_new(3)>,
+ L<RAND_DRBG_reseed(3)>,
+ L<RAND_DRBG(7)>
+ 
++=head1 HISTORY
++
++The RAND_DRBG functions were added in OpenSSL 1.1.1.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_add.pod b/doc/man3/RAND_add.pod
+index b6753fd2ed0b1..4ba6ff977dd13 100644
+--- a/doc/man3/RAND_add.pod
++++ b/doc/man3/RAND_add.pod
+@@ -80,11 +80,6 @@ RAND_event() returns RAND_status().
+ 
+ The other functions do not return values.
+ 
+-=head1 HISTORY
+-
+-RAND_event() and RAND_screen() were deprecated in OpenSSL 1.1.0 and should
+-not be used.
+-
+ =head1 SEE ALSO
+ 
+ L<RAND_bytes(3)>,
+@@ -92,9 +87,14 @@ L<RAND_egd(3)>,
+ L<RAND_load_file(3)>,
+ L<RAND(7)>
+ 
++=head1 HISTORY
++
++RAND_event() and RAND_screen() were deprecated in OpenSSL 1.1.0 and should
++not be used.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_bytes.pod b/doc/man3/RAND_bytes.pod
+index f257e050065f7..e2265d170a619 100644
+--- a/doc/man3/RAND_bytes.pod
++++ b/doc/man3/RAND_bytes.pod
+@@ -43,6 +43,15 @@ return 1 on success, -1 if not supported by the current
+ RAND method, or 0 on other failure. The error code can be
+ obtained by L<ERR_get_error(3)>.
+ 
++=head1 SEE ALSO
++
++L<RAND_add(3)>,
++L<RAND_bytes(3)>,
++L<RAND_priv_bytes(3)>,
++L<ERR_get_error(3)>,
++L<RAND(7)>,
++L<RAND_DRBG(7)>
++
+ =head1 HISTORY
+ 
+ =over 2
+@@ -57,18 +66,9 @@ The RAND_priv_bytes() function was added in OpenSSL 1.1.1.
+ 
+ =back
+ 
+-=head1 SEE ALSO
+-
+-L<RAND_add(3)>,
+-L<RAND_bytes(3)>,
+-L<RAND_priv_bytes(3)>,
+-L<ERR_get_error(3)>,
+-L<RAND(7)>,
+-L<RAND_DRBG(7)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_cleanup.pod b/doc/man3/RAND_cleanup.pod
+index 3859ce343aa8d..e5187532222d1 100644
+--- a/doc/man3/RAND_cleanup.pod
++++ b/doc/man3/RAND_cleanup.pod
+@@ -23,18 +23,18 @@ L<OPENSSL_init_crypto(3)>.
+ 
+ RAND_cleanup() returns no value.
+ 
++=head1 SEE ALSO
++
++L<RAND(7)>
++
+ =head1 HISTORY
+ 
+ RAND_cleanup() was deprecated in OpenSSL 1.1.0; do not use it.
+ See L<OPENSSL_init_crypto(3)>
+ 
+-=head1 SEE ALSO
+-
+-L<RAND(7)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CIPHER_get_name.pod b/doc/man3/SSL_CIPHER_get_name.pod
+index 8800bbdc6c2a4..26edae3d80be9 100644
+--- a/doc/man3/SSL_CIPHER_get_name.pod
++++ b/doc/man3/SSL_CIPHER_get_name.pod
+@@ -180,6 +180,11 @@ SSL_CIPHER_get_id() returns a 4-byte integer representing the OpenSSL-specific I
+ SSL_CIPHER_get_protocol_id() returns a 2-byte integer representing the TLS
+ protocol-specific ID.
+ 
++=head1 SEE ALSO
++
++L<ssl(7)>, L<SSL_get_current_cipher(3)>,
++L<SSL_get_ciphers(3)>, L<ciphers(1)>
++
+ =head1 HISTORY
+ 
+ The SSL_CIPHER_get_version() function was updated to always return the
+@@ -196,14 +201,9 @@ required to enable this function.
+ 
+ The OPENSSL_cipher_name() function was added in OpenSSL 1.1.1.
+ 
+-=head1 SEE ALSO
+-
+-L<ssl(7)>, L<SSL_get_current_cipher(3)>,
+-L<SSL_get_ciphers(3)>, L<ciphers(1)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_new.pod b/doc/man3/SSL_CTX_new.pod
+index d07834151eb70..e21221574e802 100644
+--- a/doc/man3/SSL_CTX_new.pod
++++ b/doc/man3/SSL_CTX_new.pod
+@@ -190,6 +190,11 @@ SSL_CTX_up_ref() returns 1 for success and 0 for failure.
+ 
+ =back
+ 
++=head1 SEE ALSO
++
++L<SSL_CTX_set_options(3)>, L<SSL_CTX_free(3)>, L<SSL_accept(3)>,
++L<SSL_CTX_set_min_proto_version(3)>, L<ssl(7)>, L<SSL_set_connect_state(3)>
++
+ =head1 HISTORY
+ 
+ Support for SSLv2 and the corresponding SSLv2_method(),
+@@ -202,14 +207,9 @@ and TLS_client_method() functions were introduced in OpenSSL 1.1.0.
+ 
+ All version-specific methods were deprecated in OpenSSL 1.1.0.
+ 
+-=head1 SEE ALSO
+-
+-L<SSL_CTX_set_options(3)>, L<SSL_CTX_free(3)>, L<SSL_accept(3)>,
+-L<SSL_CTX_set_min_proto_version(3)>, L<ssl(7)>, L<SSL_set_connect_state(3)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_default_passwd_cb.pod b/doc/man3/SSL_CTX_set_default_passwd_cb.pod
+index 999a70c8c3669..991ce7a5a9229 100644
+--- a/doc/man3/SSL_CTX_set_default_passwd_cb.pod
++++ b/doc/man3/SSL_CTX_set_default_passwd_cb.pod
+@@ -90,20 +90,20 @@ truncated.
+      return strlen(buf);
+  }
+ 
++=head1 SEE ALSO
++
++L<ssl(7)>,
++L<SSL_CTX_use_certificate(3)>
++
+ =head1 HISTORY
+ 
+ SSL_CTX_get_default_passwd_cb(), SSL_CTX_get_default_passwd_cb_userdata(),
+ SSL_set_default_passwd_cb() and SSL_set_default_passwd_cb_userdata() were
+ added in OpenSSL 1.1.0.
+ 
+-=head1 SEE ALSO
+-
+-L<ssl(7)>,
+-L<SSL_CTX_use_certificate(3)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_min_proto_version.pod b/doc/man3/SSL_CTX_set_min_proto_version.pod
+index 45866588601a4..7dfbfecf079d0 100644
+--- a/doc/man3/SSL_CTX_set_min_proto_version.pod
++++ b/doc/man3/SSL_CTX_set_min_proto_version.pod
+@@ -52,18 +52,18 @@ lowest or highest protocol, respectively.
+ 
+ All these functions are implemented using macros.
+ 
++=head1 SEE ALSO
++
++L<SSL_CTX_set_options(3)>, L<SSL_CONF_cmd(3)>
++
+ =head1 HISTORY
+ 
+ The setter functions were added in OpenSSL 1.1.0. The getter functions
+ were added in OpenSSL 1.1.1.
+ 
+-=head1 SEE ALSO
+-
+-L<SSL_CTX_set_options(3)>, L<SSL_CONF_cmd(3)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_split_send_fragment.pod b/doc/man3/SSL_CTX_set_split_send_fragment.pod
+index 877b4aecd9497..d63ca4157e098 100644
+--- a/doc/man3/SSL_CTX_set_split_send_fragment.pod
++++ b/doc/man3/SSL_CTX_set_split_send_fragment.pod
+@@ -162,6 +162,10 @@ SSL_set_default_read_buffer_len(), SSL_CTX_set_tlsext_max_fragment_length(),
+ SSL_set_tlsext_max_fragment_length() and SSL_SESSION_get_max_fragment_length()
+ all these functions are implemented using macros.
+ 
++=head1 SEE ALSO
++
++L<SSL_CTX_set_read_ahead(3)>, L<SSL_pending(3)>
++
+ =head1 HISTORY
+ 
+ The SSL_CTX_set_max_pipelines(), SSL_set_max_pipelines(),
+@@ -172,13 +176,9 @@ functions were added in OpenSSL 1.1.0.
+ The SSL_CTX_set_tlsext_max_fragment_length(), SSL_set_tlsext_max_fragment_length()
+ and SSL_SESSION_get_max_fragment_length() functions were added in OpenSSL 1.1.1.
+ 
+-=head1 SEE ALSO
+-
+-L<SSL_CTX_set_read_ahead(3)>, L<SSL_pending(3)>
+-
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_read.pod b/doc/man3/SSL_read.pod
+index 1410a0228c309..4da7ad1ae1f41 100644
+--- a/doc/man3/SSL_read.pod
++++ b/doc/man3/SSL_read.pod
+@@ -126,10 +126,6 @@ You should instead call SSL_get_error() to find out if it's retryable.
+ 
+ =back
+ 
+-=head1 HISTORY
+-
+-The SSL_read_ex() and SSL_peek_ex() functions were added in OpenSSL 1.1.1.
+-
+ =head1 SEE ALSO
+ 
+ L<SSL_get_error(3)>, L<SSL_write_ex(3)>,
+@@ -140,9 +136,13 @@ L<SSL_pending(3)>,
+ L<SSL_shutdown(3)>, L<SSL_set_shutdown(3)>,
+ L<ssl(7)>, L<bio(7)>
+ 
++=head1 HISTORY
++
++The SSL_read_ex() and SSL_peek_ex() functions were added in OpenSSL 1.1.1.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_write.pod b/doc/man3/SSL_write.pod
+index 3956f1def3871..84eb948cc6eb9 100644
+--- a/doc/man3/SSL_write.pod
++++ b/doc/man3/SSL_write.pod
+@@ -104,10 +104,6 @@ You should instead call SSL_get_error() to find out if it's retryable.
+ 
+ =back
+ 
+-=head1 HISTORY
+-
+-The SSL_write_ex() function was added in OpenSSL 1.1.1.
+-
+ =head1 SEE ALSO
+ 
+ L<SSL_get_error(3)>, L<SSL_read_ex(3)>, L<SSL_read(3)>
+@@ -116,9 +112,13 @@ L<SSL_connect(3)>, L<SSL_accept(3)>
+ L<SSL_set_connect_state(3)>,
+ L<ssl(7)>, L<bio(7)>
+ 
++=head1 HISTORY
++
++The SSL_write_ex() function was added in OpenSSL 1.1.1.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_get_subject_name.pod b/doc/man3/X509_get_subject_name.pod
+index 7c4a499225ec4..807f9d3d9b19c 100644
+--- a/doc/man3/X509_get_subject_name.pod
++++ b/doc/man3/X509_get_subject_name.pod
+@@ -48,14 +48,6 @@ and X509_CRL_get_issuer() return an B<X509_NAME> pointer.
+ X509_set_subject_name(), X509_set_issuer_name(), X509_REQ_set_subject_name()
+ and X509_CRL_set_issuer_name() return 1 for success and 0 for failure.
+ 
+-=head1 HISTORY
+-
+-X509_REQ_get_subject_name() is a function in OpenSSL 1.1.0 and a macro in
+-earlier versions.
+-
+-X509_CRL_get_issuer() is a function in OpenSSL 1.1.0. It was previously
+-added in OpenSSL 1.0.0 as a macro.
+-
+ =head1 SEE ALSO
+ 
+ L<d2i_X509(3)>,
+@@ -74,9 +66,17 @@ L<X509_sign(3)>,
+ L<X509V3_get_d2i(3)>,
+ L<X509_verify_cert(3)>
+ 
++=head1 HISTORY
++
++X509_REQ_get_subject_name() is a function in OpenSSL 1.1.0 and a macro in
++earlier versions.
++
++X509_CRL_get_issuer() is a function in OpenSSL 1.1.0. It was previously
++added in OpenSSL 1.0.0 as a macro.
++
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy

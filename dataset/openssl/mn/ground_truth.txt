@@ -1,0 +1,388 @@
+Patch 0:
+D1, apps/apps.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A1, apps/apps.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D4, apps/openssl.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A8, apps/openssl.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D8, apps/passwd.c, 2, -,  * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A10, apps/passwd.c, 2, +,  * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D13, apps/s_socket.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A26, apps/s_socket.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D54, crypto/asn1/charmap.h, 5, -,  * Copyright 2000-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A95, crypto/asn1/charmap.h, 5, +,  * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D55, crypto/bio/b_addr.c, 2, -,  * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A96, crypto/bio/b_addr.c, 2, +,  * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D57, crypto/bn/bn_exp2.c, 2, -,  * Copyright 1995-2017 The OpenSSL Project Authors. All Rights Reserved., 0
+A98, crypto/bn/bn_exp2.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D59, crypto/bn/bn_prime.h, 5, -,  * Copyright 1998-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A100, crypto/bn/bn_prime.h, 5, +,  * Copyright 1998-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D61, crypto/bn/bn_sqrt.c, 2, -,  * Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A102, crypto/bn/bn_sqrt.c, 2, +,  * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D74, crypto/conf/conf_def.h, 5, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A121, crypto/conf/conf_def.h, 5, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D75, crypto/engine/eng_all.c, 2, -,  * Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A122, crypto/engine/eng_all.c, 2, +,  * Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D79, crypto/engine/eng_dyn.c, 2, -,  * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A123, crypto/engine/eng_dyn.c, 2, +,  * Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D81, crypto/evp/digest.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A134, crypto/evp/digest.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D93, crypto/lhash/lhash.c, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A156, crypto/lhash/lhash.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D96, crypto/objects/obj_dat.c, 2, -,  * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A161, crypto/objects/obj_dat.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D99, crypto/objects/obj_dat.h, 5, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A165, crypto/objects/obj_dat.h, 5, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D100, crypto/objects/obj_xref.h, 5, -,  * Copyright 1998-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A166, crypto/objects/obj_xref.h, 5, +,  * Copyright 1998-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D101, crypto/ui/ui_openssl.c, 2, -,  * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved., 0
+A167, crypto/ui/ui_openssl.c, 2, +,  * Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D104, crypto/x509/x509_vfy.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A172, crypto/x509/x509_vfy.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D110, crypto/x509v3/v3_utl.c, 2, -,  * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A179, crypto/x509v3/v3_utl.c, 2, +,  * Copyright 1999-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D114, include/internal/sockets.h, 2, -,  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved., 0
+A194, include/internal/sockets.h, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D115, include/openssl/engine.h, 2, -,  * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved., 0
+A197, include/openssl/engine.h, 2, +,  * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D116, include/openssl/obj_mac.h, 5, -,  * Copyright 2000-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A199, include/openssl/obj_mac.h, 5, +,  * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D119, ssl/s3_lib.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A202, ssl/s3_lib.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+D126, ssl/ssl_cert.c, 2, -,  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved., 0
+A209, ssl/ssl_cert.c, 2, +,  * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved., 0
+
+Patch 1:
+A2, apps/apps.c, 303, +,         int pw_min_len = PW_MIN_LENGTH;, 1
+A3, apps/apps.c, 307, +,         if (cb_data != NULL && cb_data->password != NULL, 1
+A4, apps/apps.c, 308, +,                 && *(const char*)cb_data->password != '\0'), 1
+A5, apps/apps.c, 309, +,             pw_min_len = 1;, 1
+D2, apps/apps.c, 320, -,                                  PW_MIN_LENGTH, bufsiz - 1);, 1
+A6, apps/apps.c, 324, +,                                  pw_min_len, bufsiz - 1);, 1
+D3, apps/apps.c, 325, -,                                       PW_MIN_LENGTH, bufsiz - 1, buf);, 1
+A7, apps/apps.c, 329, +,                                       pw_min_len, bufsiz - 1, buf);, 1
+
+Patch 2: Sec
+D5, apps/openssl.c, 123, -,     char **copied_argv = NULL;, 2
+D6, apps/openssl.c, 140, -,     copied_argv = argv = copy_argv(&argc, argv);, 2
+A9, apps/openssl.c, 139, +,     argv = copy_argv(&argc, argv);, 2
+D7, apps/openssl.c, 261, -,     OPENSSL_free(copied_argv);, 2
+
+Patch 3: Sec
+D9, apps/passwd.c, 410, -,         return NULL;, 3
+A11, apps/passwd.c, 410, +,         goto err;, 3
+D10, apps/passwd.c, 636, -,         return NULL;, 3
+A12, apps/passwd.c, 636, +,         goto err;, 3
+D11, apps/passwd.c, 647, -,         return NULL;, 3
+A13, apps/passwd.c, 647, +,         goto err;, 3
+D12, apps/passwd.c, 664, -,         return NULL;, 3
+A14, apps/passwd.c, 664, +,         goto err;, 3
+
+Patch 4: Sec
+A15, apps/s_client.c, 941, +,     char *sname_alloc = NULL;, 4
+A16, apps/s_client.c, 1592, +,         if (servername == NULL && !noservername) {, 4
+A17, apps/s_client.c, 1593, +,             res = BIO_parse_hostserv(connectstr, &sname_alloc, NULL, BIO_PARSE_PRIO_HOST);, 4
+A18, apps/s_client.c, 1594, +,             if (!res) {, 4
+A19, apps/s_client.c, 1595, +,                 BIO_printf(bio_err,, 4
+A20, apps/s_client.c, 1596, +,                         "%s: -connect argument malformed or ambiguous\n", prog);, 4
+A21, apps/s_client.c, 1597, +,                 goto end;, 4
+A22, apps/s_client.c, 1598, +,             }, 4
+A23, apps/s_client.c, 1599, +,             servername = sname_alloc;, 4
+A24, apps/s_client.c, 1600, +,         }, 4
+A25, apps/s_client.c, 3162, +,     OPENSSL_free(sname_alloc);, 4
+
+Patch 5:
+D14, apps/s_socket.c, 150, -,                          protocol == IPPROTO_TCP ? BIO_SOCK_NODELAY : 0)) {, 5
+A27, apps/s_socket.c, 150, +,                          BIO_ADDRINFO_protocol(ai) == IPPROTO_TCP ? BIO_SOCK_NODELAY : 0)) {, 5
+
+Patch 6:
+A28, apps/vms_decc_argv.c, 1, +, /*, 6
+A29, apps/vms_decc_argv.c, 2, +,  * Copyright 2015-2022 The OpenSSL Project Authors. All Rights Reserved., 6
+A30, apps/vms_decc_argv.c, 3, +,  *, 6
+A31, apps/vms_decc_argv.c, 4, +,  * Licensed under the Apache License 2.0 (the "License").  You may not use, 6
+A32, apps/vms_decc_argv.c, 5, +,  * this file except in compliance with the License.  You can obtain a copy, 6
+A33, apps/vms_decc_argv.c, 6, +,  * in the file LICENSE in the source distribution or at, 6
+A34, apps/vms_decc_argv.c, 7, +,  * https://www.openssl.org/source/license.html, 6
+A35, apps/vms_decc_argv.c, 8, +,  */, 6
+A36, apps/vms_decc_argv.c, 9, +,, 6
+A37, apps/vms_decc_argv.c, 10, +, #include <stdlib.h>, 6
+A38, apps/vms_decc_argv.c, 11, +, #include <openssl/crypto.h>, 6
+A39, apps/vms_decc_argv.c, 12, +, #include "apps.h"                /* for app_malloc() and copy_argv() */, 6
+A40, apps/vms_decc_argv.c, 13, +,, 6
+A41, apps/vms_decc_argv.c, 14, +, char **newargv = NULL;, 6
+A42, apps/vms_decc_argv.c, 15, +,, 6
+A43, apps/vms_decc_argv.c, 16, +, static void cleanup_argv(void), 6
+A44, apps/vms_decc_argv.c, 17, +, {, 6
+A45, apps/vms_decc_argv.c, 18, +,     OPENSSL_free(newargv);, 6
+A46, apps/vms_decc_argv.c, 19, +,     newargv = NULL;, 6
+A47, apps/vms_decc_argv.c, 20, +, }, 6
+A48, apps/vms_decc_argv.c, 21, +,, 6
+A49, apps/vms_decc_argv.c, 22, +, char **copy_argv(int *argc, char *argv[]), 6
+A50, apps/vms_decc_argv.c, 23, +, {, 6
+A51, apps/vms_decc_argv.c, 24, +,     /*-, 6
+A52, apps/vms_decc_argv.c, 25, +,      * The note below is for historical purpose.  On VMS now we always, 6
+A53, apps/vms_decc_argv.c, 26, +,      * copy argv "safely.", 6
+A54, apps/vms_decc_argv.c, 27, +,      *, 6
+A55, apps/vms_decc_argv.c, 28, +,      * 2011-03-22 SMS., 6
+A56, apps/vms_decc_argv.c, 29, +,      * If we have 32-bit pointers everywhere, then we're safe, and, 6
+A57, apps/vms_decc_argv.c, 30, +,      * we bypass this mess, as on non-VMS systems., 6
+A58, apps/vms_decc_argv.c, 31, +,      * Problem 1: Compaq/HP C before V7.3 always used 32-bit, 6
+A59, apps/vms_decc_argv.c, 32, +,      * pointers for argv[]., 6
+A60, apps/vms_decc_argv.c, 33, +,      * Fix 1: For a 32-bit argv[], when we're using 64-bit pointers, 6
+A61, apps/vms_decc_argv.c, 34, +,      * everywhere else, we always allocate and use a 64-bit, 6
+A62, apps/vms_decc_argv.c, 35, +,      * duplicate of argv[]., 6
+A63, apps/vms_decc_argv.c, 36, +,      * Problem 2: Compaq/HP C V7.3 (Alpha, IA64) before ECO1 failed, 6
+A64, apps/vms_decc_argv.c, 37, +,      * to NULL-terminate a 64-bit argv[].  (As this was written, the, 6
+A65, apps/vms_decc_argv.c, 38, +,      * compiler ECO was available only on IA64.), 6
+A66, apps/vms_decc_argv.c, 39, +,      * Fix 2: Unless advised not to (VMS_TRUST_ARGV), we test a, 6
+A67, apps/vms_decc_argv.c, 40, +,      * 64-bit argv[argc] for NULL, and, if necessary, use a, 6
+A68, apps/vms_decc_argv.c, 41, +,      * (properly) NULL-terminated (64-bit) duplicate of argv[]., 6
+A69, apps/vms_decc_argv.c, 42, +,      * The same code is used in either case to duplicate argv[]., 6
+A70, apps/vms_decc_argv.c, 43, +,      * Some of these decisions could be handled in preprocessing,, 6
+A71, apps/vms_decc_argv.c, 44, +,      * but the code tends to get even uglier, and the penalty for, 6
+A72, apps/vms_decc_argv.c, 45, +,      * deciding at compile- or run-time is tiny., 6
+A73, apps/vms_decc_argv.c, 46, +,      */, 6
+A74, apps/vms_decc_argv.c, 47, +,, 6
+A75, apps/vms_decc_argv.c, 48, +,     int i, count = *argc;, 6
+A76, apps/vms_decc_argv.c, 49, +,     char **p = newargv;, 6
+A77, apps/vms_decc_argv.c, 50, +,, 6
+A78, apps/vms_decc_argv.c, 51, +,     cleanup_argv();, 6
+A79, apps/vms_decc_argv.c, 52, +,, 6
+A80, apps/vms_decc_argv.c, 53, +,     newargv = app_malloc(sizeof(*newargv) * (count + 1), "argv copy");, 6
+A81, apps/vms_decc_argv.c, 54, +,     if (newargv == NULL), 6
+A82, apps/vms_decc_argv.c, 55, +,         return NULL;, 6
+A83, apps/vms_decc_argv.c, 56, +,, 6
+A84, apps/vms_decc_argv.c, 57, +,     /* Register automatic cleanup on first use */, 6
+A85, apps/vms_decc_argv.c, 58, +,     if (p == NULL), 6
+A86, apps/vms_decc_argv.c, 59, +,         OPENSSL_atexit(cleanup_argv);, 6
+A87, apps/vms_decc_argv.c, 60, +,, 6
+A88, apps/vms_decc_argv.c, 61, +,     for (i = 0; i < count; i++), 6
+A89, apps/vms_decc_argv.c, 62, +,         newargv[i] = argv[i];, 6
+A90, apps/vms_decc_argv.c, 63, +,     newargv[i] = NULL;, 6
+A91, apps/vms_decc_argv.c, 64, +,     *argc = i;, 6
+A92, apps/vms_decc_argv.c, 65, +,     return newargv;, 6
+A93, apps/vms_decc_argv.c, 66, +, }, 6
+D15, apps/vms_decc_init.c, 2, -,  * Copyright 2010-2016 The OpenSSL Project Authors. All Rights Reserved., 6
+A94, apps/vms_decc_init.c, 2, +,  * Copyright 2010-2022 The OpenSSL Project Authors. All Rights Reserved., 6
+D16, apps/vms_decc_init.c, 28, -, # include "apps.h", 6
+D17, apps/vms_decc_init.c, 29, -,, 6
+D18, apps/vms_decc_init.c, 66, -, char **copy_argv(int *argc, char *argv[]), 6
+D19, apps/vms_decc_init.c, 67, -, {, 6
+D20, apps/vms_decc_init.c, 68, -,     /*-, 6
+D21, apps/vms_decc_init.c, 69, -,      * The note below is for historical purpose.  On VMS now we always, 6
+D22, apps/vms_decc_init.c, 70, -,      * copy argv "safely.", 6
+D23, apps/vms_decc_init.c, 71, -,      *, 6
+D24, apps/vms_decc_init.c, 72, -,      * 2011-03-22 SMS., 6
+D25, apps/vms_decc_init.c, 73, -,      * If we have 32-bit pointers everywhere, then we're safe, and, 6
+D26, apps/vms_decc_init.c, 74, -,      * we bypass this mess, as on non-VMS systems., 6
+D27, apps/vms_decc_init.c, 75, -,      * Problem 1: Compaq/HP C before V7.3 always used 32-bit, 6
+D28, apps/vms_decc_init.c, 76, -,      * pointers for argv[]., 6
+D29, apps/vms_decc_init.c, 77, -,      * Fix 1: For a 32-bit argv[], when we're using 64-bit pointers, 6
+D30, apps/vms_decc_init.c, 78, -,      * everywhere else, we always allocate and use a 64-bit, 6
+D31, apps/vms_decc_init.c, 79, -,      * duplicate of argv[]., 6
+D32, apps/vms_decc_init.c, 80, -,      * Problem 2: Compaq/HP C V7.3 (Alpha, IA64) before ECO1 failed, 6
+D33, apps/vms_decc_init.c, 81, -,      * to NULL-terminate a 64-bit argv[].  (As this was written, the, 6
+D34, apps/vms_decc_init.c, 82, -,      * compiler ECO was available only on IA64.), 6
+D35, apps/vms_decc_init.c, 83, -,      * Fix 2: Unless advised not to (VMS_TRUST_ARGV), we test a, 6
+D36, apps/vms_decc_init.c, 84, -,      * 64-bit argv[argc] for NULL, and, if necessary, use a, 6
+D37, apps/vms_decc_init.c, 85, -,      * (properly) NULL-terminated (64-bit) duplicate of argv[]., 6
+D38, apps/vms_decc_init.c, 86, -,      * The same code is used in either case to duplicate argv[]., 6
+D39, apps/vms_decc_init.c, 87, -,      * Some of these decisions could be handled in preprocessing,, 6
+D40, apps/vms_decc_init.c, 88, -,      * but the code tends to get even uglier, and the penalty for, 6
+D41, apps/vms_decc_init.c, 89, -,      * deciding at compile- or run-time is tiny., 6
+D42, apps/vms_decc_init.c, 90, -,      */, 6
+D43, apps/vms_decc_init.c, 91, -,, 6
+D44, apps/vms_decc_init.c, 92, -,     int i, count = *argc;, 6
+D45, apps/vms_decc_init.c, 93, -,     char **newargv = app_malloc(sizeof(*newargv) * (count + 1), "argv copy");, 6
+D46, apps/vms_decc_init.c, 94, -,, 6
+D47, apps/vms_decc_init.c, 95, -,     for (i = 0; i < count; i++), 6
+D48, apps/vms_decc_init.c, 96, -,         newargv[i] = argv[i];, 6
+D49, apps/vms_decc_init.c, 97, -,     newargv[i] = NULL;, 6
+D50, apps/vms_decc_init.c, 98, -,     *argc = i;, 6
+D51, apps/vms_decc_init.c, 99, -,     return newargv;, 6
+D52, apps/vms_decc_init.c, 100, -, }, 6
+D53, apps/vms_decc_init.c, 101, -,, 6
+
+Patch 7:
+D56, crypto/bio/b_addr.c, 747, -, #ifdef OPENSSL_SYS_WINDOWS, 7
+A97, crypto/bio/b_addr.c, 747, +, #if defined(OPENSSL_SYS_WINDOWS) || defined(OPENSSL_SYS_MSDOS), 7
+
+Patch 8:
+D58, crypto/bn/bn_exp2.c, 35, -,     if (!(m->d[0] & 1)) {, 8
+A99, crypto/bn/bn_exp2.c, 35, +,     if (!BN_is_odd(m)) {, 8
+
+Patch 9: Sec
+D60, crypto/bn/bn_print.c, 145, -,         goto err;, 9
+A101, crypto/bn/bn_print.c, 145, +,         return 0;, 9
+
+Patch 10:
+D62, crypto/bn/bn_sqrt.c, 17, -,  * Theory", algorithm 1.5.1). 'p' must be prime!, 10
+A103, crypto/bn/bn_sqrt.c, 17, +,  * Theory", algorithm 1.5.1). 'p' must be prime, otherwise an error or, 10
+A104, crypto/bn/bn_sqrt.c, 18, +,  * an incorrect "result" will be returned., 10
+D63, crypto/bn/bn_sqrt.c, 304, -,         /* find smallest  i  such that  b^(2^i) = 1 */, 10
+D64, crypto/bn/bn_sqrt.c, 305, -,         i = 1;, 10
+D65, crypto/bn/bn_sqrt.c, 306, -,         if (!BN_mod_sqr(t, b, p, ctx)), 10
+D66, crypto/bn/bn_sqrt.c, 307, -,             goto end;, 10
+D67, crypto/bn/bn_sqrt.c, 308, -,         while (!BN_is_one(t)) {, 10
+D68, crypto/bn/bn_sqrt.c, 309, -,             i++;, 10
+D69, crypto/bn/bn_sqrt.c, 310, -,             if (i == e) {, 10
+D70, crypto/bn/bn_sqrt.c, 311, -,                 BNerr(BN_F_BN_MOD_SQRT, BN_R_NOT_A_SQUARE);, 10
+D71, crypto/bn/bn_sqrt.c, 312, -,                 goto end;, 10
+A105, crypto/bn/bn_sqrt.c, 305, +,         /* Find the smallest i, 0 < i < e, such that b^(2^i) = 1. */, 10
+A106, crypto/bn/bn_sqrt.c, 306, +,         for (i = 1; i < e; i++) {, 10
+A107, crypto/bn/bn_sqrt.c, 307, +,             if (i == 1) {, 10
+A108, crypto/bn/bn_sqrt.c, 308, +,                 if (!BN_mod_sqr(t, b, p, ctx)), 10
+A109, crypto/bn/bn_sqrt.c, 309, +,                     goto end;, 10
+A110, crypto/bn/bn_sqrt.c, 310, +,, 10
+A111, crypto/bn/bn_sqrt.c, 311, +,             } else {, 10
+A112, crypto/bn/bn_sqrt.c, 312, +,                 if (!BN_mod_mul(t, t, t, p, ctx)), 10
+A113, crypto/bn/bn_sqrt.c, 313, +,                     goto end;, 10
+D72, crypto/bn/bn_sqrt.c, 314, -,             if (!BN_mod_mul(t, t, t, p, ctx)), 10
+D73, crypto/bn/bn_sqrt.c, 315, -,                 goto end;, 10
+A114, crypto/bn/bn_sqrt.c, 315, +,             if (BN_is_one(t)), 10
+A115, crypto/bn/bn_sqrt.c, 316, +,                 break;, 10
+A116, crypto/bn/bn_sqrt.c, 317, +,         }, 10
+A117, crypto/bn/bn_sqrt.c, 318, +,         /* If not found, a is not a square or p is not prime. */, 10
+A118, crypto/bn/bn_sqrt.c, 319, +,         if (i >= e) {, 10
+A119, crypto/bn/bn_sqrt.c, 320, +,             BNerr(BN_F_BN_MOD_SQRT, BN_R_NOT_A_SQUARE);, 10
+A120, crypto/bn/bn_sqrt.c, 321, +,             goto end;, 10
+
+Patch 11: Sec
+D76, crypto/engine/eng_all.c, 15, -,     /* Some ENGINEs need this */, 11
+D77, crypto/engine/eng_all.c, 16, -,     OPENSSL_cpuid_setup();, 11
+D78, crypto/engine/eng_all.c, 17, -,, 11
+
+Patch 12: Sec
+A124, crypto/engine/eng_dyn.c, 446, +,          * Unfortunately the version checker does not distinguish between, 12
+A125, crypto/engine/eng_dyn.c, 447, +,          * engines built for openssl 1.1.x and openssl 3.x, but loading, 12
+A126, crypto/engine/eng_dyn.c, 448, +,          * an engine that is built for openssl 3.x will cause a fatal, 12
+A127, crypto/engine/eng_dyn.c, 449, +,          * error.  Detect such engines, since EVP_PKEY_get_base_id is exported, 12
+A128, crypto/engine/eng_dyn.c, 450, +,          * as a function in openssl 3.x, while it is named EVP_PKEY_base_id, 12
+A129, crypto/engine/eng_dyn.c, 451, +,          * in openssl 1.1.x.  Therefore we take the presence of that symbol, 12
+A130, crypto/engine/eng_dyn.c, 452, +,          * as an indication that the engine will be incompatible., 12
+D80, crypto/engine/eng_dyn.c, 447, -,         if (vcheck_res < OSSL_DYNAMIC_OLDEST) {, 12
+A131, crypto/engine/eng_dyn.c, 454, +,         if (vcheck_res < OSSL_DYNAMIC_OLDEST, 12
+A132, crypto/engine/eng_dyn.c, 455, +,                 || DSO_bind_func(ctx->dynamic_dso,, 12
+A133, crypto/engine/eng_dyn.c, 456, +,                                  "EVP_PKEY_get_base_id") != NULL) {, 12
+
+Patch 13:
+A135, crypto/evp/digest.c, 18, +,, 13
+A136, crypto/evp/digest.c, 19, +, static void cleanup_old_md_data(EVP_MD_CTX *ctx, int force), 13
+A137, crypto/evp/digest.c, 20, +, {, 13
+A138, crypto/evp/digest.c, 21, +,     if (ctx->digest != NULL) {, 13
+A139, crypto/evp/digest.c, 22, +,         if (ctx->digest->cleanup != NULL, 13
+A140, crypto/evp/digest.c, 23, +,                 && !EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_CLEANED)), 13
+A141, crypto/evp/digest.c, 24, +,             ctx->digest->cleanup(ctx);, 13
+A142, crypto/evp/digest.c, 25, +,         if (ctx->md_data != NULL && ctx->digest->ctx_size > 0, 13
+A143, crypto/evp/digest.c, 26, +,                 && (!EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_REUSE), 13
+A144, crypto/evp/digest.c, 27, +,                     || force)) {, 13
+A145, crypto/evp/digest.c, 28, +,             OPENSSL_clear_free(ctx->md_data, ctx->digest->ctx_size);, 13
+A146, crypto/evp/digest.c, 29, +,             ctx->md_data = NULL;, 13
+A147, crypto/evp/digest.c, 30, +,         }, 13
+A148, crypto/evp/digest.c, 31, +,     }, 13
+A149, crypto/evp/digest.c, 32, +, }, 13
+A150, crypto/evp/digest.c, 33, +,, 13
+D82, crypto/evp/digest.c, 28, -,     if (ctx->digest && ctx->digest->cleanup, 13
+D83, crypto/evp/digest.c, 29, -,         && !EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_CLEANED)), 13
+D84, crypto/evp/digest.c, 30, -,         ctx->digest->cleanup(ctx);, 13
+D85, crypto/evp/digest.c, 31, -,     if (ctx->digest && ctx->digest->ctx_size && ctx->md_data, 13
+D86, crypto/evp/digest.c, 32, -,         && !EVP_MD_CTX_test_flags(ctx, EVP_MD_CTX_FLAG_REUSE)) {, 13
+D87, crypto/evp/digest.c, 33, -,         OPENSSL_clear_free(ctx->md_data, ctx->digest->ctx_size);, 13
+D88, crypto/evp/digest.c, 34, -,     }, 13
+A151, crypto/evp/digest.c, 44, +,     cleanup_old_md_data(ctx, 0);, 13
+A152, crypto/evp/digest.c, 45, +,, 13
+A153, crypto/evp/digest.c, 90, +,, 13
+D89, crypto/evp/digest.c, 122, -,         if (ctx->digest && ctx->digest->ctx_size) {, 13
+D90, crypto/evp/digest.c, 123, -,             OPENSSL_clear_free(ctx->md_data, ctx->digest->ctx_size);, 13
+D91, crypto/evp/digest.c, 124, -,             ctx->md_data = NULL;, 13
+D92, crypto/evp/digest.c, 125, -,         }, 13
+A154, crypto/evp/digest.c, 134, +,         cleanup_old_md_data(ctx, 1);, 13
+A155, crypto/evp/digest.c, 135, +,, 13
+
+Patch 14:
+D94, crypto/lhash/lhash.c, 346, -,         ret = (ret << r) | (ret >> (32 - r));, 14
+A157, crypto/lhash/lhash.c, 346, +,         /* cast to uint64_t to avoid 32 bit shift of 32 bit value */, 14
+A158, crypto/lhash/lhash.c, 347, +,         ret = (ret << r) | (unsigned long)((uint64_t)ret >> (32 - r));, 14
+D95, crypto/lhash/lhash.c, 367, -,         ret = (ret << r) | (ret >> (32 - r));, 14
+A159, crypto/lhash/lhash.c, 368, +,         /* cast to uint64_t to avoid 32 bit shift of 32 bit value */, 14
+A160, crypto/lhash/lhash.c, 369, +,         ret = (ret << r) | (unsigned long)((uint64_t)ret >> (32 - r));, 14
+
+Patch 15: Sec
+D97, crypto/objects/obj_dat.c, 231, -,     } else if (added == NULL), 15
+A162, crypto/objects/obj_dat.c, 231, +,     } else if (added == NULL) {, 15
+A163, crypto/objects/obj_dat.c, 232, +,         OBJerr(OBJ_F_OBJ_NID2OBJ, OBJ_R_UNKNOWN_NID);, 15
+D98, crypto/objects/obj_dat.c, 233, -,     else {, 15
+A164, crypto/objects/obj_dat.c, 234, +,     } else {, 15
+
+Patch 16:
+A168, crypto/ui/ui_openssl.c, 575, +,     int ret = 1;, 16
+A169, crypto/ui/ui_openssl.c, 576, +,, 16
+D102, crypto/ui/ui_openssl.c, 587, -,         return 0;, 16
+A170, crypto/ui/ui_openssl.c, 589, +,         ret = 0;, 16
+D103, crypto/ui/ui_openssl.c, 592, -,     return 1;, 16
+A171, crypto/ui/ui_openssl.c, 594, +,     return ret;, 16
+
+Patch 17:
+A173, crypto/x509/x509_vfy.c, 2204, +,     /*, 17
+A174, crypto/x509/x509_vfy.c, 2205, +,      * If purpose is set but we don't have a default then set the default to, 17
+A175, crypto/x509/x509_vfy.c, 2206, +,      * the current purpose, 17
+A176, crypto/x509/x509_vfy.c, 2207, +,      */, 17
+A177, crypto/x509/x509_vfy.c, 2208, +,     else if (def_purpose == 0), 17
+A178, crypto/x509/x509_vfy.c, 2209, +,         def_purpose = purpose;, 17
+D105, crypto/x509/x509_vfy.c, 2216, -,             /*, 17
+D106, crypto/x509/x509_vfy.c, 2217, -,              * XXX: In the two callers above def_purpose is always 0, which is, 17
+D107, crypto/x509/x509_vfy.c, 2218, -,              * not a known value, so idx will always be -1.  How is the, 17
+D108, crypto/x509/x509_vfy.c, 2219, -,              * X509_TRUST_DEFAULT case actually supposed to be handled?, 17
+D109, crypto/x509/x509_vfy.c, 2220, -,              */, 17
+
+Patch 18: Sec
+D111, crypto/x509v3/v3_utl.c, 541, -,     if (emtmp == NULL), 18
+A180, crypto/x509v3/v3_utl.c, 541, +,     if (emtmp == NULL) {, 18
+A181, crypto/x509v3/v3_utl.c, 542, +,         X509_email_free(*sk);, 18
+A182, crypto/x509v3/v3_utl.c, 543, +,         *sk = NULL;, 18
+A183, crypto/x509v3/v3_utl.c, 545, +,     }, 18
+
+Patch 19: Sec
+D112, crypto/x509v3/v3_utl.c, 831, -,         if (rv > 0 && peername), 19
+A184, crypto/x509v3/v3_utl.c, 834, +,         if (rv > 0 && peername != NULL) {, 19
+A185, crypto/x509v3/v3_utl.c, 836, +,             if (*peername == NULL), 19
+A186, crypto/x509v3/v3_utl.c, 837, +,                 return -1;, 19
+A187, crypto/x509v3/v3_utl.c, 838, +,         }, 19
+D113, crypto/x509v3/v3_utl.c, 845, -,         if (rv > 0 && peername), 19
+A188, crypto/x509v3/v3_utl.c, 851, +,         if (rv > 0 && peername != NULL) {, 19
+A189, crypto/x509v3/v3_utl.c, 853, +,             if (*peername == NULL) {, 19
+A190, crypto/x509v3/v3_utl.c, 854, +,                 OPENSSL_free(astr);, 19
+A191, crypto/x509v3/v3_utl.c, 855, +,                 return -1;, 19
+A192, crypto/x509v3/v3_utl.c, 856, +,             }, 19
+A193, crypto/x509v3/v3_utl.c, 857, +,         }, 19
+
+Patch 20:
+A195, include/internal/sockets.h, 33, +, #   include <arpa/inet.h>, 20
+A196, include/internal/sockets.h, 34, +, #   include <netinet/tcp.h>, 20
+
+Patch 21: Sec
+A198, include/openssl/engine.h, 725, +,             OPENSSL_init_crypto(OPENSSL_INIT_NO_ATEXIT, NULL); \, 21
+
+Patch 22:
+D117, include/openssl/opensslv.h, 42, -, # define OPENSSL_VERSION_NUMBER  0x101010dfL, 22
+D118, include/openssl/opensslv.h, 43, -, # define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1m  14 Dec 2021", 22
+A200, include/openssl/opensslv.h, 42, +, # define OPENSSL_VERSION_NUMBER  0x101010efL, 22
+A201, include/openssl/opensslv.h, 43, +, # define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1n  15 Mar 2022", 22
+
+Patch 23:
+D120, ssl/s3_lib.c, 2174, -,      SSL_kEDH,, 23
+A203, ssl/s3_lib.c, 2174, +,      SSL_kDHE,, 23
+D121, ssl/s3_lib.c, 2190, -,      SSL_kEDH,, 23
+A204, ssl/s3_lib.c, 2190, +,      SSL_kDHE,, 23
+D122, ssl/s3_lib.c, 2206, -,      SSL_kEDH,, 23
+A205, ssl/s3_lib.c, 2206, +,      SSL_kDHE,, 23
+D123, ssl/s3_lib.c, 2238, -,      SSL_kEDH,, 23
+A206, ssl/s3_lib.c, 2238, +,      SSL_kDHE,, 23
+D124, ssl/s3_lib.c, 2254, -,      SSL_kEDH,, 23
+A207, ssl/s3_lib.c, 2254, +,      SSL_kDHE,, 23
+D125, ssl/s3_lib.c, 2270, -,      SSL_kEDH,, 23
+A208, ssl/s3_lib.c, 2270, +,      SSL_kDHE,, 23
+D127, ssl/ssl_cert.c, 904, -,     int level, minbits;, 23
+A210, ssl/ssl_cert.c, 904, +,     int level, minbits, pfs_mask;, 23
+A211, ssl/ssl_cert.c, 939, +,             pfs_mask = SSL_kDHE | SSL_kECDHE | SSL_kDHEPSK | SSL_kECDHEPSK;, 23
+D128, ssl/ssl_cert.c, 940, -,                                !(c->algorithm_mkey & (SSL_kEDH | SSL_kEECDH))), 23
+A212, ssl/ssl_cert.c, 941, +,                                !(c->algorithm_mkey & pfs_mask)), 23
+

@@ -1,0 +1,51 @@
+From a345fa370e6acd1293e7370a85266e87dc7ebc38 Mon Sep 17 00:00:00 2001
+From: Paul Yang <yang.yang@baishancloud.com>
+Date: Tue, 26 Feb 2019 13:51:02 +0800
+Subject: [PATCH] Add section order check in util/find-doc-nits
+
+This patch checks if the EXAMPLES section in a pod file is placed
+before the RETURN VALUES section.
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+
+(cherry picked from commit cc838ee2d66f7295bf7a7e6695aab1080d6791e9)
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/8736)
+---
+ util/find-doc-nits | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/util/find-doc-nits b/util/find-doc-nits
+index 860bb9958bd2d..deae76ce0f102 100755
+--- a/util/find-doc-nits
++++ b/util/find-doc-nits
+@@ -137,6 +137,18 @@ sub name_synopsis()
+     }
+ }
+ 
++# Check if EXAMPLES is located after RETURN VALUES section.
++sub check_example_location()
++{
++    my $filename = shift;
++    my $contents = shift;
++
++    return unless $contents =~ /=head1 RETURN VALUES/
++        and $contents =~ /=head1 EXAMPLES/;
++    print "$filename: RETURN VAULES should be placed before EXAMPLES section\n"
++        if $contents =~ /=head1 EXAMPLES.*=head1 RETURN VALUES/ms;
++}
++
+ sub check()
+ {
+     my $filename = shift;
+@@ -150,6 +162,8 @@ sub check()
+         close POD;
+     }
+ 
++    &check_example_location($filename, $contents) if $filename =~ m|man3/|;
++
+     my $id = "${filename}:1:";
+ 
+     &name_synopsis($id, $filename, $contents)

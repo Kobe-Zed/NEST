@@ -1,0 +1,67 @@
+From b2dea4d5f22ec146373324c282fb1bcecd5a7d90 Mon Sep 17 00:00:00 2001
+From: yunh <haihai107@126.com>
+Date: Wed, 23 Jun 2021 09:46:42 +0800
+Subject: [PATCH] enable getauxval on android 10
+
+Fixes #9498
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/15870)
+---
+ crypto/armcap.c | 6 ++++++
+ crypto/ppccap.c | 6 ++++++
+ crypto/uid.c    | 6 ++++++
+ 3 files changed, 18 insertions(+)
+
+diff --git a/crypto/armcap.c b/crypto/armcap.c
+index 8bf96f10214fc..9e209f36aa7ab 100644
+--- a/crypto/armcap.c
++++ b/crypto/armcap.c
+@@ -68,6 +68,12 @@ void OPENSSL_cpuid_setup(void) __attribute__ ((constructor));
+ #   include <sys/auxv.h>
+ #   define OSSL_IMPLEMENT_GETAUXVAL
+ #  endif
++# elif defined(__ANDROID_API__)
++/* see https://developer.android.google.cn/ndk/guides/cpu-features */
++#  if __ANDROID_API__ >= 18
++#   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
++#  endif
+ # endif
+ # if defined(__FreeBSD__)
+ #  include <sys/param.h>
+diff --git a/crypto/ppccap.c b/crypto/ppccap.c
+index e51156468ae58..eeaa47cc6b418 100644
+--- a/crypto/ppccap.c
++++ b/crypto/ppccap.c
+@@ -211,6 +211,12 @@ size_t OPENSSL_instrument_bus2(unsigned int *out, size_t cnt, size_t max)
+ # if __GLIBC_PREREQ(2, 16)
+ #  include <sys/auxv.h>
+ #  define OSSL_IMPLEMENT_GETAUXVAL
++# elif defined(__ANDROID_API__)
++/* see https://developer.android.google.cn/ndk/guides/cpu-features */
++#  if __ANDROID_API__ >= 18
++#   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
++#  endif
+ # endif
+ #endif
+ 
+diff --git a/crypto/uid.c b/crypto/uid.c
+index 65b1171039fe5..aa076c263df08 100644
+--- a/crypto/uid.c
++++ b/crypto/uid.c
+@@ -36,6 +36,12 @@ int OPENSSL_issetugid(void)
+ #   include <sys/auxv.h>
+ #   define OSSL_IMPLEMENT_GETAUXVAL
+ #  endif
++# elif defined(__ANDROID_API__)
++/* see https://developer.android.google.cn/ndk/guides/cpu-features */
++#  if __ANDROID_API__ >= 18
++#   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
++#  endif
+ # endif
+ 
+ int OPENSSL_issetugid(void)

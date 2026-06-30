@@ -1,0 +1,29 @@
+From c93e7e3dc05888285a65c6198deb27e1b919c079 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Thu, 31 Jan 2019 14:23:22 +0100
+Subject: [PATCH] VMS: force 'pinshared'
+
+VMS doesn't currently support unloading of shared object, and we need
+to reflect that.  Without this, the shlibload test fails
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8131)
+
+(cherry picked from commit d1dd5d6f4c2f13478aa45557b4546febd51f0cb3)
+---
+ Configurations/10-main.conf | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Configurations/10-main.conf b/Configurations/10-main.conf
+index 37e20011cdc2c..28b63be1f4ee3 100644
+--- a/Configurations/10-main.conf
++++ b/Configurations/10-main.conf
+@@ -1744,6 +1744,8 @@ my %targets = (
+         asflags          => sub { vms_info()->{asflags} },
+         perlasm_scheme   => sub { vms_info()->{perlasm_scheme} },
+ 
++        disable          => add('pinshared'),
++
+         apps_aux_src     => "vms_term_sock.c",
+         apps_init_src    => "vms_decc_init.c",
+     },

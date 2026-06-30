@@ -1,0 +1,50 @@
+From 56806f432b6c0cabbc46ebcdf6a9a6009489c0c0 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Fri, 16 Nov 2018 17:26:23 +0000
+Subject: [PATCH] Support _onexit() in preference to atexit() on Windows
+
+This enables cleanup to happen on DLL unload instead of at process exit.
+
+[extended tests]
+
+Reviewed-by: Tim Hudson <tjh@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7983)
+---
+ crypto/init.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/init.c b/crypto/init.c
+index 1c50f2994ec7d..46ba67d3e406b 100644
+--- a/crypto/init.c
++++ b/crypto/init.c
+@@ -118,14 +118,28 @@ DEFINE_RUN_ONCE_STATIC(ossl_init_base)
+ }
+ 
+ static CRYPTO_ONCE register_atexit = CRYPTO_ONCE_STATIC_INIT;
++#if !defined(OPENSSL_SYS_UEFI) && defined(_WIN32)
++static int win32atexit(void)
++{
++    OPENSSL_cleanup();
++    return 0;
++}
++#endif
++
+ DEFINE_RUN_ONCE_STATIC(ossl_init_register_atexit)
+ {
+-# ifdef OPENSSL_INIT_DEBUG
++#ifdef OPENSSL_INIT_DEBUG
+     fprintf(stderr, "OPENSSL_INIT: ossl_init_register_atexit()\n");
+-# endif
++#endif
+ #ifndef OPENSSL_SYS_UEFI
++# ifdef _WIN32
++    /* We use _onexit() in preference because it gets called on DLL unload */
++    if (_onexit(win32atexit) == NULL)
++        return 0;
++# else
+     if (atexit(OPENSSL_cleanup) != 0)
+         return 0;
++# endif
+ #endif
+ 
+     return 1;

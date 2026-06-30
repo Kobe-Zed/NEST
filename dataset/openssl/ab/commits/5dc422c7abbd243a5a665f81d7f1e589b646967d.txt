@@ -1,0 +1,30 @@
+From 5dc422c7abbd243a5a665f81d7f1e589b646967d Mon Sep 17 00:00:00 2001
+From: Matthias Kraft <Matthias.Kraft@softwareag.com>
+Date: Mon, 4 Feb 2019 09:55:07 +0100
+Subject: [PATCH] Fix Invalid Argument return code from IP_Factory in
+ connect_to_server().
+
+Fixes #7732
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8158)
+
+(cherry picked from commit 66a60003719240399f6596e58c239df0465a4f70)
+---
+ util/perl/TLSProxy/Proxy.pm | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/util/perl/TLSProxy/Proxy.pm b/util/perl/TLSProxy/Proxy.pm
+index 8c13520ec68dd..89c8c1d6f26fe 100644
+--- a/util/perl/TLSProxy/Proxy.pm
++++ b/util/perl/TLSProxy/Proxy.pm
+@@ -44,7 +44,7 @@ BEGIN
+         $s->close();
+     };
+     if ($@ eq "") {
+-        $IP_factory = sub { IO::Socket::INET6->new(@_); };
++        $IP_factory = sub { IO::Socket::INET6->new(Domain => AF_INET6, @_); };
+         $have_IPv6 = 1;
+     } else {
+         eval {

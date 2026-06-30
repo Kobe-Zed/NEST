@@ -1,0 +1,22 @@
+From 4e80f39ff0451d8e4e4c03455a82d785c6753423 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Tue, 23 Aug 2011 10:11:09 +0000
+Subject: [PATCH] XSLT regeneration for the previous commit.
+
+---
+ docs/xslt/changes.xslt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/docs/xslt/changes.xslt b/docs/xslt/changes.xslt
+index 2e0661166b..89c348d4de 100644
+--- a/docs/xslt/changes.xslt
++++ b/docs/xslt/changes.xslt
+@@ -126,7 +126,7 @@
+ 
+          <xsl:value-of select="$prefix"/>
+ 
+-         <xsl:value-of select="translate(substring($text, $offset, $length), ' ', ' ')"/>
++         <xsl:value-of select="normalize-space(translate(substring($text, $offset, $length),                                     ' ', ' '))"/>
+ 
+          <xsl:text>
+ </xsl:text>

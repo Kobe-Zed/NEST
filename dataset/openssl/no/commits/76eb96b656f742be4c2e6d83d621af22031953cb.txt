@@ -1,0 +1,35 @@
+From 76eb96b656f742be4c2e6d83d621af22031953cb Mon Sep 17 00:00:00 2001
+From: Tomas Mraz <tomas@openssl.org>
+Date: Fri, 22 Apr 2022 16:34:53 +0200
+Subject: [PATCH] Add additional keys to release key fingerprints
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Added keys for Paul Dale and Tomáš Mráz.
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/18156)
+---
+ doc/fingerprints.txt | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/doc/fingerprints.txt b/doc/fingerprints.txt
+index 51e76c8f71b91..3604fbdc658c0 100644
+--- a/doc/fingerprints.txt
++++ b/doc/fingerprints.txt
+@@ -22,3 +22,13 @@ pub   2048R/0E604491 2013-04-30
+       Key fingerprint = 8657 ABB2 60F0 56B1 E519 0839 D9C4 D26D 0E60 4491
+ uid                  Matt Caswell <matt@openssl.org>
+ uid                  Matt Caswell <frodo@baggins.org>
++
++pub   rsa4096 2021-02-14
++      B7C1 C143 60F3 53A3 6862  E4D5 231C 84CD DCC6 9C45
++uid                  Paul Dale <pauli@openssl.org>
++
++pub   rsa4096 2021-07-16
++      A21F AB74 B008 8AA3 6115  2586 B8EF 1A6B A9DA 2D5C
++uid                  Tomáš Mráz <tm@t8m.info>
++uid                  Tomáš Mráz <tomas@arleto.cz>
++uid                  Tomáš Mráz <tomas@openssl.org>

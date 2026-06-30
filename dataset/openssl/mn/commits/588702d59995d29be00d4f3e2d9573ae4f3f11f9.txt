@@ -1,0 +1,47 @@
+From 588702d59995d29be00d4f3e2d9573ae4f3f11f9 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Thu, 30 Dec 2021 16:37:06 +0000
+Subject: [PATCH] Ensure X509_STORE_CTX_purpose_inherit handles a 0 default
+ purpose
+
+The function X509_STORE_CTX_purpose_inherit() can be called with a 0
+default purpose. If the main purpose was set to X509_PURPOSE_ANY this
+would case the function to incorrectly return an error response.
+
+Fixes #17367
+
+Reviewed-by: Shane Lontis <shane.lontis@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/17604)
+---
+ crypto/x509/x509_vfy.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/crypto/x509/x509_vfy.c b/crypto/x509/x509_vfy.c
+index e404fcc602df6..c084aea7a7b1e 100644
+--- a/crypto/x509/x509_vfy.c
++++ b/crypto/x509/x509_vfy.c
+@@ -2201,6 +2201,12 @@ int X509_STORE_CTX_purpose_inherit(X509_STORE_CTX *ctx, int def_purpose,
+     /* If purpose not set use default */
+     if (!purpose)
+         purpose = def_purpose;
++    /*
++     * If purpose is set but we don't have a default then set the default to
++     * the current purpose
++     */
++    else if (def_purpose == 0)
++        def_purpose = purpose;
+     /* If we have a purpose then check it is valid */
+     if (purpose) {
+         X509_PURPOSE *ptmp;
+@@ -2213,11 +2219,6 @@ int X509_STORE_CTX_purpose_inherit(X509_STORE_CTX *ctx, int def_purpose,
+         ptmp = X509_PURPOSE_get0(idx);
+         if (ptmp->trust == X509_TRUST_DEFAULT) {
+             idx = X509_PURPOSE_get_by_id(def_purpose);
+-            /*
+-             * XXX: In the two callers above def_purpose is always 0, which is
+-             * not a known value, so idx will always be -1.  How is the
+-             * X509_TRUST_DEFAULT case actually supposed to be handled?
+-             */
+             if (idx == -1) {
+                 X509err(X509_F_X509_STORE_CTX_PURPOSE_INHERIT,
+                         X509_R_UNKNOWN_PURPOSE_ID);

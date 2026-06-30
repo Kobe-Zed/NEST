@@ -1,0 +1,31 @@
+From 4cd2e3c952fa5eb1f7bd8cfd410781490878bdee Mon Sep 17 00:00:00 2001
+From: Nan Xiao <nan@chinadtrace.org>
+Date: Mon, 29 Mar 2021 12:05:27 +0800
+Subject: [PATCH] Fix typo in BIO_push.pod
+
+CLA: trivial
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/14718)
+
+(cherry picked from commit 2db9bef264ba39e173d6b6a3a800595e15eef31b)
+---
+ doc/man3/BIO_push.pod | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/doc/man3/BIO_push.pod b/doc/man3/BIO_push.pod
+index 93f2cc31fdae5..c53314df9d8b3 100644
+--- a/doc/man3/BIO_push.pod
++++ b/doc/man3/BIO_push.pod
+@@ -61,8 +61,8 @@ the new chain is B<md1-md2-b64-f>. Data written to B<md1> will be digested
+ by B<md1> and B<md2>, B<base64> encoded and written to B<f>.
+ 
+ It should be noted that reading causes data to pass in the reverse
+-direction, that is data is read from B<f>, base64 B<decoded> and digested
+-by B<md1> and B<md2>. If the call:
++direction, that is data is read from B<f>, B<base64> decoded and digested
++by B<md2> and B<md1>. If the call:
+ 
+  BIO_pop(md2);
+ 

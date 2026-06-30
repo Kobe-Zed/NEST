@@ -1,0 +1,65 @@
+From fb047ebc87b18bdc4cf9ddee9ee1f5ed93e56aff Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 24 Aug 2021 14:38:47 +0100
+Subject: [PATCH] Prepare for 1.1.1l release
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+---
+ CHANGES                    | 2 +-
+ NEWS                       | 2 +-
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index 6bb5a4f9c6fe5..824f421b8d331 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,7 +7,7 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
+- Changes between 1.1.1k and 1.1.1l [xx XXX xxxx]
++ Changes between 1.1.1k and 1.1.1l [24 Aug 2021]
+ 
+   *) Fixed an SM2 Decryption Buffer Overflow.
+ 
+diff --git a/NEWS b/NEWS
+index b3b1271f4e7b7..5a1207c66ed4d 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,7 +5,7 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
+-  Major changes between OpenSSL 1.1.1k and OpenSSL 1.1.1l [under development]
++  Major changes between OpenSSL 1.1.1k and OpenSSL 1.1.1l [24 Aug 2021]
+ 
+       o Fixed an SM2 Decryption Buffer Overflow (CVE-2021-3711)
+       o Fixed various read buffer overruns processing ASN.1 strings (CVE-2021-3712)
+diff --git a/README b/README
+index a50bd0f2e7e5e..7dc4e6790c341 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1l-dev
++ OpenSSL 1.1.1l 24 Aug 2021
+ 
+  Copyright (c) 1998-2021 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index a236ebbf0d249..cbbfab12b3f3d 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x101010c0L
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1l-dev  xx XXX xxxx"
++# define OPENSSL_VERSION_NUMBER  0x101010cfL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1l  24 Aug 2021"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

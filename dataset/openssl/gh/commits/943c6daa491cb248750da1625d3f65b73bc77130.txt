@@ -1,0 +1,67 @@
+From 943c6daa491cb248750da1625d3f65b73bc77130 Mon Sep 17 00:00:00 2001
+From: Benny Baumann <BenBE@geshi.org>
+Date: Wed, 24 Jun 2020 21:54:05 +0200
+Subject: [PATCH] Force ssl/tls protocol flags to use stream sockets
+
+Prior to this patch doing something like
+  openssl s_client -dtls1 -tls1 ...
+could cause s_client to speak TLS on a UDP socket
+which does not normally make much sense.
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Tomas Mraz <tmraz@fedoraproject.org>
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/12266)
+
+(cherry picked from commit 2c9ba46c90e9d25040260bbdc43e87921f08c788)
+---
+ apps/s_client.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/apps/s_client.c b/apps/s_client.c
+index 26a6789d811af..4fc0af4ab6cae 100644
+--- a/apps/s_client.c
++++ b/apps/s_client.c
+@@ -1283,22 +1283,42 @@ int s_client_main(int argc, char **argv)
+         case OPT_SSL3:
+             min_version = SSL3_VERSION;
+             max_version = SSL3_VERSION;
++            socket_type = SOCK_STREAM;
++#ifndef OPENSSL_NO_DTLS
++            isdtls = 0;
++#endif
+             break;
+         case OPT_TLS1_3:
+             min_version = TLS1_3_VERSION;
+             max_version = TLS1_3_VERSION;
++            socket_type = SOCK_STREAM;
++#ifndef OPENSSL_NO_DTLS
++            isdtls = 0;
++#endif
+             break;
+         case OPT_TLS1_2:
+             min_version = TLS1_2_VERSION;
+             max_version = TLS1_2_VERSION;
++            socket_type = SOCK_STREAM;
++#ifndef OPENSSL_NO_DTLS
++            isdtls = 0;
++#endif
+             break;
+         case OPT_TLS1_1:
+             min_version = TLS1_1_VERSION;
+             max_version = TLS1_1_VERSION;
++            socket_type = SOCK_STREAM;
++#ifndef OPENSSL_NO_DTLS
++            isdtls = 0;
++#endif
+             break;
+         case OPT_TLS1:
+             min_version = TLS1_VERSION;
+             max_version = TLS1_VERSION;
++            socket_type = SOCK_STREAM;
++#ifndef OPENSSL_NO_DTLS
++            isdtls = 0;
++#endif
+             break;
+         case OPT_DTLS:
+ #ifndef OPENSSL_NO_DTLS

@@ -1,0 +1,31 @@
+From 6b5025d9e99ec84a6cc551b8c94946fe3afdd7bd Mon Sep 17 00:00:00 2001
+From: Jakub Jelen <jjelen@redhat.com>
+Date: Wed, 12 Dec 2018 11:22:00 +0100
+Subject: [PATCH] Use the correct function name
+
+CLA: trivial
+
+Signed-off-by: Jakub Jelen <jjelen@redhat.com>
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7887)
+
+(cherry picked from commit 829800b0735ab99a0962418180cb076ff8081028)
+---
+ doc/man3/EC_GROUP_copy.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/EC_GROUP_copy.pod b/doc/man3/EC_GROUP_copy.pod
+index ee20f9526adc6..d0409351aca77 100644
+--- a/doc/man3/EC_GROUP_copy.pod
++++ b/doc/man3/EC_GROUP_copy.pod
+@@ -175,7 +175,7 @@ and EC_GROUP_get_degree return the order, cofactor, curve name (NID), ASN1 flag,
+ specified curve respectively. If there is no curve name associated with a curve then EC_GROUP_get_curve_name will return 0.
+ 
+ EC_GROUP_get0_order() returns an internal pointer to the group order.
+-EC_GROUP_get_order_bits() returns the number of bits in the group order.
++EC_GROUP_order_bits() returns the number of bits in the group order.
+ EC_GROUP_get0_cofactor() returns an internal pointer to the group cofactor.
+ 
+ EC_GROUP_get0_seed returns a pointer to the seed that was used to generate the parameter b, or NULL if the seed is not

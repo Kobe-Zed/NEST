@@ -1,0 +1,36 @@
+From e81c293289327812329b5b08668db6f848f6c4ec Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Wed, 31 Aug 2011 09:26:07 +0000
+Subject: [PATCH] Style fix: removal of tabs introduced in the previous commit.
+
+---
+ src/http/modules/ngx_http_range_filter_module.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/src/http/modules/ngx_http_range_filter_module.c b/src/http/modules/ngx_http_range_filter_module.c
+index 3e416b302c..8f235d7fed 100644
+--- a/src/http/modules/ngx_http_range_filter_module.c
++++ b/src/http/modules/ngx_http_range_filter_module.c
+@@ -305,15 +305,15 @@ ngx_http_range_parse(ngx_http_request_t *r, ngx_http_range_filter_ctx_t *ctx)
+     found:
+ 
+         if (start < end) {
+-	    range = ngx_array_push(&ctx->ranges);
+-	    if (range == NULL) {
+-		return NGX_ERROR;
+-	    }
++            range = ngx_array_push(&ctx->ranges);
++            if (range == NULL) {
++                return NGX_ERROR;
++            }
+ 
+-	    range->start = start;
+-	    range->end = end;
++            range->start = start;
++            range->end = end;
+ 
+-	    size += end - start;
++            size += end - start;
+         }
+ 
+         if (*p++ != ',') {

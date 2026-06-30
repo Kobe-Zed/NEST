@@ -1,0 +1,30 @@
+From ad178c15a112d10380a6446127b069270af666de Mon Sep 17 00:00:00 2001
+From: Benjamin Kaduk <bkaduk@akamai.com>
+Date: Thu, 28 May 2020 14:34:10 -0700
+Subject: [PATCH] Fix a typo in SSL_CTX_set_session_ticket_cb.pod
+
+"SSL" takes two esses, not three.
+
+[skip ci]
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/12038)
+
+(cherry picked from commit 09527c493596060544bda92ecd0d8ef40a366c5e)
+---
+ doc/man3/SSL_CTX_set_session_ticket_cb.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/SSL_CTX_set_session_ticket_cb.pod b/doc/man3/SSL_CTX_set_session_ticket_cb.pod
+index f3dfb62c231c6..99d2f29ac6d9e 100644
+--- a/doc/man3/SSL_CTX_set_session_ticket_cb.pod
++++ b/doc/man3/SSL_CTX_set_session_ticket_cb.pod
+@@ -177,7 +177,7 @@ L<SSL_get_session(3)>
+ 
+ =head1 HISTORY
+ 
+-The SSL_CTX_set_session_ticket_cb(), SSSL_SESSION_set1_ticket_appdata()
++The SSL_CTX_set_session_ticket_cb(), SSL_SESSION_set1_ticket_appdata()
+ and SSL_SESSION_get_ticket_appdata() functions were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT

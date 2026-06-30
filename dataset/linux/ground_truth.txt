@@ -1,0 +1,1499 @@
+Patch 1:
+D1, arch/arm/include/asm/efi.h, 20, -, extern void efifb_setup_from_dmi(struct screen_info *si, const char *opt);, 1
+D2, arch/arm64/include/asm/efi.h, 17, -, extern void efifb_setup_from_dmi(struct screen_info *si, const char *opt);, 1
+D4, arch/riscv/include/asm/efi.h, 16, -, extern void efifb_setup_from_dmi(struct screen_info *si, const char *opt);, 1
+D5, arch/x86/include/asm/efi.h, 200, -, extern void efifb_setup_from_dmi(struct screen_info *si, const char *opt);, 1
+D6, arch/x86/include/asm/efi.h, 201, -,, 1
+
+Patch 2: Sec
+D3, arch/powerpc/mm/ptdump/ptdump.c, 186, -, 	if (!IS_ENABLED(CONFIG_PPC_DEBUG_WX) || !st->check_wx), 2
+A1, arch/powerpc/mm/ptdump/ptdump.c, 186, +, 	if (!IS_ENABLED(CONFIG_DEBUG_WX) || !st->check_wx), 2
+
+Patch 3:
+D7, arch/x86/tools/relocs.c, 71, -, #if CONFIG_FW_LOADER_BUILTIN, 3
+A2, arch/x86/tools/relocs.c, 71, +, #if CONFIG_FW_LOADER, 3
+
+Patch 4: Sec
+D8, drivers/android/binder_alloc.c, 674, -, 		alloc->free_async_space += size + sizeof(struct binder_buffer);, 4
+A3, drivers/android/binder_alloc.c, 674, +, 		alloc->free_async_space += buffer_size + sizeof(struct binder_buffer);, 4
+
+Patch 5:
+D9, drivers/auxdisplay/charlcd.c, 40, -, 	unsigned long int flags;, 5
+A4, drivers/auxdisplay/charlcd.c, 40, +, 	unsigned long flags;, 5
+
+Patch 6: Sec
+A5, drivers/auxdisplay/charlcd.c, 581, +, 	if (WARN_ON(!lcd->ops->init_display)), 6
+A6, drivers/auxdisplay/charlcd.c, 582, +, 		return -EINVAL;, 6
+A7, drivers/auxdisplay/charlcd.c, 583, +,, 6
+
+Patch 7: Sec
+A8, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 3169, +, #ifdef CONFIG_DRM_AMDGPU_SI, 7
+A9, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 3170, +, 	case CHIP_HAINAN:, 7
+A10, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 3171, +, #endif, 7
+A11, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 3172, +, 	case CHIP_TOPAZ:, 7
+A12, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 3173, +, 		/* chips with no display hardware */, 7
+A13, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 3174, +, 		return false;, 7
+
+Patch 8: Sec
+D10, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4464, -, 	int i, j, r = 0;, 8
+A14, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4470, +, 	int i, r = 0;, 8
+D11, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4486, -, 		for (j = 0; j <= ring->fence_drv.num_fences_mask; j++) {, 8
+D12, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4487, -, 			struct dma_fence *old, **ptr;, 8
+A15, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4492, +, 		amdgpu_fence_driver_clear_job_fences(ring);, 8
+D13, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4489, -, 			ptr = &ring->fence_drv.fences[j];, 8
+D14, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4490, -, 			old = rcu_dereference_protected(*ptr, 1);, 8
+D15, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4491, -, 			if (old && test_bit(AMDGPU_FENCE_FLAG_EMBED_IN_JOB_BIT, &old->flags)) {, 8
+D16, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4492, -, 				RCU_INIT_POINTER(*ptr, NULL);, 8
+D17, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4493, -, 			}, 8
+D18, drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, 4494, -, 		}, 8
+A94, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 80, +, static const struct dma_fence_ops amdgpu_job_fence_ops;, 8
+D46, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 84, -, 	if (__f->base.ops == &amdgpu_fence_ops), 8
+A95, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 85, +, 	if (__f->base.ops == &amdgpu_fence_ops ||, 8
+A96, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 86, +, 	    __f->base.ops == &amdgpu_job_fence_ops), 8
+D47, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 161, -, 	if (job != NULL && job->job_run_counter) {, 8
+A97, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 163, +, 	if (job && job->job_run_counter) {, 8
+D48, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 165, -, 		dma_fence_init(fence, &amdgpu_fence_ops,, 8
+D49, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 166, -, 				&ring->fence_drv.lock,, 8
+D50, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 167, -, 				adev->fence_context + ring->idx,, 8
+D51, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 168, -, 				seq);, 8
+D52, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 169, -, 	}, 8
+D53, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 170, -,, 8
+D54, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 171, -, 	if (job != NULL) {, 8
+D55, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 172, -, 		/* mark this fence has a parent job */, 8
+D56, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 173, -, 		set_bit(AMDGPU_FENCE_FLAG_EMBED_IN_JOB_BIT, &fence->flags);, 8
+A98, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 167, +, 		if (job), 8
+A99, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 168, +, 			dma_fence_init(fence, &amdgpu_job_fence_ops,, 8
+A100, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 169, +, 				       &ring->fence_drv.lock,, 8
+A101, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 170, +, 				       adev->fence_context + ring->idx, seq);, 8
+A102, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 171, +, 		else, 8
+A103, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 172, +, 			dma_fence_init(fence, &amdgpu_fence_ops,, 8
+A104, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 173, +, 				       &ring->fence_drv.lock,, 8
+A105, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 174, +, 				       adev->fence_context + ring->idx, seq);, 8
+A106, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 624, +, /**, 8
+A107, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 625, +,  * amdgpu_fence_driver_clear_job_fences - clear job embedded fences of ring, 8
+A108, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 626, +,  *, 8
+A109, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 627, +,  * @ring: fence of the ring to be cleared, 8
+A110, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 628, +,  *, 8
+A111, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 629, +,  */, 8
+A112, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 630, +, void amdgpu_fence_driver_clear_job_fences(struct amdgpu_ring *ring), 8
+A113, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 631, +, {, 8
+A114, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 632, +, 	int i;, 8
+A115, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 633, +, 	struct dma_fence *old, **ptr;, 8
+A116, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 634, +,, 8
+A117, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 635, +, 	for (i = 0; i <= ring->fence_drv.num_fences_mask; i++) {, 8
+A118, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 636, +, 		ptr = &ring->fence_drv.fences[i];, 8
+A119, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 637, +, 		old = rcu_dereference_protected(*ptr, 1);, 8
+A120, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 638, +, 		if (old && old->ops == &amdgpu_job_fence_ops), 8
+A121, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 639, +, 			RCU_INIT_POINTER(*ptr, NULL);, 8
+A122, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 640, +, 	}, 8
+A123, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 641, +, }, 8
+A124, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 642, +,, 8
+D57, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 646, -, 	struct amdgpu_ring *ring;, 8
+A125, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 666, +, 	return (const char *)to_amdgpu_fence(f)->ring->name;, 8
+A126, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 667, +, }, 8
+D58, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 648, -, 	if (test_bit(AMDGPU_FENCE_FLAG_EMBED_IN_JOB_BIT, &f->flags)) {, 8
+D59, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 649, -, 		struct amdgpu_job *job = container_of(f, struct amdgpu_job, hw_fence);, 8
+A127, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 669, +, static const char *amdgpu_job_fence_get_timeline_name(struct dma_fence *f), 8
+A128, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 670, +, {, 8
+A129, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 671, +, 	struct amdgpu_job *job = container_of(f, struct amdgpu_job, hw_fence);, 8
+D60, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 651, -, 		ring = to_amdgpu_ring(job->base.sched);, 8
+D61, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 652, -, 	} else {, 8
+D62, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 653, -, 		ring = to_amdgpu_fence(f)->ring;, 8
+D63, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 654, -, 	}, 8
+D64, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 655, -, 	return (const char *)ring->name;, 8
+A130, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 673, +, 	return (const char *)to_amdgpu_ring(job->base.sched)->name;, 8
+D65, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 668, -, 	struct amdgpu_ring *ring;, 8
+A131, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 686, +, 	if (!timer_pending(&to_amdgpu_fence(f)->ring->fence_drv.fallback_timer)), 8
+A132, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 687, +, 		amdgpu_fence_schedule_fallback(to_amdgpu_fence(f)->ring);, 8
+D66, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 670, -, 	if (test_bit(AMDGPU_FENCE_FLAG_EMBED_IN_JOB_BIT, &f->flags)) {, 8
+D67, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 671, -, 		struct amdgpu_job *job = container_of(f, struct amdgpu_job, hw_fence);, 8
+A133, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 689, +, 	return true;, 8
+A134, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 690, +, }, 8
+D68, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 673, -, 		ring = to_amdgpu_ring(job->base.sched);, 8
+D69, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 674, -, 	} else {, 8
+D70, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 675, -, 		ring = to_amdgpu_fence(f)->ring;, 8
+D71, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 676, -, 	}, 8
+A135, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 692, +, /**, 8
+A136, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 693, +,  * amdgpu_job_fence_enable_signaling - enable signalling on job fence, 8
+A137, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 694, +,  * @f: fence, 8
+A138, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 695, +,  *, 8
+A139, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 696, +,  * This is the simliar function with amdgpu_fence_enable_signaling above, it, 8
+A140, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 697, +,  * only handles the job embedded fence., 8
+A141, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 698, +,  */, 8
+A142, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 699, +, static bool amdgpu_job_fence_enable_signaling(struct dma_fence *f), 8
+A143, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 700, +, {, 8
+A144, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 701, +, 	struct amdgpu_job *job = container_of(f, struct amdgpu_job, hw_fence);, 8
+D72, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 678, -, 	if (!timer_pending(&ring->fence_drv.fallback_timer)), 8
+D73, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 679, -, 		amdgpu_fence_schedule_fallback(ring);, 8
+A145, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 703, +, 	if (!timer_pending(&to_amdgpu_ring(job->base.sched)->fence_drv.fallback_timer)), 8
+A146, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 704, +, 		amdgpu_fence_schedule_fallback(to_amdgpu_ring(job->base.sched));, 8
+D74, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 695, -, 	if (test_bit(AMDGPU_FENCE_FLAG_EMBED_IN_JOB_BIT, &f->flags)) {, 8
+D75, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 696, -, 	/* free job if fence has a parent job */, 8
+D76, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 697, -, 		struct amdgpu_job *job;, 8
+D77, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 698, -,, 8
+D78, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 699, -, 		job = container_of(f, struct amdgpu_job, hw_fence);, 8
+D79, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 700, -, 		kfree(job);, 8
+D80, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 701, -, 	} else {, 8
+D81, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 703, -, 		struct amdgpu_fence *fence;, 8
+A147, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 721, +, 	kmem_cache_free(amdgpu_fence_slab, to_amdgpu_fence(f));, 8
+A148, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 722, +, }, 8
+D82, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 705, -, 		fence = to_amdgpu_fence(f);, 8
+D83, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 706, -, 		kmem_cache_free(amdgpu_fence_slab, fence);, 8
+D84, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 707, -, 	}, 8
+A149, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 724, +, /**, 8
+A150, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 725, +,  * amdgpu_job_fence_free - free up the job with embedded fence, 8
+A151, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 726, +,  *, 8
+A152, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 727, +,  * @rcu: RCU callback head, 8
+A153, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 728, +,  *, 8
+A154, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 729, +,  * Free up the job with embedded fence after the RCU grace period., 8
+A155, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 730, +,  */, 8
+A156, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 731, +, static void amdgpu_job_fence_free(struct rcu_head *rcu), 8
+A157, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 732, +, {, 8
+A158, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 733, +, 	struct dma_fence *f = container_of(rcu, struct dma_fence, rcu);, 8
+A159, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 734, +,, 8
+A160, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 735, +, 	/* free job if fence has a parent job */, 8
+A161, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 736, +, 	kfree(container_of(f, struct amdgpu_job, hw_fence));, 8
+A162, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 752, +, /**, 8
+A163, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 753, +,  * amdgpu_job_fence_release - callback that job embedded fence can be freed, 8
+A164, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 754, +,  *, 8
+A165, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 755, +,  * @f: fence, 8
+A166, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 756, +,  *, 8
+A167, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 757, +,  * This is the simliar function with amdgpu_fence_release above, it, 8
+A168, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 758, +,  * only handles the job embedded fence., 8
+A169, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 759, +,  */, 8
+A170, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 760, +, static void amdgpu_job_fence_release(struct dma_fence *f), 8
+A171, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 761, +, {, 8
+A172, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 762, +, 	call_rcu(&f->rcu, amdgpu_job_fence_free);, 8
+A173, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 763, +, }, 8
+A174, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 764, +,, 8
+A175, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 772, +, static const struct dma_fence_ops amdgpu_job_fence_ops = {, 8
+A176, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 773, +, 	.get_driver_name = amdgpu_fence_get_driver_name,, 8
+A177, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 774, +, 	.get_timeline_name = amdgpu_job_fence_get_timeline_name,, 8
+A178, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 775, +, 	.enable_signaling = amdgpu_job_fence_enable_signaling,, 8
+A179, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 776, +, 	.release = amdgpu_job_fence_release,, 8
+A180, drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c, 777, +, };, 8
+D85, drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h, 56, -, /* fence flag bit to indicate the face is embedded in job*/, 8
+D86, drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h, 57, -, #define AMDGPU_FENCE_FLAG_EMBED_IN_JOB_BIT		(DMA_FENCE_FLAG_USER_BITS + 1), 8
+D87, drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h, 58, -,, 8
+A181, drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h, 114, +, void amdgpu_fence_driver_clear_job_fences(struct amdgpu_ring *ring);, 8
+D111, drivers/gpu/drm/nouveau/nouveau_fence.c, 356, -, 	}, 8
+D112, drivers/gpu/drm/nouveau/nouveau_fence.c, 358, -, 	fobj = dma_resv_shared_list(resv);, 8
+D113, drivers/gpu/drm/nouveau/nouveau_fence.c, 359, -, 	fence = dma_resv_excl_fence(resv);, 8
+A311, drivers/gpu/drm/nouveau/nouveau_fence.c, 357, +, 		fobj = NULL;, 8
+A312, drivers/gpu/drm/nouveau/nouveau_fence.c, 358, +, 	} else {, 8
+A313, drivers/gpu/drm/nouveau/nouveau_fence.c, 359, +, 		fobj = dma_resv_shared_list(resv);, 8
+A314, drivers/gpu/drm/nouveau/nouveau_fence.c, 360, +, 	}, 8
+D114, drivers/gpu/drm/nouveau/nouveau_fence.c, 361, -, 	if (fence) {, 8
+A315, drivers/gpu/drm/nouveau/nouveau_fence.c, 362, +, 	/* Waiting for the exclusive fence first causes performance regressions, 8
+A316, drivers/gpu/drm/nouveau/nouveau_fence.c, 363, +, 	 * under some circumstances. So manually wait for the shared ones first., 8
+A317, drivers/gpu/drm/nouveau/nouveau_fence.c, 364, +, 	 */, 8
+A318, drivers/gpu/drm/nouveau/nouveau_fence.c, 365, +, 	for (i = 0; i < (fobj ? fobj->shared_count : 0) && !ret; ++i) {, 8
+A319, drivers/gpu/drm/nouveau/nouveau_fence.c, 369, +, 		fence = rcu_dereference_protected(fobj->shared[i],, 8
+A320, drivers/gpu/drm/nouveau/nouveau_fence.c, 370, +, 						dma_resv_held(resv));, 8
+A321, drivers/gpu/drm/nouveau/nouveau_fence.c, 371, +,, 8
+D115, drivers/gpu/drm/nouveau/nouveau_fence.c, 376, -,, 8
+D116, drivers/gpu/drm/nouveau/nouveau_fence.c, 377, -, 		return ret;, 8
+D117, drivers/gpu/drm/nouveau/nouveau_fence.c, 380, -, 	if (!exclusive || !fobj), 8
+D118, drivers/gpu/drm/nouveau/nouveau_fence.c, 381, -, 		return ret;, 8
+D119, drivers/gpu/drm/nouveau/nouveau_fence.c, 382, -,, 8
+D120, drivers/gpu/drm/nouveau/nouveau_fence.c, 383, -, 	for (i = 0; i < fobj->shared_count && !ret; ++i) {, 8
+A322, drivers/gpu/drm/nouveau/nouveau_fence.c, 385, +, 	fence = dma_resv_excl_fence(resv);, 8
+A323, drivers/gpu/drm/nouveau/nouveau_fence.c, 386, +, 	if (fence) {, 8
+D121, drivers/gpu/drm/nouveau/nouveau_fence.c, 387, -, 		fence = rcu_dereference_protected(fobj->shared[i],, 8
+D122, drivers/gpu/drm/nouveau/nouveau_fence.c, 388, -, 						dma_resv_held(resv));, 8
+D123, drivers/gpu/drm/nouveau/nouveau_fence.c, 389, -,, 8
+A324, drivers/gpu/drm/nouveau/nouveau_fence.c, 401, +,, 8
+A325, drivers/gpu/drm/nouveau/nouveau_fence.c, 402, +, 		return ret;, 8
+A601, include/net/sctp/structs.h, 1358, +, 	struct rcu_head rcu;, 8
+
+Patch 9:
+A16, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 529, +, union gc_info {, 9
+A17, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 530, +, 	struct gc_info_v1_0 v1;, 9
+A18, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 531, +, 	struct gc_info_v2_0 v2;, 9
+A19, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 532, +, };, 9
+A20, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 533, +,, 9
+D19, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 532, -, 	struct gc_info_v1_0 *gc_info;, 9
+A21, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 537, +, 	union gc_info *gc_info;, 9
+D20, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 540, -, 	gc_info = (struct gc_info_v1_0 *)(adev->mman.discovery_bin +, 9
+A22, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 545, +, 	gc_info = (union gc_info *)(adev->mman.discovery_bin +, 9
+D21, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 542, -,, 9
+D22, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 543, -, 	adev->gfx.config.max_shader_engines = le32_to_cpu(gc_info->gc_num_se);, 9
+D23, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 544, -, 	adev->gfx.config.max_cu_per_sh = 2 * (le32_to_cpu(gc_info->gc_num_wgp0_per_sa) +, 9
+D24, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 545, -, 					      le32_to_cpu(gc_info->gc_num_wgp1_per_sa));, 9
+D25, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 546, -, 	adev->gfx.config.max_sh_per_se = le32_to_cpu(gc_info->gc_num_sa_per_se);, 9
+D26, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 547, -, 	adev->gfx.config.max_backends_per_se = le32_to_cpu(gc_info->gc_num_rb_per_se);, 9
+D27, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 548, -, 	adev->gfx.config.max_texture_channel_caches = le32_to_cpu(gc_info->gc_num_gl2c);, 9
+D28, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 549, -, 	adev->gfx.config.max_gprs = le32_to_cpu(gc_info->gc_num_gprs);, 9
+D29, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 550, -, 	adev->gfx.config.max_gs_threads = le32_to_cpu(gc_info->gc_num_max_gs_thds);, 9
+D30, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 551, -, 	adev->gfx.config.gs_vgt_table_depth = le32_to_cpu(gc_info->gc_gs_table_depth);, 9
+D31, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 552, -, 	adev->gfx.config.gs_prim_buffer_depth = le32_to_cpu(gc_info->gc_gsprim_buff_depth);, 9
+D32, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 553, -, 	adev->gfx.config.double_offchip_lds_buf = le32_to_cpu(gc_info->gc_double_offchip_lds_buffer);, 9
+D33, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 554, -, 	adev->gfx.cu_info.wave_front_size = le32_to_cpu(gc_info->gc_wave_size);, 9
+D34, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 555, -, 	adev->gfx.cu_info.max_waves_per_simd = le32_to_cpu(gc_info->gc_max_waves_per_simd);, 9
+D35, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 556, -, 	adev->gfx.cu_info.max_scratch_slots_per_cu = le32_to_cpu(gc_info->gc_max_scratch_slots_per_cu);, 9
+D36, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 557, -, 	adev->gfx.cu_info.lds_size = le32_to_cpu(gc_info->gc_lds_size);, 9
+D37, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 558, -, 	adev->gfx.config.num_sc_per_sh = le32_to_cpu(gc_info->gc_num_sc_per_se) /, 9
+D38, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 559, -, 					 le32_to_cpu(gc_info->gc_num_sa_per_se);, 9
+D39, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 560, -, 	adev->gfx.config.num_packer_per_sc = le32_to_cpu(gc_info->gc_num_packer_per_sc);, 9
+D40, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 561, -,, 9
+A23, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 547, +, 	switch (gc_info->v1.header.version_major) {, 9
+A24, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 548, +, 	case 1:, 9
+A25, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 549, +, 		adev->gfx.config.max_shader_engines = le32_to_cpu(gc_info->v1.gc_num_se);, 9
+A26, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 550, +, 		adev->gfx.config.max_cu_per_sh = 2 * (le32_to_cpu(gc_info->v1.gc_num_wgp0_per_sa) +, 9
+A27, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 551, +, 						      le32_to_cpu(gc_info->v1.gc_num_wgp1_per_sa));, 9
+A28, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 552, +, 		adev->gfx.config.max_sh_per_se = le32_to_cpu(gc_info->v1.gc_num_sa_per_se);, 9
+A29, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 553, +, 		adev->gfx.config.max_backends_per_se = le32_to_cpu(gc_info->v1.gc_num_rb_per_se);, 9
+A30, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 554, +, 		adev->gfx.config.max_texture_channel_caches = le32_to_cpu(gc_info->v1.gc_num_gl2c);, 9
+A31, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 555, +, 		adev->gfx.config.max_gprs = le32_to_cpu(gc_info->v1.gc_num_gprs);, 9
+A32, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 556, +, 		adev->gfx.config.max_gs_threads = le32_to_cpu(gc_info->v1.gc_num_max_gs_thds);, 9
+A33, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 557, +, 		adev->gfx.config.gs_vgt_table_depth = le32_to_cpu(gc_info->v1.gc_gs_table_depth);, 9
+A34, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 558, +, 		adev->gfx.config.gs_prim_buffer_depth = le32_to_cpu(gc_info->v1.gc_gsprim_buff_depth);, 9
+A35, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 559, +, 		adev->gfx.config.double_offchip_lds_buf = le32_to_cpu(gc_info->v1.gc_double_offchip_lds_buffer);, 9
+A36, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 560, +, 		adev->gfx.cu_info.wave_front_size = le32_to_cpu(gc_info->v1.gc_wave_size);, 9
+A37, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 561, +, 		adev->gfx.cu_info.max_waves_per_simd = le32_to_cpu(gc_info->v1.gc_max_waves_per_simd);, 9
+A38, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 562, +, 		adev->gfx.cu_info.max_scratch_slots_per_cu = le32_to_cpu(gc_info->v1.gc_max_scratch_slots_per_cu);, 9
+A39, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 563, +, 		adev->gfx.cu_info.lds_size = le32_to_cpu(gc_info->v1.gc_lds_size);, 9
+A40, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 564, +, 		adev->gfx.config.num_sc_per_sh = le32_to_cpu(gc_info->v1.gc_num_sc_per_se) /, 9
+A41, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 565, +, 			le32_to_cpu(gc_info->v1.gc_num_sa_per_se);, 9
+A42, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 566, +, 		adev->gfx.config.num_packer_per_sc = le32_to_cpu(gc_info->v1.gc_num_packer_per_sc);, 9
+A43, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 567, +, 		break;, 9
+A44, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 568, +, 	case 2:, 9
+A45, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 569, +, 		adev->gfx.config.max_shader_engines = le32_to_cpu(gc_info->v2.gc_num_se);, 9
+A46, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 570, +, 		adev->gfx.config.max_cu_per_sh = le32_to_cpu(gc_info->v2.gc_num_cu_per_sh);, 9
+A47, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 571, +, 		adev->gfx.config.max_sh_per_se = le32_to_cpu(gc_info->v2.gc_num_sh_per_se);, 9
+A48, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 572, +, 		adev->gfx.config.max_backends_per_se = le32_to_cpu(gc_info->v2.gc_num_rb_per_se);, 9
+A49, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 573, +, 		adev->gfx.config.max_texture_channel_caches = le32_to_cpu(gc_info->v2.gc_num_tccs);, 9
+A50, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 574, +, 		adev->gfx.config.max_gprs = le32_to_cpu(gc_info->v2.gc_num_gprs);, 9
+A51, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 575, +, 		adev->gfx.config.max_gs_threads = le32_to_cpu(gc_info->v2.gc_num_max_gs_thds);, 9
+A52, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 576, +, 		adev->gfx.config.gs_vgt_table_depth = le32_to_cpu(gc_info->v2.gc_gs_table_depth);, 9
+A53, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 577, +, 		adev->gfx.config.gs_prim_buffer_depth = le32_to_cpu(gc_info->v2.gc_gsprim_buff_depth);, 9
+A54, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 578, +, 		adev->gfx.config.double_offchip_lds_buf = le32_to_cpu(gc_info->v2.gc_double_offchip_lds_buffer);, 9
+A55, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 579, +, 		adev->gfx.cu_info.wave_front_size = le32_to_cpu(gc_info->v2.gc_wave_size);, 9
+A56, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 580, +, 		adev->gfx.cu_info.max_waves_per_simd = le32_to_cpu(gc_info->v2.gc_max_waves_per_simd);, 9
+A57, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 581, +, 		adev->gfx.cu_info.max_scratch_slots_per_cu = le32_to_cpu(gc_info->v2.gc_max_scratch_slots_per_cu);, 9
+A58, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 582, +, 		adev->gfx.cu_info.lds_size = le32_to_cpu(gc_info->v2.gc_lds_size);, 9
+A59, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 583, +, 		adev->gfx.config.num_sc_per_sh = le32_to_cpu(gc_info->v2.gc_num_sc_per_se) /, 9
+A60, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 584, +, 			le32_to_cpu(gc_info->v2.gc_num_sh_per_se);, 9
+A61, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 585, +, 		adev->gfx.config.num_packer_per_sc = le32_to_cpu(gc_info->v2.gc_num_packer_per_sc);, 9
+A62, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 586, +, 		break;, 9
+A63, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 587, +, 	default:, 9
+A64, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 588, +, 		dev_err(adev->dev,, 9
+A65, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 589, +, 			"Unhandled GC info table %d.%d\n",, 9
+A66, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 590, +, 			gc_info->v1.header.version_major,, 9
+A67, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 591, +, 			gc_info->v1.header.version_minor);, 9
+A68, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 592, +, 		return -EINVAL;, 9
+A69, drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c, 593, +, 	}, 9
+A255, drivers/gpu/drm/amd/include/discovery.h, 146, +, struct gc_info_v1_1 {, 9
+A256, drivers/gpu/drm/amd/include/discovery.h, 147, +, 	struct gpu_info_header header;, 9
+A257, drivers/gpu/drm/amd/include/discovery.h, 148, +,, 9
+A258, drivers/gpu/drm/amd/include/discovery.h, 149, +, 	uint32_t gc_num_se;, 9
+A259, drivers/gpu/drm/amd/include/discovery.h, 150, +, 	uint32_t gc_num_wgp0_per_sa;, 9
+A260, drivers/gpu/drm/amd/include/discovery.h, 151, +, 	uint32_t gc_num_wgp1_per_sa;, 9
+A261, drivers/gpu/drm/amd/include/discovery.h, 152, +, 	uint32_t gc_num_rb_per_se;, 9
+A262, drivers/gpu/drm/amd/include/discovery.h, 153, +, 	uint32_t gc_num_gl2c;, 9
+A263, drivers/gpu/drm/amd/include/discovery.h, 154, +, 	uint32_t gc_num_gprs;, 9
+A264, drivers/gpu/drm/amd/include/discovery.h, 155, +, 	uint32_t gc_num_max_gs_thds;, 9
+A265, drivers/gpu/drm/amd/include/discovery.h, 156, +, 	uint32_t gc_gs_table_depth;, 9
+A266, drivers/gpu/drm/amd/include/discovery.h, 157, +, 	uint32_t gc_gsprim_buff_depth;, 9
+A267, drivers/gpu/drm/amd/include/discovery.h, 158, +, 	uint32_t gc_parameter_cache_depth;, 9
+A268, drivers/gpu/drm/amd/include/discovery.h, 159, +, 	uint32_t gc_double_offchip_lds_buffer;, 9
+A269, drivers/gpu/drm/amd/include/discovery.h, 160, +, 	uint32_t gc_wave_size;, 9
+A270, drivers/gpu/drm/amd/include/discovery.h, 161, +, 	uint32_t gc_max_waves_per_simd;, 9
+A271, drivers/gpu/drm/amd/include/discovery.h, 162, +, 	uint32_t gc_max_scratch_slots_per_cu;, 9
+A272, drivers/gpu/drm/amd/include/discovery.h, 163, +, 	uint32_t gc_lds_size;, 9
+A273, drivers/gpu/drm/amd/include/discovery.h, 164, +, 	uint32_t gc_num_sc_per_se;, 9
+A274, drivers/gpu/drm/amd/include/discovery.h, 165, +, 	uint32_t gc_num_sa_per_se;, 9
+A275, drivers/gpu/drm/amd/include/discovery.h, 166, +, 	uint32_t gc_num_packer_per_sc;, 9
+A276, drivers/gpu/drm/amd/include/discovery.h, 167, +, 	uint32_t gc_num_gl2a;, 9
+A277, drivers/gpu/drm/amd/include/discovery.h, 168, +, 	uint32_t gc_num_tcp_per_sa;, 9
+A278, drivers/gpu/drm/amd/include/discovery.h, 169, +, 	uint32_t gc_num_sdp_interface;, 9
+A279, drivers/gpu/drm/amd/include/discovery.h, 170, +, 	uint32_t gc_num_tcps;, 9
+A280, drivers/gpu/drm/amd/include/discovery.h, 171, +, };, 9
+A281, drivers/gpu/drm/amd/include/discovery.h, 172, +,, 9
+A282, drivers/gpu/drm/amd/include/discovery.h, 173, +, struct gc_info_v2_0 {, 9
+A283, drivers/gpu/drm/amd/include/discovery.h, 174, +, 	struct gpu_info_header header;, 9
+A284, drivers/gpu/drm/amd/include/discovery.h, 175, +,, 9
+A285, drivers/gpu/drm/amd/include/discovery.h, 176, +, 	uint32_t gc_num_se;, 9
+A286, drivers/gpu/drm/amd/include/discovery.h, 177, +, 	uint32_t gc_num_cu_per_sh;, 9
+A287, drivers/gpu/drm/amd/include/discovery.h, 178, +, 	uint32_t gc_num_sh_per_se;, 9
+A288, drivers/gpu/drm/amd/include/discovery.h, 179, +, 	uint32_t gc_num_rb_per_se;, 9
+A289, drivers/gpu/drm/amd/include/discovery.h, 180, +, 	uint32_t gc_num_tccs;, 9
+A290, drivers/gpu/drm/amd/include/discovery.h, 181, +, 	uint32_t gc_num_gprs;, 9
+A291, drivers/gpu/drm/amd/include/discovery.h, 182, +, 	uint32_t gc_num_max_gs_thds;, 9
+A292, drivers/gpu/drm/amd/include/discovery.h, 183, +, 	uint32_t gc_gs_table_depth;, 9
+A293, drivers/gpu/drm/amd/include/discovery.h, 184, +, 	uint32_t gc_gsprim_buff_depth;, 9
+A294, drivers/gpu/drm/amd/include/discovery.h, 185, +, 	uint32_t gc_parameter_cache_depth;, 9
+A295, drivers/gpu/drm/amd/include/discovery.h, 186, +, 	uint32_t gc_double_offchip_lds_buffer;, 9
+A296, drivers/gpu/drm/amd/include/discovery.h, 187, +, 	uint32_t gc_wave_size;, 9
+A297, drivers/gpu/drm/amd/include/discovery.h, 188, +, 	uint32_t gc_max_waves_per_simd;, 9
+A298, drivers/gpu/drm/amd/include/discovery.h, 189, +, 	uint32_t gc_max_scratch_slots_per_cu;, 9
+A299, drivers/gpu/drm/amd/include/discovery.h, 190, +, 	uint32_t gc_lds_size;, 9
+A300, drivers/gpu/drm/amd/include/discovery.h, 191, +, 	uint32_t gc_num_sc_per_se;, 9
+A301, drivers/gpu/drm/amd/include/discovery.h, 192, +, 	uint32_t gc_num_packer_per_sc;, 9
+A302, drivers/gpu/drm/amd/include/discovery.h, 193, +, };, 9
+A303, drivers/gpu/drm/amd/include/discovery.h, 194, +,, 9
+
+Patch 10: Sec
+D41, drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c, 387, -, 	if (bo->tbo.resource->mem_type == TTM_PL_SYSTEM), 10
+A70, drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c, 387, +, 	if (!bo->tbo.resource || bo->tbo.resource->mem_type == TTM_PL_SYSTEM), 10
+
+Patch 11:
+D42, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 331, -,  * Override for runtime power management control for dGPUs in PX/HG laptops. The amdgpu driver can dynamically power down, 11
+D43, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 332, -,  * the dGPU on PX/HG laptops when it is idle. The default is -1 (auto enable). Setting the value to 0 disables this functionality., 11
+A71, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 331, +,  * Override for runtime power management control for dGPUs. The amdgpu driver can dynamically power down, 11
+A72, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 332, +,  * the dGPUs when they are idle if supported. The default is -1 (auto enable)., 11
+A73, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 333, +,  * Setting the value to 0 disables this functionality., 11
+D44, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 334, -, MODULE_PARM_DESC(runpm, "PX runtime pm (2 = force enable with BAMACO, 1 = force enable with BACO, 0 = disable, -1 = PX only default)");, 11
+A74, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 335, +, MODULE_PARM_DESC(runpm, "PX runtime pm (2 = force enable with BAMACO, 1 = force enable with BACO, 0 = disable, -1 = auto)");, 11
+
+Patch 12: Sec
+D45, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2156, -,, 12
+A75, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2157, +, 	if (r), 12
+A76, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2158, +, 		return r;, 12
+
+Patch 13:
+A77, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2159, +, 	if (!adev->in_s0ix), 13
+A78, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2160, +, 		r = amdgpu_asic_reset(adev);, 13
+
+Patch 14: Sec
+A79, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2241, +, 	/*, 14
+A80, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2242, +, 	 * By setting mp1_state as PP_MP1_STATE_UNLOAD, MP1 will do some, 14
+A81, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2243, +, 	 * proper cleanups and put itself into a state ready for PNP. That, 14
+A82, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2244, +, 	 * can address some random resuming failure observed on BOCO capable, 14
+A83, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2245, +, 	 * platforms., 14
+A84, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2246, +, 	 * TODO: this may be also needed for PX capable platform., 14
+A85, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2247, +, 	 */, 14
+A86, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2248, +, 	if (amdgpu_device_supports_boco(drm_dev)), 14
+A87, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2249, +, 		adev->mp1_state = PP_MP1_STATE_UNLOAD;, 14
+A88, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2250, +,, 14
+A89, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2254, +, 		if (amdgpu_device_supports_boco(drm_dev)), 14
+A90, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2255, +, 			adev->mp1_state = PP_MP1_STATE_NONE;, 14
+A91, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2259, +, 	if (amdgpu_device_supports_boco(drm_dev)), 14
+A92, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2260, +, 		adev->mp1_state = PP_MP1_STATE_NONE;, 14
+A93, drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c, 2261, +,, 14
+
+Patch 15: Sec
+A182, drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c, 249, +, 	bool idle_work_unexecuted;, 15
+A183, drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c, 250, +,, 15
+A184, drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c, 251, +, 	idle_work_unexecuted = cancel_delayed_work_sync(&adev->vcn.idle_work);, 15
+A185, drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c, 252, +, 	if (idle_work_unexecuted) {, 15
+A186, drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c, 253, +, 		if (adev->pm.dpm_enabled), 15
+A187, drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c, 254, +, 			amdgpu_dpm_enable_uvd(adev, false);, 15
+A188, drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c, 255, +, 	}, 15
+
+Patch 16: Sec
+A189, drivers/gpu/drm/amd/display/dc/clk_mgr/dcn31/dcn31_clk_mgr.c, 161, +, 				idle_info.idle_info.s0i2_rdy = 1;, 16
+
+Patch 17:
+D88, drivers/gpu/drm/amd/display/dc/core/dc_link.c, 3948, -,, 17
+A190, drivers/gpu/drm/amd/display/dc/core/dc_link.c, 3948, +,, 17
+D89, drivers/gpu/drm/amd/display/dc/core/dc_link.c, 3951, -, 			link_enc = pipe_ctx->stream->link->link_enc;, 17
+D90, drivers/gpu/drm/amd/display/dc/core/dc_link.c, 3952, -, 			config.dio_output_type = pipe_ctx->stream->link->ep_type;, 17
+D91, drivers/gpu/drm/amd/display/dc/core/dc_link.c, 3953, -, 			config.dio_output_idx = link_enc->transmitter - TRANSMITTER_UNIPHY_A;, 17
+
+Patch 18:
+A191, drivers/gpu/drm/amd/display/dc/dcn10/dcn10_init.c, 81, +, 	.power_down = dce110_power_down,, 18
+
+Patch 19:
+D92, drivers/gpu/drm/amd/display/dc/dcn20/dcn20_resource.c, 1072, -, 		.pipe_split_policy = MPC_SPLIT_AVOID_MULT_DISP,, 19
+A192, drivers/gpu/drm/amd/display/dc/dcn20/dcn20_resource.c, 1072, +, 		.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+D93, drivers/gpu/drm/amd/display/dc/dcn201/dcn201_resource.c, 606, -, 		.pipe_split_policy = MPC_SPLIT_AVOID,, 19
+A193, drivers/gpu/drm/amd/display/dc/dcn201/dcn201_resource.c, 606, +, 		.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+D94, drivers/gpu/drm/amd/display/dc/dcn21/dcn21_resource.c, 877, -, 		.pipe_split_policy = MPC_SPLIT_AVOID_MULT_DISP,, 19
+A194, drivers/gpu/drm/amd/display/dc/dcn21/dcn21_resource.c, 877, +, 		.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+D95, drivers/gpu/drm/amd/display/dc/dcn30/dcn30_resource.c, 843, -, 	.pipe_split_policy = MPC_SPLIT_AVOID_MULT_DISP,, 19
+A195, drivers/gpu/drm/amd/display/dc/dcn30/dcn30_resource.c, 843, +, 	.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+D96, drivers/gpu/drm/amd/display/dc/dcn301/dcn301_resource.c, 689, -, 	.pipe_split_policy = MPC_SPLIT_AVOID_MULT_DISP,, 19
+A196, drivers/gpu/drm/amd/display/dc/dcn301/dcn301_resource.c, 689, +, 	.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+D97, drivers/gpu/drm/amd/display/dc/dcn302/dcn302_resource.c, 214, -, 		.pipe_split_policy = MPC_SPLIT_AVOID_MULT_DISP,, 19
+A197, drivers/gpu/drm/amd/display/dc/dcn302/dcn302_resource.c, 214, +, 		.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+D98, drivers/gpu/drm/amd/display/dc/dcn303/dcn303_resource.c, 196, -, 		.pipe_split_policy = MPC_SPLIT_AVOID_MULT_DISP,, 19
+A198, drivers/gpu/drm/amd/display/dc/dcn303/dcn303_resource.c, 196, +, 		.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+D99, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 997, -, 	.pipe_split_policy = MPC_SPLIT_AVOID,, 19
+A208, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 1005, +, 	.pipe_split_policy = MPC_SPLIT_DYNAMIC,, 19
+
+Patch 20:
+A199, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_init.c, 104, +, 	.optimize_pwr_state = dcn21_optimize_pwr_state,, 20
+
+Patch 21:
+A200, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 358, +, /*pll_id being rempped in dmub, in driver it is logical instance*/, 21
+A201, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 359, +, static const struct dce110_clk_src_regs clk_src_regs_b0[] = {, 21
+A202, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 360, +, 	clk_src_regs(0, A),, 21
+A203, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 361, +, 	clk_src_regs(1, B),, 21
+A204, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 362, +, 	clk_src_regs(2, F),, 21
+A205, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 363, +, 	clk_src_regs(3, G),, 21
+A206, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 364, +, 	clk_src_regs(4, E), 21
+A207, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 365, +, };, 21
+D100, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2279, -, 	pool->base.clock_sources[DCN31_CLK_SRC_PLL2] =, 21
+A209, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2287, +, 	/*move phypllx_pixclk_resync to dmub next*/, 21
+A210, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2288, +, 	if (dc->ctx->asic_id.hw_internal_rev == YELLOW_CARP_B0) {, 21
+A211, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2289, +, 		pool->base.clock_sources[DCN31_CLK_SRC_PLL2] =, 21
+A212, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2290, +, 			dcn30_clock_source_create(ctx, ctx->dc_bios,, 21
+A213, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2291, +, 				CLOCK_SOURCE_COMBO_PHY_PLL2,, 21
+A214, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2292, +, 				&clk_src_regs_b0[2], false);, 21
+A215, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2293, +, 		pool->base.clock_sources[DCN31_CLK_SRC_PLL3] =, 21
+A216, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2294, +, 			dcn30_clock_source_create(ctx, ctx->dc_bios,, 21
+A217, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2295, +, 				CLOCK_SOURCE_COMBO_PHY_PLL3,, 21
+A218, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2296, +, 				&clk_src_regs_b0[3], false);, 21
+A219, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2297, +, 	} else {, 21
+A220, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2298, +, 		pool->base.clock_sources[DCN31_CLK_SRC_PLL2] =, 21
+D101, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2283, -, 	pool->base.clock_sources[DCN31_CLK_SRC_PLL3] =, 21
+A221, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2302, +, 		pool->base.clock_sources[DCN31_CLK_SRC_PLL3] =, 21
+A222, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2306, +, 	}, 21
+A223, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c, 2307, +,, 21
+
+Patch 22:
+A224, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 52, +, /*temp: B0 specific before switch to dcn313 headers*/, 22
+A225, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 53, +, #ifndef regPHYPLLF_PIXCLK_RESYNC_CNTL, 22
+A226, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 54, +, #define regPHYPLLF_PIXCLK_RESYNC_CNTL 0x007e, 22
+A227, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 55, +, #define regPHYPLLF_PIXCLK_RESYNC_CNTL_BASE_IDX 1, 22
+A228, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 56, +, #define regPHYPLLG_PIXCLK_RESYNC_CNTL 0x005f, 22
+A229, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 57, +, #define regPHYPLLG_PIXCLK_RESYNC_CNTL_BASE_IDX 1, 22
+A230, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 58, +,, 22
+A231, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 59, +, //PHYPLLF_PIXCLK_RESYNC_CNTL, 22
+A232, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 60, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_PIXCLK_RESYNC_ENABLE__SHIFT 0x0, 22
+A233, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 61, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_DEEP_COLOR_DTO_ENABLE_STATUS__SHIFT 0x1, 22
+A234, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 62, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_DCCG_DEEP_COLOR_CNTL__SHIFT 0x4, 22
+A235, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 63, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_PIXCLK_ENABLE__SHIFT 0x8, 22
+A236, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 64, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_PIXCLK_DOUBLE_RATE_ENABLE__SHIFT 0x9, 22
+A237, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 65, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_PIXCLK_RESYNC_ENABLE_MASK 0x00000001L, 22
+A238, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 66, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_DEEP_COLOR_DTO_ENABLE_STATUS_MASK 0x00000002L, 22
+A239, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 67, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_DCCG_DEEP_COLOR_CNTL_MASK 0x00000030L, 22
+A240, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 68, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_PIXCLK_ENABLE_MASK 0x00000100L, 22
+A241, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 69, +, #define PHYPLLF_PIXCLK_RESYNC_CNTL__PHYPLLF_PIXCLK_DOUBLE_RATE_ENABLE_MASK 0x00000200L, 22
+A242, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 70, +,, 22
+A243, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 71, +, //PHYPLLG_PIXCLK_RESYNC_CNTL, 22
+A244, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 72, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_PIXCLK_RESYNC_ENABLE__SHIFT 0x0, 22
+A245, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 73, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_DEEP_COLOR_DTO_ENABLE_STATUS__SHIFT 0x1, 22
+A246, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 74, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_DCCG_DEEP_COLOR_CNTL__SHIFT 0x4, 22
+A247, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 75, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_PIXCLK_ENABLE__SHIFT 0x8, 22
+A248, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 76, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_PIXCLK_DOUBLE_RATE_ENABLE__SHIFT 0x9, 22
+A249, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 77, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_PIXCLK_RESYNC_ENABLE_MASK 0x00000001L, 22
+A250, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 78, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_DEEP_COLOR_DTO_ENABLE_STATUS_MASK 0x00000002L, 22
+A251, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 79, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_DCCG_DEEP_COLOR_CNTL_MASK 0x00000030L, 22
+A252, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 80, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_PIXCLK_ENABLE_MASK 0x00000100L, 22
+A253, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 81, +, #define PHYPLLG_PIXCLK_RESYNC_CNTL__PHYPLLG_PIXCLK_DOUBLE_RATE_ENABLE_MASK 0x00000200L, 22
+A254, drivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.h, 82, +, #endif, 22
+
+Patch 23:
+D102, drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c, 1571, -, 	/* skip CGPG when in S0ix */, 23
+D103, drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c, 1572, -, 	if (smu->is_apu && !adev->in_s0ix), 23
+D104, drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c, 1573, -, 		smu_set_gfx_cgpg(&adev->smu, false);, 23
+A304, drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c, 1571, +, 	smu_set_gfx_cgpg(&adev->smu, false);, 23
+D105, drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c, 1604, -, 	if (smu->is_apu), 23
+D106, drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c, 1605, -, 		smu_set_gfx_cgpg(&adev->smu, true);, 23
+A305, drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c, 1602, +, 	smu_set_gfx_cgpg(&adev->smu, true);, 23
+
+Patch 24: Sec
+D107, drivers/gpu/drm/amd/pm/swsmu/smu12/smu_v12_0.c, 123, -, 	if (!(smu->adev->pg_flags & AMD_PG_SUPPORT_GFX_PG)), 24
+A306, drivers/gpu/drm/amd/pm/swsmu/smu12/smu_v12_0.c, 123, +, 	/* Until now the SMU12 only implemented for Renoir series so here neen't do APU check. */, 24
+A307, drivers/gpu/drm/amd/pm/swsmu/smu12/smu_v12_0.c, 124, +, 	if (!(smu->adev->pg_flags & AMD_PG_SUPPORT_GFX_PG) || smu->adev->in_s0ix), 24
+
+Patch 25: Sec
+D108, drivers/gpu/drm/amd/pm/swsmu/smu13/aldebaran_ppt.c, 1624, -, 					       en ? 1 : 0,, 25
+A308, drivers/gpu/drm/amd/pm/swsmu/smu13/aldebaran_ppt.c, 1624, +, 					       en ? 0 : 1,, 25
+
+Patch 26:
+A309, drivers/gpu/drm/i915/gem/i915_gem_context.c, 567, +, 	struct i915_engine_class_instance prev_engine;, 26
+D109, drivers/gpu/drm/i915/gem/i915_gem_context.c, 632, -, 		struct i915_engine_class_instance prev_engine;, 26
+
+Patch 27:
+D110, drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c, 3020, -, 					     eb->context->parallel.seqno,, 27
+A310, drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c, 3020, +, 					     eb->context->parallel.seqno++,, 27
+
+Patch 28: Sec
+A326, drivers/i2c/i2c-dev.c, 538, +, 		if (!rdwr_arg.msgs || rdwr_arg.nmsgs == 0), 28
+A327, drivers/i2c/i2c-dev.c, 539, +, 			return -EINVAL;, 28
+A328, drivers/i2c/i2c-dev.c, 540, +,, 28
+
+Patch 29: Sec
+A329, drivers/input/joystick/spaceball.c, 22, +, #include <asm/unaligned.h>, 29
+D124, drivers/input/joystick/spaceball.c, 78, -, 			for (i = 0; i < 6; i++), 29
+A330, drivers/input/joystick/spaceball.c, 79, +, 			/*, 29
+A331, drivers/input/joystick/spaceball.c, 80, +, 			 * Skip first three bytes; read six axes worth of data., 29
+A332, drivers/input/joystick/spaceball.c, 81, +, 			 * Axis values are signed 16-bit big-endian., 29
+A333, drivers/input/joystick/spaceball.c, 82, +, 			 */, 29
+A334, drivers/input/joystick/spaceball.c, 83, +, 			data += 3;, 29
+A335, drivers/input/joystick/spaceball.c, 84, +, 			for (i = 0; i < ARRAY_SIZE(spaceball_axes); i++) {, 29
+D125, drivers/input/joystick/spaceball.c, 80, -, 					(__s16)((data[2 * i + 3] << 8) | data[2 * i + 2]));, 29
+A336, drivers/input/joystick/spaceball.c, 86, +, 					(__s16)get_unaligned_be16(&data[i * 2]));, 29
+A337, drivers/input/joystick/spaceball.c, 87, +, 			}, 29
+
+Patch 30:
+A338, drivers/input/mouse/appletouch.c, 919, +, 	INIT_WORK(&dev->work, atp_reinit);, 30
+A339, drivers/input/mouse/appletouch.c, 920, +,, 30
+D126, drivers/input/mouse/appletouch.c, 926, -, 	INIT_WORK(&dev->work, atp_reinit);, 30
+D127, drivers/input/mouse/appletouch.c, 927, -,, 30
+
+Patch 31: Sec
+D128, drivers/isdn/mISDN/core.c, 384, -, 	err = l1_init(&debug);, 31
+A340, drivers/isdn/mISDN/core.c, 384, +, 	err = Isdnl1_Init(&debug);, 31
+D129, drivers/isdn/mISDN/core.c, 398, -, 	l1_cleanup();, 31
+A341, drivers/isdn/mISDN/core.c, 398, +, 	Isdnl1_cleanup();, 31
+D130, drivers/isdn/mISDN/core.c, 411, -, 	l1_cleanup();, 31
+A342, drivers/isdn/mISDN/core.c, 411, +, 	Isdnl1_cleanup();, 31
+D131, drivers/isdn/mISDN/core.h, 63, -, extern int	l1_init(u_int *);, 31
+D132, drivers/isdn/mISDN/core.h, 64, -, extern void	l1_cleanup(void);, 31
+A343, drivers/isdn/mISDN/core.h, 63, +, extern int	Isdnl1_Init(u_int *);, 31
+A344, drivers/isdn/mISDN/core.h, 64, +, extern void	Isdnl1_cleanup(void);, 31
+D133, drivers/isdn/mISDN/layer1.c, 401, -, l1_init(u_int *deb), 31
+A345, drivers/isdn/mISDN/layer1.c, 401, +, Isdnl1_Init(u_int *deb), 31
+D134, drivers/isdn/mISDN/layer1.c, 412, -, l1_cleanup(void), 31
+A346, drivers/isdn/mISDN/layer1.c, 412, +, Isdnl1_cleanup(void), 31
+
+Patch 32: Sec
+A347, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 369, +, 				if (buff_->next >= self->size) {, 32
+A348, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 370, +, 					err = -EIO;, 32
+A349, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 371, +, 					goto err_exit;, 32
+A350, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 372, +, 				}, 32
+A351, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 396, +, 					if (buff_->next >= self->size) {, 32
+A352, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 397, +, 						err = -EIO;, 32
+A353, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 398, +, 						goto err_exit;, 32
+A354, drivers/net/ethernet/aquantia/atlantic/aq_ring.c, 399, +, 					}, 32
+
+Patch 33: Sec
+D135, drivers/net/ethernet/atheros/ag71xx.c, 1916, -, 		err = PTR_ERR(ag->mac_reset);, 33
+D136, drivers/net/ethernet/atheros/ag71xx.c, 1917, -, 		goto err_free;, 33
+A355, drivers/net/ethernet/atheros/ag71xx.c, 1916, +, 		return PTR_ERR(ag->mac_reset);, 33
+D137, drivers/net/ethernet/atheros/ag71xx.c, 1921, -, 	if (!ag->mac_base) {, 33
+D138, drivers/net/ethernet/atheros/ag71xx.c, 1922, -, 		err = -ENOMEM;, 33
+D139, drivers/net/ethernet/atheros/ag71xx.c, 1923, -, 		goto err_free;, 33
+D140, drivers/net/ethernet/atheros/ag71xx.c, 1924, -, 	}, 33
+A356, drivers/net/ethernet/atheros/ag71xx.c, 1920, +, 	if (!ag->mac_base), 33
+A357, drivers/net/ethernet/atheros/ag71xx.c, 1921, +, 		return -ENOMEM;, 33
+D141, drivers/net/ethernet/atheros/ag71xx.c, 1932, -, 		goto err_free;, 33
+A358, drivers/net/ethernet/atheros/ag71xx.c, 1929, +, 		return err;, 33
+D142, drivers/net/ethernet/atheros/ag71xx.c, 1960, -, 	if (!ag->stop_desc) {, 33
+D143, drivers/net/ethernet/atheros/ag71xx.c, 1961, -, 		err = -ENOMEM;, 33
+D144, drivers/net/ethernet/atheros/ag71xx.c, 1962, -, 		goto err_free;, 33
+D145, drivers/net/ethernet/atheros/ag71xx.c, 1963, -, 	}, 33
+A359, drivers/net/ethernet/atheros/ag71xx.c, 1957, +, 	if (!ag->stop_desc), 33
+A360, drivers/net/ethernet/atheros/ag71xx.c, 1958, +, 		return -ENOMEM;, 33
+D146, drivers/net/ethernet/atheros/ag71xx.c, 1978, -, 		goto err_free;, 33
+A361, drivers/net/ethernet/atheros/ag71xx.c, 1973, +, 		return err;, 33
+D147, drivers/net/ethernet/atheros/ag71xx.c, 1986, -, 		goto err_free;, 33
+A362, drivers/net/ethernet/atheros/ag71xx.c, 1981, +, 		return err;, 33
+D148, drivers/net/ethernet/atheros/ag71xx.c, 2022, -, err_free:, 33
+D149, drivers/net/ethernet/atheros/ag71xx.c, 2023, -, 	free_netdev(ndev);, 33
+
+Patch 34: Sec
+D150, drivers/net/ethernet/freescale/fman/fman_port.c, 1808, -, 		goto return_err;, 34
+A363, drivers/net/ethernet/freescale/fman/fman_port.c, 1808, +, 		goto put_device;, 34
+D151, drivers/net/ethernet/freescale/fman/fman_port.c, 1816, -, 		goto return_err;, 34
+A364, drivers/net/ethernet/freescale/fman/fman_port.c, 1816, +, 		goto put_device;, 34
+D152, drivers/net/ethernet/freescale/fman/fman_port.c, 1850, -, 		goto return_err;, 34
+A365, drivers/net/ethernet/freescale/fman/fman_port.c, 1850, +, 		goto put_device;, 34
+D153, drivers/net/ethernet/freescale/fman/fman_port.c, 1864, -, 			goto return_err;, 34
+A366, drivers/net/ethernet/freescale/fman/fman_port.c, 1864, +, 			goto put_device;, 34
+D154, drivers/net/ethernet/freescale/fman/fman_port.c, 1874, -, 		goto return_err;, 34
+A367, drivers/net/ethernet/freescale/fman/fman_port.c, 1874, +, 		goto put_device;, 34
+A368, drivers/net/ethernet/freescale/fman/fman_port.c, 1899, +, put_device:, 34
+A369, drivers/net/ethernet/freescale/fman/fman_port.c, 1900, +, 	put_device(&fm_pdev->dev);, 34
+
+Patch 35: Sec
+A370, drivers/net/ethernet/intel/igc/igc_main.c, 5470, +, 	if (icr & IGC_ICR_TS), 35
+A371, drivers/net/ethernet/intel/igc/igc_main.c, 5471, +, 		igc_tsync_interrupt(adapter);, 35
+A372, drivers/net/ethernet/intel/igc/igc_main.c, 5472, +,, 35
+A373, drivers/net/ethernet/intel/igc/igc_main.c, 5516, +, 	if (icr & IGC_ICR_TS), 35
+A374, drivers/net/ethernet/intel/igc/igc_main.c, 5517, +, 		igc_tsync_interrupt(adapter);, 35
+A375, drivers/net/ethernet/intel/igc/igc_main.c, 5518, +,, 35
+
+Patch 36: Sec
+D155, drivers/net/ethernet/intel/igc/igc_ptp.c, 771, -, 	return IS_ENABLED(CONFIG_X86_TSC) ? pcie_ptm_enabled(adapter->pdev) : false;, 36
+A376, drivers/net/ethernet/intel/igc/igc_ptp.c, 771, +, 	if (!IS_ENABLED(CONFIG_X86_TSC)), 36
+A377, drivers/net/ethernet/intel/igc/igc_ptp.c, 772, +, 		return false;, 36
+A378, drivers/net/ethernet/intel/igc/igc_ptp.c, 773, +,, 36
+A379, drivers/net/ethernet/intel/igc/igc_ptp.c, 774, +, 	/* FIXME: it was noticed that enabling support for PCIe PTM in, 36
+A380, drivers/net/ethernet/intel/igc/igc_ptp.c, 775, +, 	 * some i225-V models could cause lockups when bringing the, 36
+A381, drivers/net/ethernet/intel/igc/igc_ptp.c, 776, +, 	 * interface up/down. There should be no downsides to, 36
+A382, drivers/net/ethernet/intel/igc/igc_ptp.c, 777, +, 	 * disabling crosstimestamping support for i225-V, as it, 36
+A383, drivers/net/ethernet/intel/igc/igc_ptp.c, 778, +, 	 * doesn't have any PTP support. That way we gain some time, 36
+A384, drivers/net/ethernet/intel/igc/igc_ptp.c, 779, +, 	 * while root causing the issue., 36
+A385, drivers/net/ethernet/intel/igc/igc_ptp.c, 780, +, 	 */, 36
+A386, drivers/net/ethernet/intel/igc/igc_ptp.c, 781, +, 	if (adapter->pdev->device == IGC_DEV_ID_I225_V), 36
+A387, drivers/net/ethernet/intel/igc/igc_ptp.c, 782, +, 		return false;, 36
+A388, drivers/net/ethernet/intel/igc/igc_ptp.c, 783, +,, 36
+A389, drivers/net/ethernet/intel/igc/igc_ptp.c, 784, +, 	return pcie_ptm_enabled(adapter->pdev);, 36
+
+Patch 37: Sec
+D156, drivers/net/ethernet/lantiq_xrx200.c, 227, -, 	net_dev->stats.rx_bytes += len - ETH_FCS_LEN;, 37
+A390, drivers/net/ethernet/lantiq_xrx200.c, 227, +, 	net_dev->stats.rx_bytes += len;, 37
+
+Patch 38: Sec
+A391, drivers/net/ethernet/mellanox/mlx5/core/en.h, 786, +, 	/* Sync between icosq recovery and XSK enable/disable. */, 38
+A392, drivers/net/ethernet/mellanox/mlx5/core/en.h, 787, +, 	struct mutex               icosq_recovery_lock;, 38
+D157, drivers/net/ethernet/mellanox/mlx5/core/en.h, 1017, -, int mlx5e_open_icosq(struct mlx5e_channel *c, struct mlx5e_params *params,, 38
+D158, drivers/net/ethernet/mellanox/mlx5/core/en.h, 1018, -, 		     struct mlx5e_sq_param *param, struct mlx5e_icosq *sq);, 38
+D159, drivers/net/ethernet/mellanox/mlx5/core/en.h, 1019, -, void mlx5e_close_icosq(struct mlx5e_icosq *sq);, 38
+A393, drivers/net/ethernet/mellanox/mlx5/core/en/health.h, 33, +, void mlx5e_reporter_icosq_suspend_recovery(struct mlx5e_channel *c);, 38
+A394, drivers/net/ethernet/mellanox/mlx5/core/en/health.h, 34, +, void mlx5e_reporter_icosq_resume_recovery(struct mlx5e_channel *c);, 38
+A397, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 74, +,, 38
+A420, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 732, +, void mlx5e_reporter_icosq_suspend_recovery(struct mlx5e_channel *c), 38
+A421, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 733, +, {, 38
+A422, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 734, +, 	mutex_lock(&c->icosq_recovery_lock);, 38
+A423, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 735, +, }, 38
+A424, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 736, +,, 38
+A425, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 737, +, void mlx5e_reporter_icosq_resume_recovery(struct mlx5e_channel *c), 38
+A426, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 738, +, {, 38
+A427, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 739, +, 	mutex_unlock(&c->icosq_recovery_lock);, 38
+A428, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 740, +, }, 38
+A429, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 741, +,, 38
+A439, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 7, +, #include "en/health.h", 38
+A440, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 174, +, 	/* ICOSQ recovery deactivates RQs. Suspend the recovery to avoid, 38
+A441, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 175, +, 	 * activating XSKRQ in the middle of recovery., 38
+A442, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 176, +, 	 */, 38
+A443, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 177, +, 	mlx5e_reporter_icosq_suspend_recovery(c);, 38
+A444, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 179, +, 	mlx5e_reporter_icosq_resume_recovery(c);, 38
+A445, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 180, +,, 38
+D163, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 183, -, 	mlx5e_deactivate_rq(&c->xskrq);, 38
+A446, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 190, +, 	/* ICOSQ recovery may reactivate XSKRQ if clear_bit is called in the, 38
+A447, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 191, +, 	 * middle of recovery. Suspend the recovery to avoid it., 38
+A448, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 192, +, 	 */, 38
+A449, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 193, +, 	mlx5e_reporter_icosq_suspend_recovery(c);, 38
+A450, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 194, +, 	clear_bit(MLX5E_RQ_STATE_ENABLED, &c->xskrq.state);, 38
+A451, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 195, +, 	mlx5e_reporter_icosq_resume_recovery(c);, 38
+A452, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 196, +, 	synchronize_net(); /* Sync with NAPI to prevent mlx5e_post_rx_wqes. */, 38
+A453, drivers/net/ethernet/mellanox/mlx5/core/en/xsk/setup.c, 197, +,, 38
+
+Patch 39:
+D160, drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.h, 69, -, 		     struct sk_buff *skb) {}, 39
+A395, drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.h, 69, +, 		     struct sk_buff *skb) { napi_gro_receive(rq->cq.napi, skb); }, 39
+
+Patch 40: Sec
+A396, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 65, +, 	struct mlx5e_rq *xskrq = NULL;, 40
+A400, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 77, +, 	/* mlx5e_close_rq cancels this work before RQ and ICOSQ are killed. */, 40
+A401, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 79, +, 	if (test_bit(MLX5E_RQ_STATE_ENABLED, &icosq->channel->xskrq.state)), 40
+A402, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 80, +, 		xskrq = &icosq->channel->xskrq;, 40
+A403, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 94, +, 	if (xskrq), 40
+A404, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 95, +, 		mlx5e_deactivate_rq(xskrq);, 40
+A405, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 96, +,, 40
+A406, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 110, +,, 40
+A407, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 112, +, 	if (xskrq), 40
+A408, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 113, +, 		mlx5e_free_rx_in_progress_descs(xskrq);, 40
+A409, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 114, +,, 40
+A411, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 120, +,, 40
+A412, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 121, +, 	if (xskrq) {, 40
+A413, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 122, +, 		mlx5e_activate_rq(xskrq);, 40
+A414, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 123, +, 		xskrq->stats->recover++;, 40
+A415, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 124, +, 	}, 40
+A416, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 125, +,, 40
+
+Patch 42: Sec
+A398, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 75, +, 	mutex_lock(&icosq->channel->icosq_recovery_lock);, 42
+A399, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 76, +,, 42
+A417, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 126, +, 	mutex_unlock(&icosq->channel->icosq_recovery_lock);, 42
+A418, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 127, +,, 42
+A419, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 131, +, 	mutex_unlock(&icosq->channel->icosq_recovery_lock);, 42
+
+Patch 41: Sec
+D161, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 103, -, 	mlx5e_activate_rq(rq);, 41
+A410, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_rx.c, 118, +, 	mlx5e_activate_rq(rq);, 41
+
+Patch 44:
+A430, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 469, +, static int mlx5e_tx_reporter_timeout_dump(struct mlx5e_priv *priv, struct devlink_fmsg *fmsg,, 44
+A431, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 470, +, 					  void *ctx), 44
+A432, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 471, +, {, 44
+A433, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 472, +, 	struct mlx5e_tx_timeout_ctx *to_ctx = ctx;, 44
+A434, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 473, +,, 44
+A435, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 474, +, 	return mlx5e_tx_reporter_dump_sq(priv, fmsg, to_ctx->sq);, 44
+A436, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 475, +, }, 44
+A437, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 476, +,, 44
+D162, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 564, -, 	err_ctx.dump = mlx5e_tx_reporter_dump_sq;, 44
+A438, drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c, 572, +, 	err_ctx.dump = mlx5e_tx_reporter_timeout_dump;, 44
+
+Patch 43:
+D164, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1090, -, 	if (rq->icosq), 43
+D165, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1091, -, 		cancel_work_sync(&rq->icosq->recover_work);, 43
+
+Patch 45:
+A454, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1217, +, static void mlx5e_async_icosq_err_cqe_work(struct work_struct *recover_work), 45
+A455, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1218, +, {, 45
+A456, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1219, +, 	struct mlx5e_icosq *sq = container_of(recover_work, struct mlx5e_icosq,, 45
+A457, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1220, +, 					      recover_work);, 45
+A458, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1221, +,, 45
+A459, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1222, +, 	/* Not implemented yet. */, 45
+A460, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1223, +,, 45
+A461, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1224, +, 	netdev_warn(sq->channel->netdev, "async_icosq recovery is not implemented\n");, 45
+A462, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1225, +, }, 45
+A463, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1226, +,, 45
+
+Patch 46: Sec
+D166, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1221, -, 			     struct mlx5e_icosq *sq), 46
+A464, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1229, +, 			     struct mlx5e_icosq *sq,, 46
+A465, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1230, +, 			     work_func_t recover_work_func), 46
+D167, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1242, -, 	INIT_WORK(&sq->recover_work, mlx5e_icosq_err_cqe_work);, 46
+A466, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1251, +, 	INIT_WORK(&sq->recover_work, recover_work_func);, 46
+D168, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1578, -, int mlx5e_open_icosq(struct mlx5e_channel *c, struct mlx5e_params *params,, 46
+D169, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1579, -, 		     struct mlx5e_sq_param *param, struct mlx5e_icosq *sq), 46
+A467, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1587, +, static int mlx5e_open_icosq(struct mlx5e_channel *c, struct mlx5e_params *params,, 46
+A468, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1588, +, 			    struct mlx5e_sq_param *param, struct mlx5e_icosq *sq,, 46
+A469, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1589, +, 			    work_func_t recover_work_func), 46
+D170, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1584, -, 	err = mlx5e_alloc_icosq(c, param, sq);, 46
+A470, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1594, +, 	err = mlx5e_alloc_icosq(c, param, sq, recover_work_func);, 46
+D171, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1623, -, void mlx5e_close_icosq(struct mlx5e_icosq *sq), 46
+A471, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 1633, +, static void mlx5e_close_icosq(struct mlx5e_icosq *sq), 46
+D172, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2087, -, 	err = mlx5e_open_icosq(c, params, &cparam->async_icosq, &c->async_icosq);, 46
+A472, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2097, +, 	err = mlx5e_open_icosq(c, params, &cparam->async_icosq, &c->async_icosq,, 46
+A473, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2098, +, 			       mlx5e_async_icosq_err_cqe_work);, 46
+D173, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2091, -, 	err = mlx5e_open_icosq(c, params, &cparam->icosq, &c->icosq);, 46
+A474, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2102, +, 	mutex_init(&c->icosq_recovery_lock);, 46
+A475, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2103, +,, 46
+A476, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2104, +, 	err = mlx5e_open_icosq(c, params, &cparam->icosq, &c->icosq,, 46
+A477, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2105, +, 			       mlx5e_icosq_err_cqe_work);, 46
+A478, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2173, +, 	/* The same ICOSQ is used for UMRs for both RQ and XSKRQ. */, 46
+A479, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2174, +, 	cancel_work_sync(&c->icosq.recover_work);, 46
+A480, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 2178, +, 	mutex_destroy(&c->icosq_recovery_lock);, 46
+
+Patch 47:
+D174, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3727, -, 				netdev_features_t wanted_features,, 47
+D175, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3731, -, 	netdev_features_t changes = wanted_features ^ netdev->features;, 47
+D176, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3732, -, 	bool enable = !!(wanted_features & feature);, 47
+A481, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3747, +, 	netdev_features_t changes = *features ^ netdev->features;, 47
+A482, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3748, +, 	bool enable = !!(*features & feature);, 47
+A483, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3756, +, 		MLX5E_SET_FEATURE(features, feature, !enable);, 47
+D177, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3745, -, 	MLX5E_SET_FEATURE(features, feature, enable);, 47
+D178, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3751, -, 	netdev_features_t oper_features = netdev->features;, 47
+A484, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3767, +, 	netdev_features_t oper_features = features;, 47
+D179, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3755, -, 	mlx5e_handle_feature(netdev, &oper_features, features, feature, handler), 47
+A485, drivers/net/ethernet/mellanox/mlx5/core/en_main.c, 3771, +, 	mlx5e_handle_feature(netdev, &oper_features, feature, handler), 47
+
+Patch 48: Sec
+D180, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1199, -, 	if (flow_flag_test(flow, CT)) {, 48
+D181, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1200, -, 		mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), flow, attr);, 48
+D182, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1201, -, 		return;, 48
+D183, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1202, -, 	}, 48
+D184, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1203, -,, 48
+D185, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1204, -, 	if (flow_flag_test(flow, SAMPLE)) {, 48
+D186, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1205, -, 		mlx5e_tc_sample_unoffload(get_sample_priv(flow->priv), flow->rule[0], attr);, 48
+D187, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1206, -, 		return;, 48
+D188, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1207, -, 	}, 48
+D189, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1208, -,, 48
+A486, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1202, +, 	if (flow_flag_test(flow, CT)), 48
+A487, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1203, +, 		mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), flow, attr);, 48
+A488, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1204, +, 	else if (flow_flag_test(flow, SAMPLE)), 48
+A489, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1205, +, 		mlx5e_tc_sample_unoffload(get_sample_priv(flow->priv), flow->rule[0], attr);, 48
+A490, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1206, +, 	else, 48
+D190, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1213, -, 	mlx5_eswitch_del_offloaded_rule(esw, flow->rule[0], attr);, 48
+A491, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1208, +, 		mlx5_eswitch_del_offloaded_rule(esw, flow->rule[0], attr);, 48
+
+Patch 49: Sec
+D191, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1448, -, 				return err;, 49
+A492, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1443, +, 				goto err_out;, 49
+A493, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1444, +,, 49
+A494, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1445, +, 			attr->action |= MLX5_FLOW_CONTEXT_ACTION_MOD_HDR;, 49
+D192, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1464, -, 			return -EOPNOTSUPP;, 49
+A495, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1461, +, 			err = -EOPNOTSUPP;, 49
+A496, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1462, +, 			goto err_out;, 49
+D193, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1470, -, 			return -EOPNOTSUPP;, 49
+A497, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1468, +, 			err = -EOPNOTSUPP;, 49
+A498, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1469, +, 			goto err_out;, 49
+D194, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1478, -, 		if (IS_ERR(int_port)), 49
+D195, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1479, -, 			return PTR_ERR(int_port);, 49
+A499, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1477, +, 		if (IS_ERR(int_port)) {, 49
+A500, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1478, +, 			err = PTR_ERR(int_port);, 49
+A501, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1479, +, 			goto err_out;, 49
+A502, drivers/net/ethernet/mellanox/mlx5/core/en_tc.c, 1480, +, 		}, 49
+
+Patch 50: Sec
+A503, drivers/net/ethernet/mellanox/mlx5/core/lib/fs_chains.c, 124, +, 	if (!mlx5_chains_prios_supported(chains)), 50
+A504, drivers/net/ethernet/mellanox/mlx5/core/lib/fs_chains.c, 125, +, 		return 1;, 50
+A505, drivers/net/ethernet/mellanox/mlx5/core/lib/fs_chains.c, 126, +,, 50
+
+Patch 51: Sec
+D196, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1812, -, 	int ret = -EIO;, 51
+A506, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1812, +, 	if (!mlx5_core_is_sf(dev)) {, 51
+A507, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1813, +, 		mlx5_pci_disable_device(dev);, 51
+A508, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1814, +, 		if (mlx5_pci_slot_reset(dev->pdev) != PCI_ERS_RESULT_RECOVERED), 51
+A509, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1815, +, 			return -EIO;, 51
+A510, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1816, +, 	}, 51
+D197, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1814, -, 	mlx5_pci_disable_device(dev);, 51
+D198, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1815, -, 	if (mlx5_pci_slot_reset(dev->pdev) == PCI_ERS_RESULT_RECOVERED), 51
+D199, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1816, -, 		ret = mlx5_load_one(dev);, 51
+D200, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1817, -, 	return ret;, 51
+A511, drivers/net/ethernet/mellanox/mlx5/core/main.c, 1818, +, 	return mlx5_load_one(dev);, 51
+
+Patch 52: Sec
+D201, drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c, 359, -, 			mlx5_core_err(pool->dev, "Didn't find IRQ for cpu = %u\n",, 52
+D202, drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c, 360, -, 				      cpumask_first(affinity));, 52
+A512, drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c, 359, +, 			mlx5_core_err(pool->dev, "Didn't find a matching IRQ. err = %ld\n",, 52
+A513, drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c, 360, +, 				      PTR_ERR(new_irq));, 52
+D203, drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c, 401, -, 		cpumask_set_cpu(0, irq->mask);, 52
+A514, drivers/net/ethernet/mellanox/mlx5/core/pci_irq.c, 401, +, 		cpumask_set_cpu(cpumask_first(cpu_online_mask), irq->mask);, 52
+
+Patch 53:
+A515, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 5, +, #include <linux/err.h>, 53
+D204, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 75, -, 	if (!dmn->uar) {, 53
+A516, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 76, +, 	if (IS_ERR(dmn->uar)) {, 53
+
+Patch 54:
+D205, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 77, -, 		ret = -ENOMEM;, 54
+A517, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 78, +, 		ret = PTR_ERR(dmn->uar);, 54
+
+Patch 55:
+D206, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 166, -, 	return dr_domain_query_vport(dmn,, 55
+D207, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 167, -, 				     dmn->info.caps.is_ecpf ? MLX5_VPORT_ECPF : 0,, 55
+D208, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 168, -, 				     false,, 55
+A518, drivers/net/ethernet/mellanox/mlx5/core/steering/dr_domain.c, 167, +, 	return dr_domain_query_vport(dmn, 0, false,, 55
+
+Patch 56: Sec
+D209, drivers/net/ethernet/pensando/ionic/ionic_lif.c, 3138, -, 	lif->dbid_inuse = bitmap_alloc(lif->dbid_count, GFP_KERNEL);, 56
+A519, drivers/net/ethernet/pensando/ionic/ionic_lif.c, 3138, +, 	lif->dbid_inuse = bitmap_zalloc(lif->dbid_count, GFP_KERNEL);, 56
+
+Patch 57: Sec
+D210, drivers/net/phy/fixed_phy.c, 242, -, 		if (IS_ERR(gpiod)), 57
+D211, drivers/net/phy/fixed_phy.c, 243, -, 			return ERR_CAST(gpiod);, 57
+A520, drivers/net/phy/fixed_phy.c, 242, +, 		if (!gpiod), 57
+A521, drivers/net/phy/fixed_phy.c, 243, +, 			return ERR_PTR(-EINVAL);, 57
+
+Patch 58: Sec
+D212, drivers/net/usb/pegasus.c, 496, -, 	if (rx_status & 0x1e) {, 58
+A522, drivers/net/usb/pegasus.c, 496, +, 	if (rx_status & 0x1c) {, 58
+D213, drivers/net/usb/pegasus.c, 500, -, 		if (rx_status & 0x06)	/* long or runt	*/, 58
+A523, drivers/net/usb/pegasus.c, 500, +, 		if (rx_status & 0x04)	/* runt	*/, 58
+
+Patch 59: Sec
+D214, drivers/nfc/st21nfca/i2c.c, 527, -, 		return PTR_ERR(phy->gpiod_ena);, 59
+A524, drivers/nfc/st21nfca/i2c.c, 527, +, 		r = PTR_ERR(phy->gpiod_ena);, 59
+A525, drivers/nfc/st21nfca/i2c.c, 528, +, 		goto out_free;, 59
+D215, drivers/nfc/st21nfca/i2c.c, 538, -, 		return r;, 59
+A526, drivers/nfc/st21nfca/i2c.c, 539, +, 		goto out_free;, 59
+D216, drivers/nfc/st21nfca/i2c.c, 547, -, 		return r;, 59
+A527, drivers/nfc/st21nfca/i2c.c, 548, +, 		goto out_free;, 59
+D217, drivers/nfc/st21nfca/i2c.c, 550, -, 	return st21nfca_hci_probe(phy, &i2c_phy_ops, LLC_SHDLC_NAME,, 59
+D218, drivers/nfc/st21nfca/i2c.c, 551, -, 					ST21NFCA_FRAME_HEADROOM,, 59
+D219, drivers/nfc/st21nfca/i2c.c, 552, -, 					ST21NFCA_FRAME_TAILROOM,, 59
+D220, drivers/nfc/st21nfca/i2c.c, 553, -, 					ST21NFCA_HCI_LLC_MAX_PAYLOAD,, 59
+D221, drivers/nfc/st21nfca/i2c.c, 554, -, 					&phy->hdev,, 59
+D222, drivers/nfc/st21nfca/i2c.c, 555, -, 					&phy->se_status);, 59
+A528, drivers/nfc/st21nfca/i2c.c, 551, +, 	r = st21nfca_hci_probe(phy, &i2c_phy_ops, LLC_SHDLC_NAME,, 59
+A529, drivers/nfc/st21nfca/i2c.c, 552, +, 			       ST21NFCA_FRAME_HEADROOM,, 59
+A530, drivers/nfc/st21nfca/i2c.c, 553, +, 			       ST21NFCA_FRAME_TAILROOM,, 59
+A531, drivers/nfc/st21nfca/i2c.c, 554, +, 			       ST21NFCA_HCI_LLC_MAX_PAYLOAD,, 59
+A532, drivers/nfc/st21nfca/i2c.c, 555, +, 			       &phy->hdev,, 59
+A533, drivers/nfc/st21nfca/i2c.c, 556, +, 			       &phy->se_status);, 59
+A534, drivers/nfc/st21nfca/i2c.c, 557, +, 	if (r), 59
+A535, drivers/nfc/st21nfca/i2c.c, 558, +, 		goto out_free;, 59
+A536, drivers/nfc/st21nfca/i2c.c, 559, +,, 59
+A537, drivers/nfc/st21nfca/i2c.c, 560, +, 	return 0;, 59
+A538, drivers/nfc/st21nfca/i2c.c, 561, +,, 59
+A539, drivers/nfc/st21nfca/i2c.c, 562, +, out_free:, 59
+A540, drivers/nfc/st21nfca/i2c.c, 563, +, 	kfree_skb(phy->pending_skb);, 59
+A541, drivers/nfc/st21nfca/i2c.c, 564, +, 	return r;, 59
+
+Patch 60: Sec
+A542, drivers/nfc/st21nfca/i2c.c, 575, +, 	if (phy->pending_skb), 60
+A543, drivers/nfc/st21nfca/i2c.c, 576, +, 		kfree_skb(phy->pending_skb);, 60
+
+Patch 61: Sec
+A544, drivers/scsi/libiscsi.c, 3103, +, 	char *tmp_persistent_address = conn->persistent_address;, 61
+A545, drivers/scsi/libiscsi.c, 3104, +, 	char *tmp_local_ipaddr = conn->local_ipaddr;, 61
+D223, drivers/scsi/libiscsi.c, 3124, -, 	kfree(conn->persistent_address);, 61
+D224, drivers/scsi/libiscsi.c, 3125, -, 	kfree(conn->local_ipaddr);, 61
+A546, drivers/scsi/libiscsi.c, 3137, +, 	kfree(tmp_persistent_address);, 61
+A547, drivers/scsi/libiscsi.c, 3138, +, 	kfree(tmp_local_ipaddr);, 61
+
+Patch 62: Sec
+D225, drivers/scsi/lpfc/lpfc_debugfs.c, 2957, -, 	if (nbytes > 64), 62
+D226, drivers/scsi/lpfc/lpfc_debugfs.c, 2958, -, 		nbytes = 64;, 62
+A548, drivers/scsi/lpfc/lpfc_debugfs.c, 2957, +, 	if (nbytes > 63), 62
+A549, drivers/scsi/lpfc/lpfc_debugfs.c, 2958, +, 		nbytes = 63;, 62
+
+Patch 63: Sec
+D227, drivers/scsi/vmw_pvscsi.c, 589, -, 			 * of data returned., 63
+A550, drivers/scsi/vmw_pvscsi.c, 589, +, 			 * of data returned. There are cases when controller, 63
+A551, drivers/scsi/vmw_pvscsi.c, 590, +, 			 * returns zero dataLen with non zero data - do not set, 63
+A552, drivers/scsi/vmw_pvscsi.c, 591, +, 			 * residual count in that case., 63
+D228, drivers/scsi/vmw_pvscsi.c, 591, -, 			scsi_set_resid(cmd, scsi_bufflen(cmd) - e->dataLen);, 63
+A553, drivers/scsi/vmw_pvscsi.c, 593, +, 			if (e->dataLen && (e->dataLen < scsi_bufflen(cmd))), 63
+A554, drivers/scsi/vmw_pvscsi.c, 594, +, 				scsi_set_resid(cmd, scsi_bufflen(cmd) - e->dataLen);, 63
+
+Patch 64: Sec
+D229, drivers/usb/gadget/function/f_fs.c, 1776, -, 	if (ffs->epfiles), 64
+A555, drivers/usb/gadget/function/f_fs.c, 1776, +, 	if (ffs->epfiles) {, 64
+A556, drivers/usb/gadget/function/f_fs.c, 1778, +, 		ffs->epfiles = NULL;, 64
+A557, drivers/usb/gadget/function/f_fs.c, 1779, +, 	}, 64
+D230, drivers/usb/gadget/function/f_fs.c, 1779, -, 	if (ffs->ffs_eventfd), 64
+A558, drivers/usb/gadget/function/f_fs.c, 1781, +, 	if (ffs->ffs_eventfd) {, 64
+A559, drivers/usb/gadget/function/f_fs.c, 1783, +, 		ffs->ffs_eventfd = NULL;, 64
+A560, drivers/usb/gadget/function/f_fs.c, 1784, +, 	}, 64
+D231, drivers/usb/gadget/function/f_fs.c, 1793, -, 	ffs->epfiles = NULL;, 64
+
+Patch 65: Sec
+D232, drivers/usb/host/xhci-pci.c, 126, -, 			 pdev->device == PCI_DEVICE_ID_FRESCO_LOGIC_FL1100 ||, 65
+A561, drivers/usb/host/xhci-pci.c, 160, +, 	if (pdev->vendor == PCI_VENDOR_ID_FRESCO_LOGIC &&, 65
+A562, drivers/usb/host/xhci-pci.c, 161, +, 			pdev->device == PCI_DEVICE_ID_FRESCO_LOGIC_FL1100), 65
+A563, drivers/usb/host/xhci-pci.c, 162, +, 		xhci->quirks |= XHCI_TRUST_TX_LENGTH;, 65
+A564, drivers/usb/host/xhci-pci.c, 163, +,, 65
+
+Patch 66: Sec
+D233, drivers/usb/mtu3/mtu3_gadget.c, 80, -, 			interval = clamp_val(interval, 1, 16) - 1;, 66
+A565, drivers/usb/mtu3/mtu3_gadget.c, 80, +, 			interval = clamp_val(interval, 1, 16);, 66
+D234, drivers/usb/mtu3/mtu3_gadget.c, 92, -, 			interval = clamp_val(interval, 1, 16) - 1;, 66
+A566, drivers/usb/mtu3/mtu3_gadget.c, 92, +, 			interval = clamp_val(interval, 1, 16);, 66
+
+Patch 67: Sec
+A567, drivers/usb/mtu3/mtu3_gadget.c, 95, +, 		break;, 67
+A568, drivers/usb/mtu3/mtu3_gadget.c, 96, +, 	case USB_SPEED_FULL:, 67
+A569, drivers/usb/mtu3/mtu3_gadget.c, 97, +, 		if (usb_endpoint_xfer_isoc(desc)), 67
+A570, drivers/usb/mtu3/mtu3_gadget.c, 98, +, 			interval = clamp_val(desc->bInterval, 1, 16);, 67
+A571, drivers/usb/mtu3/mtu3_gadget.c, 99, +, 		else if (usb_endpoint_xfer_int(desc)), 67
+A572, drivers/usb/mtu3/mtu3_gadget.c, 100, +, 			interval = clamp_val(desc->bInterval, 1, 255);, 67
+A573, drivers/usb/mtu3/mtu3_gadget.c, 101, +,, 67
+
+Patch 68:
+A574, drivers/usb/mtu3/mtu3_gadget.c, 245, +, 	INIT_LIST_HEAD(&mreq->list);, 68
+
+Patch 69: Sec
+A575, drivers/usb/mtu3/mtu3_qmu.c, 276, +, 	/* prevent reorder, make sure GPD's HWO is set last */, 69
+A576, drivers/usb/mtu3/mtu3_qmu.c, 277, +, 	mb();, 69
+A577, drivers/usb/mtu3/mtu3_qmu.c, 311, +, 	/* prevent reorder, make sure GPD's HWO is set last */, 69
+A578, drivers/usb/mtu3/mtu3_qmu.c, 312, +, 	mb();, 69
+D235, drivers/usb/mtu3/mtu3_qmu.c, 448, -,, 69
+A579, drivers/usb/mtu3/mtu3_qmu.c, 452, +, 	/* prevent reorder, make sure GPD's HWO is set last */, 69
+A580, drivers/usb/mtu3/mtu3_qmu.c, 453, +, 	mb();, 69
+
+Patch 70: Sec
+D236, drivers/usb/typec/ucsi/ucsi.c, 1153, -, 	if (UCSI_CONSTAT_PWR_OPMODE(con->status.flags) == UCSI_CONSTAT_PWR_OPMODE_PD) {, 70
+A581, drivers/usb/typec/ucsi/ucsi.c, 1153, +, 	if (con->partner &&, 70
+A582, drivers/usb/typec/ucsi/ucsi.c, 1154, +, 	    UCSI_CONSTAT_PWR_OPMODE(con->status.flags) ==, 70
+A583, drivers/usb/typec/ucsi/ucsi.c, 1155, +, 	    UCSI_CONSTAT_PWR_OPMODE_PD) {, 70
+
+Patch 71: Sec
+D237, drivers/virt/nitro_enclaves/ne_misc_dev.c, 889, -, 		gup_rc = get_user_pages(mem_region.userspace_addr + memory_size, 1, FOLL_GET,, 71
+D238, drivers/virt/nitro_enclaves/ne_misc_dev.c, 890, -, 					ne_mem_region->pages + i, NULL);, 71
+A584, drivers/virt/nitro_enclaves/ne_misc_dev.c, 889, +, 		gup_rc = get_user_pages_unlocked(mem_region.userspace_addr + memory_size, 1,, 71
+A585, drivers/virt/nitro_enclaves/ne_misc_dev.c, 890, +, 						 ne_mem_region->pages + i, FOLL_GET);, 71
+A586, drivers/virt/nitro_enclaves/ne_misc_dev.c, 891, +,, 71
+
+Patch 72: Sec
+D239, fs/namespace.c, 4266, -, 	if (err), 72
+D240, fs/namespace.c, 4267, -, 		return err;, 72
+D241, fs/namespace.c, 4268, -,, 72
+D242, fs/namespace.c, 4269, -, 	err = do_mount_setattr(&target, &kattr);, 72
+A587, fs/namespace.c, 4266, +, 	if (!err) {, 72
+A588, fs/namespace.c, 4267, +, 		err = do_mount_setattr(&target, &kattr);, 72
+A589, fs/namespace.c, 4268, +, 		path_put(&target);, 72
+A590, fs/namespace.c, 4269, +, 	}, 72
+D243, fs/namespace.c, 4271, -, 	path_put(&target);, 72
+
+Patch 73:
+A591, include/linux/efi.h, 1286, +, #ifdef CONFIG_SYSFB, 73
+A592, include/linux/efi.h, 1287, +, extern void efifb_setup_from_dmi(struct screen_info *si, const char *opt);, 73
+A593, include/linux/efi.h, 1288, +, #else, 73
+A594, include/linux/efi.h, 1289, +, static inline void efifb_setup_from_dmi(struct screen_info *si, const char *opt) { }, 73
+A595, include/linux/efi.h, 1290, +, #endif, 73
+A596, include/linux/efi.h, 1291, +,, 73
+
+Patch 74: Sec
+A597, include/linux/mmzone.h, 280, +, 	VMSCAN_THROTTLE_CONGESTED,, 74
+A603, include/trace/events/vmscan.h, 33, +, #define _VMSCAN_THROTTLE_CONGESTED	(1 << VMSCAN_THROTTLE_CONGESTED), 74
+D248, include/trace/events/vmscan.h, 38, -, 		{_VMSCAN_THROTTLE_NOPROGRESS,	"VMSCAN_THROTTLE_NOPROGRESS"}	\, 74
+A604, include/trace/events/vmscan.h, 39, +, 		{_VMSCAN_THROTTLE_NOPROGRESS,	"VMSCAN_THROTTLE_NOPROGRESS"},	\, 74
+A605, include/trace/events/vmscan.h, 40, +, 		{_VMSCAN_THROTTLE_CONGESTED,	"VMSCAN_THROTTLE_CONGESTED"}	\, 74
+A616, mm/vmscan.c, 1024, +, static bool skip_throttle_noprogress(pg_data_t *pgdat), 74
+A617, mm/vmscan.c, 1025, +, {, 74
+A618, mm/vmscan.c, 1026, +, 	int reclaimable = 0, write_pending = 0;, 74
+A619, mm/vmscan.c, 1027, +, 	int i;, 74
+A620, mm/vmscan.c, 1028, +,, 74
+A621, mm/vmscan.c, 1029, +, 	/*, 74
+A622, mm/vmscan.c, 1030, +, 	 * If kswapd is disabled, reschedule if necessary but do not, 74
+A623, mm/vmscan.c, 1031, +, 	 * throttle as the system is likely near OOM., 74
+A624, mm/vmscan.c, 1032, +, 	 */, 74
+A625, mm/vmscan.c, 1033, +, 	if (pgdat->kswapd_failures >= MAX_RECLAIM_RETRIES), 74
+A626, mm/vmscan.c, 1034, +, 		return true;, 74
+A627, mm/vmscan.c, 1035, +,, 74
+A628, mm/vmscan.c, 1036, +, 	/*, 74
+A629, mm/vmscan.c, 1037, +, 	 * If there are a lot of dirty/writeback pages then do not, 74
+A630, mm/vmscan.c, 1038, +, 	 * throttle as throttling will occur when the pages cycle, 74
+A631, mm/vmscan.c, 1039, +, 	 * towards the end of the LRU if still under writeback., 74
+A632, mm/vmscan.c, 1040, +, 	 */, 74
+A633, mm/vmscan.c, 1041, +, 	for (i = 0; i < MAX_NR_ZONES; i++) {, 74
+A634, mm/vmscan.c, 1042, +, 		struct zone *zone = pgdat->node_zones + i;, 74
+A635, mm/vmscan.c, 1043, +,, 74
+A636, mm/vmscan.c, 1044, +, 		if (!populated_zone(zone)), 74
+A637, mm/vmscan.c, 1045, +, 			continue;, 74
+A638, mm/vmscan.c, 1046, +,, 74
+A639, mm/vmscan.c, 1047, +, 		reclaimable += zone_reclaimable_pages(zone);, 74
+A640, mm/vmscan.c, 1048, +, 		write_pending += zone_page_state_snapshot(zone,, 74
+A641, mm/vmscan.c, 1049, +, 						  NR_ZONE_WRITE_PENDING);, 74
+A642, mm/vmscan.c, 1050, +, 	}, 74
+A643, mm/vmscan.c, 1051, +, 	if (2 * write_pending <= reclaimable), 74
+A644, mm/vmscan.c, 1052, +, 		return true;, 74
+A645, mm/vmscan.c, 1053, +,, 74
+A646, mm/vmscan.c, 1054, +, 	return false;, 74
+A647, mm/vmscan.c, 1055, +, }, 74
+A648, mm/vmscan.c, 1056, +,, 74
+A649, mm/vmscan.c, 1092, +, 	case VMSCAN_THROTTLE_CONGESTED:, 74
+A650, mm/vmscan.c, 1093, +, 		fallthrough;, 74
+D254, mm/vmscan.c, 1060, -, 		timeout = HZ/2;, 74
+A651, mm/vmscan.c, 1095, +, 		if (skip_throttle_noprogress(pgdat)) {, 74
+A652, mm/vmscan.c, 1096, +, 			cond_resched();, 74
+A653, mm/vmscan.c, 1097, +, 			return;, 74
+A654, mm/vmscan.c, 1098, +, 		}, 74
+A655, mm/vmscan.c, 1099, +,, 74
+A656, mm/vmscan.c, 1100, +, 		timeout = 1;, 74
+A657, mm/vmscan.c, 1101, +,, 74
+D255, mm/vmscan.c, 3324, -, 		reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);, 74
+A658, mm/vmscan.c, 3365, +, 		reclaim_throttle(pgdat, VMSCAN_THROTTLE_CONGESTED);, 74
+
+Patch 75: Sec
+A598, include/net/sctp/sctp.h, 108, +, typedef int (*sctp_callback_t)(struct sctp_endpoint *, struct sctp_transport *, void *);, 75
+D244, include/net/sctp/sctp.h, 118, -, int sctp_for_each_transport(int (*cb)(struct sctp_transport *, void *),, 75
+D245, include/net/sctp/sctp.h, 119, -, 			    int (*cb_done)(struct sctp_transport *, void *),, 75
+D246, include/net/sctp/sctp.h, 120, -, 			    struct net *net, int *pos, void *p);, 75
+A599, include/net/sctp/sctp.h, 119, +, int sctp_transport_traverse_process(sctp_callback_t cb, sctp_callback_t cb_done,, 75
+A600, include/net/sctp/sctp.h, 120, +, 				    struct net *net, int *pos, void *p);, 75
+D247, include/net/sctp/structs.h, 1373, -, void sctp_endpoint_hold(struct sctp_endpoint *);, 75
+A602, include/net/sctp/structs.h, 1374, +, int sctp_endpoint_hold(struct sctp_endpoint *ep);, 75
+D285, net/sctp/diag.c, 508, -, 	sctp_for_each_transport(sctp_sock_filter, sctp_sock_dump,, 75
+D286, net/sctp/diag.c, 509, -, 				net, &pos, &commp);, 75
+A739, net/sctp/diag.c, 508, +, 	sctp_transport_traverse_process(sctp_sock_filter, sctp_sock_dump,, 75
+A740, net/sctp/diag.c, 509, +, 					net, &pos, &commp);, 75
+D293, net/sctp/endpointola.c, 225, -, void sctp_endpoint_hold(struct sctp_endpoint *ep), 75
+A754, net/sctp/endpointola.c, 232, +, int sctp_endpoint_hold(struct sctp_endpoint *ep), 75
+D294, net/sctp/endpointola.c, 227, -, 	refcount_inc(&ep->base.refcnt);, 75
+A755, net/sctp/endpointola.c, 234, +, 	return refcount_inc_not_zero(&ep->base.refcnt);, 75
+D295, net/sctp/socket.c, 5341, -, int sctp_for_each_transport(int (*cb)(struct sctp_transport *, void *),, 75
+D296, net/sctp/socket.c, 5342, -, 			    int (*cb_done)(struct sctp_transport *, void *),, 75
+D297, net/sctp/socket.c, 5343, -, 			    struct net *net, int *pos, void *p) {, 75
+A756, net/sctp/socket.c, 5341, +, int sctp_transport_traverse_process(sctp_callback_t cb, sctp_callback_t cb_done,, 75
+A757, net/sctp/socket.c, 5342, +, 				    struct net *net, int *pos, void *p), 75
+A758, net/sctp/socket.c, 5343, +, {, 75
+A759, net/sctp/socket.c, 5346, +, 	struct sctp_endpoint *ep;, 75
+D298, net/sctp/socket.c, 5354, -, 		ret = cb(tsp, p);, 75
+D299, net/sctp/socket.c, 5355, -, 		if (ret), 75
+D300, net/sctp/socket.c, 5356, -, 			break;, 75
+A760, net/sctp/socket.c, 5355, +, 		ep = tsp->asoc->ep;, 75
+A761, net/sctp/socket.c, 5356, +, 		if (sctp_endpoint_hold(ep)) { /* asoc can be peeled off */, 75
+A762, net/sctp/socket.c, 5357, +, 			ret = cb(ep, tsp, p);, 75
+A763, net/sctp/socket.c, 5358, +, 			if (ret), 75
+A764, net/sctp/socket.c, 5359, +, 				break;, 75
+A765, net/sctp/socket.c, 5360, +, 			sctp_endpoint_put(ep);, 75
+A766, net/sctp/socket.c, 5361, +, 		}, 75
+D302, net/sctp/socket.c, 5373, -, EXPORT_SYMBOL_GPL(sctp_for_each_transport);, 75
+A770, net/sctp/socket.c, 5380, +, EXPORT_SYMBOL_GPL(sctp_transport_traverse_process);, 75
+
+Patch 76:
+D249, include/uapi/linux/nfc.h, 266, -, 	sa_family_t sa_family;, 76
+A606, include/uapi/linux/nfc.h, 266, +, 	__kernel_sa_family_t sa_family;, 76
+D250, include/uapi/linux/nfc.h, 274, -, 	sa_family_t sa_family;, 76
+A607, include/uapi/linux/nfc.h, 274, +, 	__kernel_sa_family_t sa_family;, 76
+D251, include/uapi/linux/nfc.h, 281, -, 	size_t service_name_len;, 76
+A608, include/uapi/linux/nfc.h, 281, +, 	__kernel_size_t service_name_len;, 76
+
+Patch 77: Sec
+A609, mm/damon/dbgfs.c, 356, +, 	struct damon_target *t, *next_t;, 77
+D252, mm/damon/dbgfs.c, 400, -, 	/* remove targets with previously-set primitive */, 77
+D253, mm/damon/dbgfs.c, 401, -, 	damon_set_targets(ctx, NULL, 0);, 77
+A610, mm/damon/dbgfs.c, 401, +, 	/* remove previously set targets */, 77
+A611, mm/damon/dbgfs.c, 402, +, 	damon_for_each_target_safe(t, next_t, ctx) {, 77
+A612, mm/damon/dbgfs.c, 403, +, 		if (targetid_is_pid(ctx)), 77
+A613, mm/damon/dbgfs.c, 404, +, 			put_pid((struct pid *)t->id);, 77
+A614, mm/damon/dbgfs.c, 405, +, 		damon_destroy_target(t);, 77
+A615, mm/damon/dbgfs.c, 406, +, 	}, 77
+
+Patch 78: Sec
+D256, mm/vmscan.c, 3389, -, 	 * Do not throttle kswapd on NOPROGRESS as it will throttle on, 78
+D257, mm/vmscan.c, 3390, -, 	 * VMSCAN_THROTTLE_WRITEBACK if there are too many pages under, 78
+D258, mm/vmscan.c, 3391, -, 	 * writeback and marked for immediate reclaim at the tail of, 78
+D259, mm/vmscan.c, 3392, -, 	 * the LRU., 78
+A659, mm/vmscan.c, 3430, +, 	 * Do not throttle kswapd or cgroup reclaim on NOPROGRESS as it will, 78
+A660, mm/vmscan.c, 3431, +, 	 * throttle on VMSCAN_THROTTLE_WRITEBACK if there are too many pages, 78
+A661, mm/vmscan.c, 3432, +, 	 * under writeback and marked for immediate reclaim at the tail of the, 78
+A662, mm/vmscan.c, 3433, +, 	 * LRU., 78
+D260, mm/vmscan.c, 3394, -, 	if (current_is_kswapd()), 78
+A663, mm/vmscan.c, 3435, +, 	if (current_is_kswapd() || cgroup_reclaim(sc)), 78
+
+Patch 79: Sec
+D261, mm/vmscan.c, 3398, -, 	if (sc->priority < DEF_PRIORITY - 2), 79
+A664, mm/vmscan.c, 3439, +, 	if (sc->priority == 1 && !sc->nr_reclaimed), 79
+
+Patch 80: Sec
+A665, mm/vmscan.c, 3459, +, 	pg_data_t *first_pgdat = NULL;, 80
+
+Patch 81: Sec
+A666, mm/vmscan.c, 3523, +, 		if (!first_pgdat), 81
+A667, mm/vmscan.c, 3524, +, 			first_pgdat = zone->zone_pgdat;, 81
+A668, mm/vmscan.c, 3525, +,, 81
+D262, mm/vmscan.c, 3486, -, 		consider_reclaim_throttle(zone->zone_pgdat, sc);, 81
+A669, mm/vmscan.c, 3533, +, 	if (first_pgdat), 81
+A670, mm/vmscan.c, 3534, +, 		consider_reclaim_throttle(first_pgdat, sc);, 81
+A671, mm/vmscan.c, 3535, +,, 81
+
+Patch 82:
+A672, net/bridge/br_multicast.c, 4525, +, void br_multicast_set_query_intvl(struct net_bridge_mcast *brmctx,, 82
+A673, net/bridge/br_multicast.c, 4526, +, 				  unsigned long val), 82
+A674, net/bridge/br_multicast.c, 4527, +, {, 82
+A675, net/bridge/br_multicast.c, 4528, +, 	unsigned long intvl_jiffies = clock_t_to_jiffies(val);, 82
+A676, net/bridge/br_multicast.c, 4529, +,, 82
+A677, net/bridge/br_multicast.c, 4530, +, 	if (intvl_jiffies < BR_MULTICAST_QUERY_INTVL_MIN) {, 82
+A678, net/bridge/br_multicast.c, 4531, +, 		br_info(brmctx->br,, 82
+A679, net/bridge/br_multicast.c, 4532, +, 			"trying to set multicast query interval below minimum, setting to %lu (%ums)\n",, 82
+A680, net/bridge/br_multicast.c, 4533, +, 			jiffies_to_clock_t(BR_MULTICAST_QUERY_INTVL_MIN),, 82
+A681, net/bridge/br_multicast.c, 4534, +, 			jiffies_to_msecs(BR_MULTICAST_QUERY_INTVL_MIN));, 82
+A682, net/bridge/br_multicast.c, 4535, +, 		intvl_jiffies = BR_MULTICAST_QUERY_INTVL_MIN;, 82
+A683, net/bridge/br_multicast.c, 4536, +, 	}, 82
+A684, net/bridge/br_multicast.c, 4537, +,, 82
+A685, net/bridge/br_multicast.c, 4538, +, 	brmctx->multicast_query_interval = intvl_jiffies;, 82
+A686, net/bridge/br_multicast.c, 4539, +, }, 82
+A687, net/bridge/br_multicast.c, 4540, +,, 82
+A688, net/bridge/br_multicast.c, 4541, +, void br_multicast_set_startup_query_intvl(struct net_bridge_mcast *brmctx,, 82
+A689, net/bridge/br_multicast.c, 4542, +, 					  unsigned long val), 82
+A690, net/bridge/br_multicast.c, 4543, +, {, 82
+A691, net/bridge/br_multicast.c, 4544, +, 	unsigned long intvl_jiffies = clock_t_to_jiffies(val);, 82
+A692, net/bridge/br_multicast.c, 4545, +,, 82
+A693, net/bridge/br_multicast.c, 4546, +, 	if (intvl_jiffies < BR_MULTICAST_STARTUP_QUERY_INTVL_MIN) {, 82
+A694, net/bridge/br_multicast.c, 4547, +, 		br_info(brmctx->br,, 82
+A695, net/bridge/br_multicast.c, 4548, +, 			"trying to set multicast startup query interval below minimum, setting to %lu (%ums)\n",, 82
+A696, net/bridge/br_multicast.c, 4549, +, 			jiffies_to_clock_t(BR_MULTICAST_STARTUP_QUERY_INTVL_MIN),, 82
+A697, net/bridge/br_multicast.c, 4550, +, 			jiffies_to_msecs(BR_MULTICAST_STARTUP_QUERY_INTVL_MIN));, 82
+A698, net/bridge/br_multicast.c, 4551, +, 		intvl_jiffies = BR_MULTICAST_STARTUP_QUERY_INTVL_MIN;, 82
+A699, net/bridge/br_multicast.c, 4552, +, 	}, 82
+A700, net/bridge/br_multicast.c, 4553, +,, 82
+A701, net/bridge/br_multicast.c, 4554, +, 	brmctx->multicast_startup_query_interval = intvl_jiffies;, 82
+A702, net/bridge/br_multicast.c, 4555, +, }, 82
+A703, net/bridge/br_multicast.c, 4556, +,, 82
+D263, net/bridge/br_netlink.c, 1360, -, 		br->multicast_ctx.multicast_query_interval = clock_t_to_jiffies(val);, 82
+A704, net/bridge/br_netlink.c, 1360, +, 		br_multicast_set_query_intvl(&br->multicast_ctx, val);, 82
+D264, net/bridge/br_netlink.c, 1372, -, 		br->multicast_ctx.multicast_startup_query_interval = clock_t_to_jiffies(val);, 82
+A705, net/bridge/br_netlink.c, 1372, +, 		br_multicast_set_startup_query_intvl(&br->multicast_ctx, val);, 82
+A706, net/bridge/br_private.h, 31, +, #define BR_MULTICAST_QUERY_INTVL_MIN msecs_to_jiffies(1000), 82
+A707, net/bridge/br_private.h, 32, +, #define BR_MULTICAST_STARTUP_QUERY_INTVL_MIN BR_MULTICAST_QUERY_INTVL_MIN, 82
+A708, net/bridge/br_private.h, 968, +, void br_multicast_set_query_intvl(struct net_bridge_mcast *brmctx,, 82
+A709, net/bridge/br_private.h, 969, +, 				  unsigned long val);, 82
+A710, net/bridge/br_private.h, 970, +, void br_multicast_set_startup_query_intvl(struct net_bridge_mcast *brmctx,, 82
+A711, net/bridge/br_private.h, 971, +, 					  unsigned long val);, 82
+D268, net/bridge/br_sysfs_br.c, 661, -, 	br->multicast_ctx.multicast_query_interval = clock_t_to_jiffies(val);, 82
+A715, net/bridge/br_sysfs_br.c, 661, +, 	br_multicast_set_query_intvl(&br->multicast_ctx, val);, 82
+D269, net/bridge/br_sysfs_br.c, 709, -, 	br->multicast_ctx.multicast_startup_query_interval = clock_t_to_jiffies(val);, 82
+A716, net/bridge/br_sysfs_br.c, 709, +, 	br_multicast_set_startup_query_intvl(&br->multicast_ctx, val);, 82
+D270, net/bridge/br_vlan_options.c, 524, -, 		v->br_mcast_ctx.multicast_query_interval = clock_t_to_jiffies(val);, 82
+A717, net/bridge/br_vlan_options.c, 524, +, 		br_multicast_set_query_intvl(&v->br_mcast_ctx, val);, 82
+D271, net/bridge/br_vlan_options.c, 538, -, 		v->br_mcast_ctx.multicast_startup_query_interval = clock_t_to_jiffies(val);, 82
+A718, net/bridge/br_vlan_options.c, 538, +, 		br_multicast_set_startup_query_intvl(&v->br_mcast_ctx, val);, 82
+
+Patch 83: Sec
+D265, net/bridge/br_private.h, 1150, -, 	return br_opt_get(brmctx->br, BROPT_MCAST_VLAN_SNOOPING_ENABLED) &&, 83
+D266, net/bridge/br_private.h, 1151, -, 	       br_multicast_ctx_is_vlan(brmctx) &&, 83
+D267, net/bridge/br_private.h, 1152, -, 	       !(brmctx->vlan->priv_flags & BR_VLFLAG_GLOBAL_MCAST_ENABLED);, 83
+A712, net/bridge/br_private.h, 1156, +, 	return br_multicast_ctx_is_vlan(brmctx) &&, 83
+A713, net/bridge/br_private.h, 1157, +, 	       (!br_opt_get(brmctx->br, BROPT_MCAST_VLAN_SNOOPING_ENABLED) ||, 83
+A714, net/bridge/br_private.h, 1158, +, 		!(brmctx->vlan->priv_flags & BR_VLFLAG_GLOBAL_MCAST_ENABLED));, 83
+
+Patch 84: Sec
+A719, net/ipv4/af_inet.c, 1997, +, 	/* Initialise per-cpu ipv4 mibs */, 84
+A720, net/ipv4/af_inet.c, 1998, +, 	if (init_ipv4_mibs()), 84
+A721, net/ipv4/af_inet.c, 1999, +, 		panic("%s: Cannot init ipv4 mibs\n", __func__);, 84
+A722, net/ipv4/af_inet.c, 2000, +,, 84
+D272, net/ipv4/af_inet.c, 2027, -, 	/*, 84
+D273, net/ipv4/af_inet.c, 2028, -, 	 *	Initialise per-cpu ipv4 mibs, 84
+D274, net/ipv4/af_inet.c, 2029, -, 	 */, 84
+D275, net/ipv4/af_inet.c, 2030, -,, 84
+D276, net/ipv4/af_inet.c, 2031, -, 	if (init_ipv4_mibs()), 84
+D277, net/ipv4/af_inet.c, 2032, -, 		pr_crit("%s: Cannot init ipv4 mibs\n", __func__);, 84
+
+Patch 85:
+D278, net/ipv4/udp.c, 3078, -, 		seq_puts(seq, "  sl  local_address rem_address   st tx_queue ", 85
+A723, net/ipv4/udp.c, 3078, +, 		seq_puts(seq, "   sl  local_address rem_address   st tx_queue ", 85
+
+Patch 86: Sec
+A724, net/ipv6/ip6_vti.c, 811, +, 	memset(&p1, 0, sizeof(p1));, 86
+A725, net/ipv6/ip6_vti.c, 812, +,, 86
+
+Patch 87: Sec
+A726, net/ipv6/raw.c, 1023, +, 	if (optlen < sizeof(val)), 87
+A727, net/ipv6/raw.c, 1024, +, 		return -EINVAL;, 87
+A728, net/ipv6/raw.c, 1025, +,, 87
+
+Patch 88: Sec
+D279, net/ipv6/udp.c, 1207, -, 		if (skb->len > cork->gso_size * UDP_MAX_SEGMENTS) {, 88
+A729, net/ipv6/udp.c, 1207, +, 		if (datalen > cork->gso_size * UDP_MAX_SEGMENTS) {, 88
+
+Patch 89: Sec
+D280, net/ncsi/ncsi-netlink.c, 115, -, 		nla_put_u32(skb, NCSI_PKG_ATTR_ID, np->id);, 89
+A730, net/ncsi/ncsi-netlink.c, 115, +, 		rc = nla_put_u32(skb, NCSI_PKG_ATTR_ID, np->id);, 89
+A731, net/ncsi/ncsi-netlink.c, 116, +, 		if (rc) {, 89
+A732, net/ncsi/ncsi-netlink.c, 117, +, 			nla_nest_cancel(skb, pnest);, 89
+A733, net/ncsi/ncsi-netlink.c, 118, +, 			return rc;, 89
+A734, net/ncsi/ncsi-netlink.c, 119, +, 		}, 89
+
+Patch 90: Sec
+D281, net/sctp/diag.c, 293, -, static int sctp_sock_dump(struct sctp_transport *tsp, void *p), 90
+A735, net/sctp/diag.c, 293, +, static int sctp_sock_dump(struct sctp_endpoint *ep, struct sctp_transport *tsp, void *p), 90
+D282, net/sctp/diag.c, 295, -, 	struct sctp_endpoint *ep = tsp->asoc->ep;, 90
+A736, net/sctp/diag.c, 304, +, 	if (ep != tsp->asoc->ep), 90
+A737, net/sctp/diag.c, 305, +, 		goto release;, 90
+D283, net/sctp/diag.c, 347, -, static int sctp_sock_filter(struct sctp_transport *tsp, void *p), 90
+A738, net/sctp/diag.c, 348, +, static int sctp_sock_filter(struct sctp_endpoint *ep, struct sctp_transport *tsp, void *p), 90
+D284, net/sctp/diag.c, 349, -, 	struct sctp_endpoint *ep = tsp->asoc->ep;, 90
+
+Patch 91: Sec
+A741, net/sctp/endpointola.c, 187, +, static void sctp_endpoint_destroy_rcu(struct rcu_head *head), 91
+A742, net/sctp/endpointola.c, 188, +, {, 91
+A743, net/sctp/endpointola.c, 189, +, 	struct sctp_endpoint *ep = container_of(head, struct sctp_endpoint, rcu);, 91
+A744, net/sctp/endpointola.c, 190, +, 	struct sock *sk = ep->base.sk;, 91
+A745, net/sctp/endpointola.c, 191, +,, 91
+A746, net/sctp/endpointola.c, 192, +, 	sctp_sk(sk)->ep = NULL;, 91
+A747, net/sctp/endpointola.c, 193, +, 	sock_put(sk);, 91
+A748, net/sctp/endpointola.c, 194, +,, 91
+A749, net/sctp/endpointola.c, 195, +, 	kfree(ep);, 91
+A750, net/sctp/endpointola.c, 196, +, 	SCTP_DBG_OBJCNT_DEC(ep);, 91
+A751, net/sctp/endpointola.c, 197, +, }, 91
+A752, net/sctp/endpointola.c, 198, +,, 91
+D287, net/sctp/endpointola.c, 216, -, 	sctp_sk(sk)->ep = NULL;, 91
+D288, net/sctp/endpointola.c, 217, -, 	/* Give up our hold on the sock */, 91
+D289, net/sctp/endpointola.c, 218, -, 	sock_put(sk);, 91
+D290, net/sctp/endpointola.c, 219, -,, 91
+D291, net/sctp/endpointola.c, 220, -, 	kfree(ep);, 91
+D292, net/sctp/endpointola.c, 221, -, 	SCTP_DBG_OBJCNT_DEC(ep);, 91
+A753, net/sctp/endpointola.c, 228, +, 	call_rcu(&ep->rcu, sctp_endpoint_destroy_rcu);, 91
+
+Patch 92: Sec
+D301, net/sctp/socket.c, 5363, -, 		if (cb_done && !cb_done(tsp, p)) {, 92
+A767, net/sctp/socket.c, 5368, +, 		if (cb_done && !cb_done(ep, tsp, p)) {, 92
+
+Patch 93: Sec
+A768, net/sctp/socket.c, 5370, +, 			sctp_endpoint_put(ep);, 93
+A769, net/sctp/socket.c, 5374, +, 		sctp_endpoint_put(ep);, 93
+
+Patch 94:
+A771, net/smc/smc.h, 183, +, 	atomic_t		cdc_pend_tx_wr; /* number of pending tx CDC wqe, 94
+A772, net/smc/smc.h, 184, +, 						 * - inc when post wqe,, 94
+A773, net/smc/smc.h, 185, +, 						 * - dec on polled tx cqe, 94
+A774, net/smc/smc.h, 186, +, 						 */, 94
+A775, net/smc/smc.h, 187, +, 	wait_queue_head_t	cdc_pend_tx_wq; /* wakeup on no cdc_pend_tx_wr*/, 94
+
+Patch 95: Sec
+D303, net/smc/smc_cdc.c, 34, -, 	if (!conn), 95
+D304, net/smc/smc_cdc.c, 35, -, 		/* already dismissed */, 95
+D305, net/smc/smc_cdc.c, 36, -, 		return;, 95
+D306, net/smc/smc_cdc.c, 37, -,, 95
+
+Patch 96:
+A776, net/smc/smc_cdc.c, 50, +,, 96
+A777, net/smc/smc_cdc.c, 51, +, 	if (atomic_dec_and_test(&conn->cdc_pend_tx_wr) &&, 96
+A778, net/smc/smc_cdc.c, 52, +, 	    unlikely(wq_has_sleeper(&conn->cdc_pend_tx_wq))), 96
+A779, net/smc/smc_cdc.c, 53, +, 		wake_up(&conn->cdc_pend_tx_wq);, 96
+
+Patch 97:
+A780, net/smc/smc_cdc.c, 54, +, 	WARN_ON(atomic_read(&conn->cdc_pend_tx_wr) < 0);, 97
+A781, net/smc/smc_cdc.c, 55, +,, 97
+
+Patch 98: Sec
+A782, net/smc/smc_cdc.c, 112, +,, 98
+A783, net/smc/smc_cdc.c, 113, +, 	atomic_inc(&conn->cdc_pend_tx_wr);, 98
+A784, net/smc/smc_cdc.c, 114, +, 	smp_mb__after_atomic(); /* Make sure cdc_pend_tx_wr added before post */, 98
+A785, net/smc/smc_cdc.c, 115, +,, 98
+A786, net/smc/smc_cdc.c, 123, +, 		atomic_dec(&conn->cdc_pend_tx_wr);, 98
+A787, net/smc/smc_cdc.c, 146, +, 	/* We need to set pend->conn here to make sure smc_cdc_tx_handler(), 98
+A788, net/smc/smc_cdc.c, 147, +, 	 * can handle properly, 98
+A789, net/smc/smc_cdc.c, 148, +, 	 */, 98
+A790, net/smc/smc_cdc.c, 149, +, 	smc_cdc_add_pending_send(conn, pend);, 98
+A791, net/smc/smc_cdc.c, 150, +,, 98
+A792, net/smc/smc_cdc.c, 151, +, 	atomic_inc(&conn->cdc_pend_tx_wr);, 98
+A793, net/smc/smc_cdc.c, 152, +, 	smp_mb__after_atomic(); /* Make sure cdc_pend_tx_wr added before post */, 98
+A794, net/smc/smc_cdc.c, 153, +,, 98
+
+Patch 99: Sec
+A795, net/smc/smc_cdc.c, 155, +, 	if (unlikely(rc)), 99
+A796, net/smc/smc_cdc.c, 156, +, 		atomic_dec(&conn->cdc_pend_tx_wr);, 99
+A797, net/smc/smc_cdc.c, 157, +,, 99
+
+Patch 100:
+D307, net/smc/smc_cdc.c, 196, -, static bool smc_cdc_tx_filter(struct smc_wr_tx_pend_priv *tx_pend,, 100
+D308, net/smc/smc_cdc.c, 197, -, 			      unsigned long data), 100
+A798, net/smc/smc_cdc.c, 214, +, void smc_cdc_wait_pend_tx_wr(struct smc_connection *conn), 100
+D309, net/smc/smc_cdc.c, 199, -, 	struct smc_connection *conn = (struct smc_connection *)data;, 100
+D310, net/smc/smc_cdc.c, 200, -, 	struct smc_cdc_tx_pend *cdc_pend =, 100
+D311, net/smc/smc_cdc.c, 201, -, 		(struct smc_cdc_tx_pend *)tx_pend;, 100
+D312, net/smc/smc_cdc.c, 202, -,, 100
+D313, net/smc/smc_cdc.c, 203, -, 	return cdc_pend->conn == conn;, 100
+D314, net/smc/smc_cdc.c, 204, -, }, 100
+D315, net/smc/smc_cdc.c, 205, -,, 100
+D316, net/smc/smc_cdc.c, 206, -, static void smc_cdc_tx_dismisser(struct smc_wr_tx_pend_priv *tx_pend), 100
+D317, net/smc/smc_cdc.c, 207, -, {, 100
+D318, net/smc/smc_cdc.c, 208, -, 	struct smc_cdc_tx_pend *cdc_pend =, 100
+D319, net/smc/smc_cdc.c, 209, -, 		(struct smc_cdc_tx_pend *)tx_pend;, 100
+D320, net/smc/smc_cdc.c, 210, -,, 100
+D321, net/smc/smc_cdc.c, 211, -, 	cdc_pend->conn = NULL;, 100
+D322, net/smc/smc_cdc.c, 212, -, }, 100
+D323, net/smc/smc_cdc.c, 213, -,, 100
+D324, net/smc/smc_cdc.c, 214, -, void smc_cdc_tx_dismiss_slots(struct smc_connection *conn), 100
+D325, net/smc/smc_cdc.c, 215, -, {, 100
+D326, net/smc/smc_cdc.c, 216, -, 	struct smc_link *link = conn->lnk;, 100
+D327, net/smc/smc_cdc.c, 217, -,, 100
+D328, net/smc/smc_cdc.c, 218, -, 	smc_wr_tx_dismiss_slots(link, SMC_CDC_MSG_TYPE,, 100
+D329, net/smc/smc_cdc.c, 219, -, 				smc_cdc_tx_filter, smc_cdc_tx_dismisser,, 100
+D330, net/smc/smc_cdc.c, 220, -, 				(unsigned long)conn);, 100
+A799, net/smc/smc_cdc.c, 216, +, 	wait_event(conn->cdc_pend_tx_wq, !atomic_read(&conn->cdc_pend_tx_wr));, 100
+D331, net/smc/smc_cdc.h, 294, -, void smc_cdc_tx_dismiss_slots(struct smc_connection *conn);, 100
+A800, net/smc/smc_cdc.h, 294, +, void smc_cdc_wait_pend_tx_wr(struct smc_connection *conn);, 100
+D333, net/smc/smc_core.c, 1130, -, 		smc_cdc_tx_dismiss_slots(conn);, 100
+A802, net/smc/smc_core.c, 1130, +, 		smc_cdc_wait_pend_tx_wr(conn);, 100
+D335, net/smc/smc_core.c, 1339, -, 		smc_cdc_tx_dismiss_slots(conn);, 100
+A804, net/smc/smc_core.c, 1339, +, 		smc_cdc_wait_pend_tx_wr(conn);, 100
+D360, net/smc/smc_wr.c, 422, -, void smc_wr_tx_dismiss_slots(struct smc_link *link, u8 wr_tx_hdr_type,, 100
+D361, net/smc/smc_wr.c, 423, -, 			     smc_wr_tx_filter filter,, 100
+D362, net/smc/smc_wr.c, 424, -, 			     smc_wr_tx_dismisser dismisser,, 100
+D363, net/smc/smc_wr.c, 425, -, 			     unsigned long data), 100
+D364, net/smc/smc_wr.c, 426, -, {, 100
+D365, net/smc/smc_wr.c, 427, -, 	struct smc_wr_tx_pend_priv *tx_pend;, 100
+D366, net/smc/smc_wr.c, 428, -, 	struct smc_wr_rx_hdr *wr_tx;, 100
+D367, net/smc/smc_wr.c, 429, -, 	int i;, 100
+D368, net/smc/smc_wr.c, 430, -,, 100
+D369, net/smc/smc_wr.c, 431, -, 	for_each_set_bit(i, link->wr_tx_mask, link->wr_tx_cnt) {, 100
+D370, net/smc/smc_wr.c, 432, -, 		wr_tx = (struct smc_wr_rx_hdr *)&link->wr_tx_bufs[i];, 100
+D371, net/smc/smc_wr.c, 433, -, 		if (wr_tx->type != wr_tx_hdr_type), 100
+D372, net/smc/smc_wr.c, 434, -, 			continue;, 100
+D373, net/smc/smc_wr.c, 435, -, 		tx_pend = &link->wr_tx_pends[i].priv;, 100
+D374, net/smc/smc_wr.c, 436, -, 		if (filter(tx_pend, data)), 100
+D375, net/smc/smc_wr.c, 437, -, 			dismisser(tx_pend);, 100
+D376, net/smc/smc_wr.c, 438, -, 	}, 100
+D377, net/smc/smc_wr.c, 439, -, }, 100
+D378, net/smc/smc_wr.c, 440, -,, 100
+D379, net/smc/smc_wr.c, 676, -, 	if (smc_wr_tx_wait_no_pending_sends(lnk)), 100
+D380, net/smc/smc_wr.c, 677, -, 		memset(lnk->wr_tx_mask, 0,, 100
+D381, net/smc/smc_wr.c, 678, -, 		       BITS_TO_LONGS(SMC_WR_BUF_CNT) *, 100
+D382, net/smc/smc_wr.c, 679, -, 						sizeof(*lnk->wr_tx_mask));, 100
+A840, net/smc/smc_wr.c, 646, +, 	smc_wr_tx_wait_no_pending_sends(lnk);, 100
+
+Patch 101:
+D332, net/smc/smc_core.c, 650, -, 		if (smc_link_usable(lnk)), 101
+A801, net/smc/smc_core.c, 650, +, 		if (smc_link_sendable(lnk)), 101
+A822, net/smc/smc_core.h, 418, +, static inline bool smc_link_sendable(struct smc_link *lnk), 101
+A823, net/smc/smc_core.h, 419, +, {, 101
+A824, net/smc/smc_core.h, 420, +, 	return smc_link_usable(lnk) &&, 101
+A825, net/smc/smc_core.h, 421, +, 		lnk->qp_attr.cur_qp_state == IB_QPS_RTS;, 101
+A826, net/smc/smc_core.h, 422, +, }, 101
+A827, net/smc/smc_core.h, 423, +,, 101
+D340, net/smc/smc_llc.c, 1633, -, 		if (!smc_link_usable(&lgr->lnk[i])), 101
+A831, net/smc/smc_llc.c, 1633, +, 		if (!smc_link_sendable(&lgr->lnk[i])), 101
+D356, net/smc/smc_wr.c, 191, -, 	if (!smc_link_usable(link)), 101
+A834, net/smc/smc_wr.c, 178, +, 	if (!smc_link_sendable(link)), 101
+D357, net/smc/smc_wr.c, 234, -, 			!smc_link_usable(link) ||, 101
+A835, net/smc/smc_wr.c, 221, +, 			!smc_link_sendable(link) ||, 101
+D384, net/smc/smc_wr.h, 65, -, 	if (!smc_link_usable(link)), 101
+A841, net/smc/smc_wr.h, 64, +, 	if (!smc_link_sendable(link)), 101
+
+Patch 102:
+D334, net/smc/smc_core.c, 1207, -, 	smc_ib_modify_qp_reset(lnk);, 102
+A803, net/smc/smc_core.c, 1207, +, 	smc_ib_modify_qp_error(lnk);, 102
+D337, net/smc/smc_core.c, 1589, -, 	smc_ib_modify_qp_reset(lnk);, 102
+D338, net/smc/smc_ib.c, 112, -, int smc_ib_modify_qp_reset(struct smc_link *lnk), 102
+A828, net/smc/smc_ib.c, 112, +, int smc_ib_modify_qp_error(struct smc_link *lnk), 102
+D339, net/smc/smc_ib.c, 117, -, 	qp_attr.qp_state = IB_QPS_RESET;, 102
+A829, net/smc/smc_ib.c, 117, +, 	qp_attr.qp_state = IB_QPS_ERR;, 102
+A830, net/smc/smc_ib.h, 93, +, int smc_ib_modify_qp_error(struct smc_link *lnk);, 102
+
+Patch 103: Sec
+A805, net/smc/smc_core.c, 1462, +,  *, 103
+A806, net/smc/smc_core.c, 1463, +,  * We must wait here for QPs been destroyed before we destroy the CQs,, 103
+A807, net/smc/smc_core.c, 1464, +,  * or we won't received any CQEs and cdc_pend_tx_wr cannot reach 0 thus, 103
+A808, net/smc/smc_core.c, 1465, +,  * smc_sock cannot be released., 103
+A809, net/smc/smc_core.c, 1471, +, 	LIST_HEAD(lgr_linkdown_list);, 103
+D336, net/smc/smc_core.c, 1478, -, 					smcr_link_down_cond_sched(&lgr->lnk[i]);, 103
+A810, net/smc/smc_core.c, 1483, +, 					list_move_tail(&lgr->list, &lgr_linkdown_list);, 103
+A811, net/smc/smc_core.c, 1495, +, 	list_for_each_entry_safe(lgr, lg, &lgr_linkdown_list, list) {, 103
+A812, net/smc/smc_core.c, 1496, +, 		for (i = 0; i < SMC_LINKS_PER_LGR_MAX; i++) {, 103
+A813, net/smc/smc_core.c, 1497, +, 			if (lgr->lnk[i].smcibdev == smcibdev) {, 103
+A814, net/smc/smc_core.c, 1498, +, 				mutex_lock(&lgr->llc_conf_mutex);, 103
+A815, net/smc/smc_core.c, 1499, +, 				smcr_link_down_cond(&lgr->lnk[i]);, 103
+A816, net/smc/smc_core.c, 1500, +, 				mutex_unlock(&lgr->llc_conf_mutex);, 103
+A817, net/smc/smc_core.c, 1501, +, 			}, 103
+A818, net/smc/smc_core.c, 1502, +, 		}, 103
+A819, net/smc/smc_core.c, 1503, +, 	}, 103
+A820, net/smc/smc_core.c, 1504, +,, 103
+
+Patch 104:
+A821, net/smc/smc_core.c, 1841, +, 	init_waitqueue_head(&conn->cdc_pend_tx_wq);, 104
+
+Patch 105:
+D341, net/smc/smc_wr.c, 65, -, int smc_wr_tx_wait_no_pending_sends(struct smc_link *link), 105
+A832, net/smc/smc_wr.c, 65, +, void smc_wr_tx_wait_no_pending_sends(struct smc_link *link), 105
+D342, net/smc/smc_wr.c, 67, -, 	if (wait_event_timeout(link->wr_tx_wait, !smc_wr_is_tx_pend(link),, 105
+D343, net/smc/smc_wr.c, 68, -, 			       SMC_WR_TX_WAIT_PENDING_TIME)), 105
+D344, net/smc/smc_wr.c, 69, -, 		return 0;, 105
+D345, net/smc/smc_wr.c, 70, -, 	else /* timeout */, 105
+D346, net/smc/smc_wr.c, 71, -, 		return -EPIPE;, 105
+A833, net/smc/smc_wr.c, 67, +, 	wait_event(link->wr_tx_wait, !smc_wr_is_tx_pend(link));, 105
+D383, net/smc/smc_wr.h, 25, -, #define SMC_WR_TX_WAIT_PENDING_TIME	(5 * HZ), 105
+D385, net/smc/smc_wr.h, 133, -, int smc_wr_tx_wait_no_pending_sends(struct smc_link *link);, 105
+A842, net/smc/smc_wr.h, 132, +, void smc_wr_tx_wait_no_pending_sends(struct smc_link *link);, 105
+
+Patch 106:
+D347, net/smc/smc_wr.c, 90, -, 	int i;, 106
+D348, net/smc/smc_wr.c, 131, -, 		for_each_set_bit(i, link->wr_tx_mask, link->wr_tx_cnt) {, 106
+D349, net/smc/smc_wr.c, 132, -, 			/* clear full struct smc_wr_tx_pend including .priv */, 106
+D350, net/smc/smc_wr.c, 133, -, 			memset(&link->wr_tx_pends[i], 0,, 106
+D351, net/smc/smc_wr.c, 134, -, 			       sizeof(link->wr_tx_pends[i]));, 106
+D352, net/smc/smc_wr.c, 135, -, 			memset(&link->wr_tx_bufs[i], 0,, 106
+D353, net/smc/smc_wr.c, 136, -, 			       sizeof(link->wr_tx_bufs[i]));, 106
+D354, net/smc/smc_wr.c, 137, -, 			clear_bit(i, link->wr_tx_mask);, 106
+D355, net/smc/smc_wr.c, 138, -, 		}, 106
+
+Patch 107:
+A836, net/smc/smc_wr.c, 348, +, 	u32 pnd_idx;, 107
+D358, net/smc/smc_wr.c, 365, -, 	init_completion(&link->wr_tx_compl[pend->idx]);, 107
+A837, net/smc/smc_wr.c, 353, +, 	pnd_idx = pend->idx;, 107
+A838, net/smc/smc_wr.c, 354, +, 	init_completion(&link->wr_tx_compl[pnd_idx]);, 107
+D359, net/smc/smc_wr.c, 372, -, 					&link->wr_tx_compl[pend->idx], timeout);, 107
+A839, net/smc/smc_wr.c, 361, +, 					&link->wr_tx_compl[pnd_idx], timeout);, 107
+
+Patch 108:
+A843, net/xdp/xsk_buff_pool.c, 86, +, 		INIT_LIST_HEAD(&xskb->free_list_node);, 108
+
+Patch 109:
+D386, security/selinux/hooks.c, 5788, -, 	u8 proto;, 109
+A844, security/selinux/hooks.c, 5788, +, 	u8 proto = 0;, 109
+
+Patch 110: Sec
+D387, tools/perf/builtin-script.c, 2476, -, 	if (scripting_ops && scripting_ops->process_switch), 110
+A845, tools/perf/builtin-script.c, 2476, +, 	if (scripting_ops && scripting_ops->process_switch && !filter_cpu(sample)), 110
+
+Patch 111: Sec
+D388, tools/perf/ui/tui/setup.c, 173, -, 	SLsmg_refresh();, 111
+D389, tools/perf/ui/tui/setup.c, 174, -, 	SLsmg_reset_smg();, 111
+A846, tools/perf/ui/tui/setup.c, 173, +, 	if (!pthread_mutex_trylock(&ui__lock)) {, 111
+A847, tools/perf/ui/tui/setup.c, 174, +, 		SLsmg_refresh();, 111
+A848, tools/perf/ui/tui/setup.c, 175, +, 		SLsmg_reset_smg();, 111
+A849, tools/perf/ui/tui/setup.c, 176, +, 		pthread_mutex_unlock(&ui__lock);, 111
+A850, tools/perf/ui/tui/setup.c, 177, +, 	}, 111
+D390, tools/perf/ui/tui/setup.c, 176, -,, 111
+
+Patch 112: Sec
+D391, tools/perf/util/expr.c, 69, -, 	return hashmap__new(key_hash, key_equal, NULL);, 112
+A851, tools/perf/util/expr.c, 69, +, 	struct hashmap *hash;, 112
+A852, tools/perf/util/expr.c, 70, +,, 112
+A853, tools/perf/util/expr.c, 71, +, 	hash = hashmap__new(key_hash, key_equal, NULL);, 112
+A854, tools/perf/util/expr.c, 72, +, 	if (IS_ERR(hash)), 112
+A855, tools/perf/util/expr.c, 73, +, 		return NULL;, 112
+A856, tools/perf/util/expr.c, 74, +, 	return hash;, 112
+
+Patch 113: Sec
+A857, tools/perf/util/intel-pt.c, 3628, +, 	p += 1;, 113
+
+Patch 114: Sec
+A858, tools/perf/util/pmu.c, 1662, +, static bool pmu_alias_is_duplicate(struct sevent *alias_a,, 114
+A859, tools/perf/util/pmu.c, 1663, +, 				   struct sevent *alias_b), 114
+A860, tools/perf/util/pmu.c, 1664, +, {, 114
+A861, tools/perf/util/pmu.c, 1665, +, 	/* Different names -> never duplicates */, 114
+A862, tools/perf/util/pmu.c, 1666, +, 	if (strcmp(alias_a->name, alias_b->name)), 114
+A863, tools/perf/util/pmu.c, 1667, +, 		return false;, 114
+A864, tools/perf/util/pmu.c, 1668, +,, 114
+A865, tools/perf/util/pmu.c, 1669, +, 	/* Don't remove duplicates for hybrid PMUs */, 114
+A866, tools/perf/util/pmu.c, 1670, +, 	if (perf_pmu__is_hybrid(alias_a->pmu) &&, 114
+A867, tools/perf/util/pmu.c, 1671, +, 	    perf_pmu__is_hybrid(alias_b->pmu)), 114
+A868, tools/perf/util/pmu.c, 1672, +, 		return false;, 114
+A869, tools/perf/util/pmu.c, 1673, +,, 114
+A870, tools/perf/util/pmu.c, 1674, +, 	return true;, 114
+A871, tools/perf/util/pmu.c, 1675, +, }, 114
+A872, tools/perf/util/pmu.c, 1676, +,, 114
+D392, tools/perf/util/pmu.c, 1747, -, 		if (j > 0 && !strcmp(aliases[j].name, aliases[j - 1].name)) {, 114
+D393, tools/perf/util/pmu.c, 1748, -, 			if (!aliases[j].pmu || !aliases[j - 1].pmu ||, 114
+D394, tools/perf/util/pmu.c, 1749, -, 			    !strcmp(aliases[j].pmu, aliases[j - 1].pmu)) {, 114
+D395, tools/perf/util/pmu.c, 1750, -, 				continue;, 114
+D396, tools/perf/util/pmu.c, 1751, -, 			}, 114
+D397, tools/perf/util/pmu.c, 1752, -, 		}, 114
+A873, tools/perf/util/pmu.c, 1762, +, 		if (j > 0 && pmu_alias_is_duplicate(&aliases[j], &aliases[j - 1])), 114
+A874, tools/perf/util/pmu.c, 1763, +, 			continue;, 114
+

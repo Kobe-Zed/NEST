@@ -1,0 +1,65 @@
+From ac3cef223a4c61d6bee34527b6d4c8c6432494a7 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 14 Dec 2021 15:45:01 +0000
+Subject: [PATCH] Prepare for 1.1.1m release
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+---
+ CHANGES                    | 2 +-
+ NEWS                       | 2 +-
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index 21f63950d1f8a..9d58cb0c58d94 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,7 +7,7 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
+- Changes between 1.1.1l and 1.1.1m [xx XXX xxxx]
++ Changes between 1.1.1l and 1.1.1m [14 Dec 2021]
+ 
+   *) Avoid loading of a dynamic engine twice.
+ 
+diff --git a/NEWS b/NEWS
+index ecbe5c2b2114e..0769464fefa2e 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,7 +5,7 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
+-  Major changes between OpenSSL 1.1.1l and OpenSSL 1.1.1m [under development]
++  Major changes between OpenSSL 1.1.1l and OpenSSL 1.1.1m [14 Dec 2021]
+ 
+       o None
+ 
+diff --git a/README b/README
+index 0ac818f779c7e..50345c3c28eb6 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1m-dev
++ OpenSSL 1.1.1m 14 Dec 2021
+ 
+  Copyright (c) 1998-2021 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 2a5fb9f46f2d9..261d7cb326cbc 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x101010d0L
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1m-dev  xx XXX xxxx"
++# define OPENSSL_VERSION_NUMBER  0x101010dfL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1m  14 Dec 2021"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

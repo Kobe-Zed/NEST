@@ -1,0 +1,103 @@
+From cf165077ee2e9aef7a5b4797c04f18439b95a26c Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Tue, 23 Aug 2011 09:01:13 +0000
+Subject: [PATCH] Get rid of " <br/>" hacks.
+
+---
+ docs/xml/nginx/changes.xml | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/docs/xml/nginx/changes.xml b/docs/xml/nginx/changes.xml
+index 3fde38300a..c375edec62 100644
+--- a/docs/xml/nginx/changes.xml
++++ b/docs/xml/nginx/changes.xml
+@@ -186,7 +186,7 @@ loading time decrease of configuration with large number of HTTPS sites.
+ 
+ <change type="feature">
+ <para lang="ru">
+-ÔÅÐÅÒØ nginx ÐÏÄÄÅÒÖÉ×ÁÅÔ ÛÉÆÒÙ Ó ÏÂÍÅÎÏÍ ECDHE-ËÌÀÞÁÍÉ. <br/>
++ÔÅÐÅÒØ nginx ÐÏÄÄÅÒÖÉ×ÁÅÔ ÛÉÆÒÙ Ó ÏÂÍÅÎÏÍ ECDHE-ËÌÀÞÁÍÉ.<br/>
+ óÐÁÓÉÂÏ Adrian Kotelba.
+ </para>
+ <para lang="en">
+@@ -381,7 +381,7 @@ is given by prefixes "~" or "~*".
+ óÐÁÓÉÂÏ äÅÎÉÓÕ ìÁÔÙÐÏ×Õ.
+ </para>
+ <para lang="en">
+-now shared zones and caches use POSIX semaphores on Linux. <br/>
++now shared zones and caches use POSIX semaphores on Linux.<br/>
+ Thanks to Denis F. Latypoff.
+ </para>
+ </change>
+@@ -495,7 +495,7 @@ now shared zones and caches use POSIX semaphores.
+ óÐÁÓÉÂÏ Adam Bocim.
+ </para>
+ <para lang="en">
+-in the "rotate" parameter of the "image_filter" directive. <br/>
++in the "rotate" parameter of the "image_filter" directive.<br/>
+ Thanks to Adam Bocim.
+ </para>
+ </change>
+@@ -735,7 +735,7 @@ Thanks to Michael Lustfield.
+ óÐÁÓÉÂÏ áÎÄÒÅÀ îÉÇÍÁÔÕÌÉÎÕ.
+ </para>
+ <para lang="en">
+-now nginx uses a default listen backlog value -1 on Linux. <br/>
++now nginx uses a default listen backlog value -1 on Linux.<br/>
+ Thanks to Andrei Nigmatulin.
+ </para>
+ </change>
+@@ -1263,7 +1263,7 @@ Thanks to Yuriy Taraday and Frank Enderle.
+ <change type="bugfix">
+ <para lang="ru">
+ ÄÉÒÅËÔÉ×Á rewrite ÎÅ ÜËÒÁÎÉÒÏ×ÁÌÁ ÓÉÍ×ÏÌ ";" ÐÒÉ ËÏÐÉÒÏ×ÁÎÉÉ ÉÚ URI
+-× ÁÒÇÕÍÅÎÔÙ. <br/>
++× ÁÒÇÕÍÅÎÔÙ.<br/>
+ óÐÁÓÉÂÏ Daisuke Murase.
+ </para>
+ <para lang="en">
+@@ -1379,7 +1379,7 @@ Thanks to Laurence Rowe.
+ <para lang="ru">
+ ÏÔ×ÅÔ SSI ÍÏÄÕÌÑ ÍÏÇ ÐÅÒÅÄÁ×ÁÔØÓÑ ÎÅ ÐÏÌÎÏÓÔØÀ ÐÏÓÌÅ ËÏÍÁÎÄÙ include
+ Ó ÐÁÒÁÍÅÔÒÏÍ wait="yes";
+-ÏÛÉÂËÁ ÐÏÑ×ÉÌÁÓØ × 0.7.25. <br/>
++ÏÛÉÂËÁ ÐÏÑ×ÉÌÁÓØ × 0.7.25.<br/>
+ óÐÁÓÉÂÏ íÁËÓÉÍÕ äÕÎÉÎÕ.
+ </para>
+ <para lang="en">
+@@ -2104,7 +2104,7 @@ the bug had appeared in 0.8.11.
+ 
+ <change type="security">
+ <para lang="ru">
+-ÔÅÐÅÒØ nginx/Windows ÉÇÎÏÒÉÒÕÅÔ ÐÒÏÂÅÌÙ × ËÏÎÃÅ URI. <br/>
++ÔÅÐÅÒØ nginx/Windows ÉÇÎÏÒÉÒÕÅÔ ÐÒÏÂÅÌÙ × ËÏÎÃÅ URI.<br/>
+ óÐÁÓÉÂÏ Dan Crowley, Core Security Technologies.
+ </para>
+ <para lang="en">
+@@ -2115,7 +2115,7 @@ Thanks to Dan Crowley, Core Security Technologies.
+ 
+ <change type="security">
+ <para lang="ru">
+-ÔÅÐÅÒØ nginx/Windows ÉÇÎÏÒÉÒÕÅÔ ËÏÒÏÔËÉÅ ÉÍÅÎÁ ÆÁÊÌÏ×. <br/>
++ÔÅÐÅÒØ nginx/Windows ÉÇÎÏÒÉÒÕÅÔ ËÏÒÏÔËÉÅ ÉÍÅÎÁ ÆÁÊÌÏ×.<br/>
+ óÐÁÓÉÂÏ Dan Crowley, Core Security Technologies.
+ </para>
+ <para lang="en">
+@@ -2199,7 +2199,7 @@ Thanks to Maxim Dounin.
+ óÐÁÓÉÂÏ íÁËÓÉÍÕ äÕÎÉÎÕ.
+ </para>
+ <para lang="en">
+-regular expression named captures worked for two names only. <br/>
++regular expression named captures worked for two names only.<br/>
+ Thanks to Maxim Dounin.
+ </para>
+ </change>
+@@ -2236,7 +2236,7 @@ Thanks to Julian Reich.
+ </para>
+ <para lang="en">
+ if the "expires modified" set date in the past, then a negative number
+-was set in the "Cache-Control" response header line. <br/>
++was set in the "Cache-Control" response header line.<br/>
+ Thanks to Alex Kapranoff.
+ </para>
+ </change>

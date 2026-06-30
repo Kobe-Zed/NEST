@@ -1,0 +1,83 @@
+From e21519280b3c3e0b264632fd72ce503a9d9ced73 Mon Sep 17 00:00:00 2001
+From: aSoujyuTanaka <soujyu.tanaka@access-company.com>
+Date: Sun, 12 Apr 2020 04:10:57 +0900
+Subject: [PATCH] Enable WinCE build without deceiving _MSC_VER.
+
+Reviewed-by: Mark J. Cox <mark@awe.com>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/11526)
+
+(cherry picked from commit c35b8535768e22cd3b7743f4887a72e53a621a5f)
+---
+ crypto/o_str.c          | 2 +-
+ crypto/o_time.c         | 2 +-
+ crypto/rand/randfile.c  | 2 +-
+ e_os.h                  | 2 +-
+ include/openssl/e_os2.h | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/crypto/o_str.c b/crypto/o_str.c
+index 9ad7a89dcadfe..2d321045bd78f 100644
+--- a/crypto/o_str.c
++++ b/crypto/o_str.c
+@@ -220,7 +220,7 @@ char *OPENSSL_buf2hexstr(const unsigned char *buffer, long len)
+ 
+ int openssl_strerror_r(int errnum, char *buf, size_t buflen)
+ {
+-#if defined(_MSC_VER) && _MSC_VER>=1400
++#if defined(_MSC_VER) && _MSC_VER>=1400 && !defined(_WIN32_WCE)
+     return !strerror_s(buf, buflen, errnum);
+ #elif defined(_GNU_SOURCE)
+     char *err;
+diff --git a/crypto/o_time.c b/crypto/o_time.c
+index 6d764f55e2e8b..d990556d1e281 100644
+--- a/crypto/o_time.c
++++ b/crypto/o_time.c
+@@ -41,7 +41,7 @@ struct tm *OPENSSL_gmtime(const time_t *timer, struct tm *result)
+     if (gmtime_r(timer, result) == NULL)
+         return NULL;
+     ts = result;
+-#elif defined (OPENSSL_SYS_WINDOWS) && defined(_MSC_VER) && _MSC_VER >= 1400
++#elif defined (OPENSSL_SYS_WINDOWS) && defined(_MSC_VER) && _MSC_VER >= 1400 && !defined(_WIN32_WCE)
+     if (gmtime_s(result, timer))
+         return NULL;
+     ts = result;
+diff --git a/crypto/rand/randfile.c b/crypto/rand/randfile.c
+index ba121eefbf09d..af6cd385c7c07 100644
+--- a/crypto/rand/randfile.c
++++ b/crypto/rand/randfile.c
+@@ -26,7 +26,7 @@
+ #ifndef OPENSSL_NO_POSIX_IO
+ # include <sys/stat.h>
+ # include <fcntl.h>
+-# ifdef _WIN32
++# if defined(_WIN32) && !defined(_WIN32_WCE)
+ #  include <windows.h>
+ #  include <io.h>
+ #  define stat    _stat
+diff --git a/e_os.h b/e_os.h
+index 34223a0bcdb60..9af7f3758d94d 100644
+--- a/e_os.h
++++ b/e_os.h
+@@ -308,7 +308,7 @@ extern FILE *_imp___iob;
+ # if defined(OPENSSL_SYS_WINDOWS)
+ #  define strcasecmp _stricmp
+ #  define strncasecmp _strnicmp
+-#  if (_MSC_VER >= 1310)
++#  if (_MSC_VER >= 1310) && !defined(_WIN32_WCE)
+ #   define open _open
+ #   define fdopen _fdopen
+ #   define close _close
+diff --git a/include/openssl/e_os2.h b/include/openssl/e_os2.h
+index 97a776cdacc76..c7e637c4a46ff 100644
+--- a/include/openssl/e_os2.h
++++ b/include/openssl/e_os2.h
+@@ -241,7 +241,7 @@ typedef UINT64 uint64_t;
+      defined(__osf__) || defined(__sgi) || defined(__hpux) || \
+      defined(OPENSSL_SYS_VMS) || defined (__OpenBSD__)
+ #  include <inttypes.h>
+-# elif defined(_MSC_VER) && _MSC_VER<=1500
++# elif defined(_MSC_VER) && _MSC_VER<1600
+ /*
+  * minimally required typdefs for systems not supporting inttypes.h or
+  * stdint.h: currently just older VC++

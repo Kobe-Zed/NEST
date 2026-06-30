@@ -1,0 +1,28 @@
+From 053aedf1536267b621cb8d7bceaafece4df03c41 Mon Sep 17 00:00:00 2001
+From: "Dr. Matthias St. Pierre" <Matthias.St.Pierre@ncp-e.com>
+Date: Mon, 7 Jan 2019 01:21:56 +0100
+Subject: [PATCH] doc/man1/x509.pod: fix typo
+
+This looks like a copy&paste error from req.pod to x509.pod.
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7995)
+
+(cherry picked from commit 67ee899cb51d3e3d7b5f00b878f8f82a097b93f0)
+---
+ doc/man1/x509.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man1/x509.pod b/doc/man1/x509.pod
+index 547da5da23683..0ab73841889aa 100644
+--- a/doc/man1/x509.pod
++++ b/doc/man1/x509.pod
+@@ -173,7 +173,7 @@ options. See the B<TEXT OPTIONS> section for more information.
+ 
+ =item B<-noout>
+ 
+-This option prevents output of the encoded version of the request.
++This option prevents output of the encoded version of the certificate.
+ 
+ =item B<-pubkey>
+ 

@@ -1,0 +1,30 @@
+From 7a3c4b374bf5e7aa990ac473acba7db1c941f876 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Tue, 2 Apr 2019 11:14:10 +0200
+Subject: [PATCH] crypto/rand/rand_win.c: include "e_os.h" to get the default
+ _WIN32_WINNT
+
+This helps decide if the BCrypt API should be used or not.
+
+Fixes #8635
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8638)
+
+(cherry picked from commit cc8926ec8fcecae89ceab91ef753de93e49568f9)
+---
+ crypto/rand/rand_win.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/crypto/rand/rand_win.c b/crypto/rand/rand_win.c
+index d2039eb226ec1..581a2f1216b8e 100644
+--- a/crypto/rand/rand_win.c
++++ b/crypto/rand/rand_win.c
+@@ -11,6 +11,7 @@
+ #include <openssl/rand.h>
+ #include "rand_lcl.h"
+ #include "internal/rand_int.h"
++#include "e_os.h"                /* For a default _WIN32_WINNT */
+ #if defined(OPENSSL_SYS_WINDOWS) || defined(OPENSSL_SYS_WIN32)
+ 
+ # ifndef OPENSSL_RAND_SEED_OS

@@ -1,0 +1,32 @@
+From 3dee23a6840add98798260e5faa76205e77120a5 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Tue, 26 Feb 2019 09:34:00 +0100
+Subject: [PATCH] .travis.yml: change -std=c89 to -ansi
+
+For C, -ansi is equivalent to -std=c90
+For C++, -ansi is equivalent to -std=c++98
+
+We also place -ansi in CPPFLAGS instead of the usual command line config,
+to avoid getting it when linking (clang complains)
+
+(cherry picked from commit 874f785988c17991051d36a0407a87b36c463a94)
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8359)
+---
+ .travis.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index 0124368fd9425..3184308fa4d69 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -28,7 +28,7 @@ compiler:
+ env:
+     - CONFIG_OPTS="" DESTDIR="_install"
+     - CONFIG_OPTS="no-asm -Werror --debug no-afalgeng no-shared enable-crypto-mdebug enable-rc5 enable-md2"
+-    - CONFIG_OPTS="no-asm no-makedepend --strict-warnings -std=c89 -D_DEFAULT_SOURCE" BUILDONLY="yes" CHECKDOCS="yes" GENERATE="yes"
++    - CONFIG_OPTS="no-asm no-makedepend --strict-warnings -D_DEFAULT_SOURCE" BUILDONLY="yes" CHECKDOCS="yes" GENERATE="yes" CPPFLAGS="-ansi"
+ 
+ matrix:
+     include:

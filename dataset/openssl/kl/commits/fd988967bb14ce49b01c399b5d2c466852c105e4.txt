@@ -1,0 +1,28 @@
+From fd988967bb14ce49b01c399b5d2c466852c105e4 Mon Sep 17 00:00:00 2001
+From: Nan Xiao <nan@chinadtrace.org>
+Date: Mon, 29 Mar 2021 12:24:08 +0800
+Subject: [PATCH] Fix BIO_new_ssl_connect() to not leak memory
+
+CLA: trivial
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/14719)
+
+(cherry picked from commit 7947a1eb13c221bbc034796bd394ba00b0e2387d)
+---
+ ssl/bio_ssl.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ssl/bio_ssl.c b/ssl/bio_ssl.c
+index 53129bfb88111..75c78b9a68579 100644
+--- a/ssl/bio_ssl.c
++++ b/ssl/bio_ssl.c
+@@ -451,6 +451,7 @@ BIO *BIO_new_ssl_connect(SSL_CTX *ctx)
+         goto err;
+     return ret;
+  err:
++    BIO_free(ssl);
+     BIO_free(con);
+ #endif
+     return NULL;

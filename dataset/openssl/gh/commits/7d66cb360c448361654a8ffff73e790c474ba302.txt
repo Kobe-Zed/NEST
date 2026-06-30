@@ -1,0 +1,37 @@
+From 7d66cb360c448361654a8ffff73e790c474ba302 Mon Sep 17 00:00:00 2001
+From: Arne Schwabe <arne@rfc2549.org>
+Date: Thu, 23 Apr 2020 12:42:51 +0200
+Subject: [PATCH] Fix type cast in SSL_CTX_set1_groups macro
+
+The macro casts the glist parameter to char*
+instead of (int *) like the documentation of the function suggest.
+
+Also the function tls1_set_groups that is called from SSL_CTX_ctrl
+takes an int * argument. This looks like a copy&paste error from
+SSL_CTX_set1_groups_list function.
+
+CLA: trivial
+Signed-off-by: Arne Schwabe <arne@rfc2549.org>
+
+Reviewed-by: Ben Kaduk <kaduk@mit.edu>
+Reviewed-by: Tomas Mraz <tmraz@fedoraproject.org>
+(Merged from https://github.com/openssl/openssl/pull/11614)
+
+(cherry picked from commit 7ffce852372799b6cd856b711db21332f0048314)
+---
+ include/openssl/ssl.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/openssl/ssl.h b/include/openssl/ssl.h
+index 6724ccf2d2521..b2cd11f80c00f 100644
+--- a/include/openssl/ssl.h
++++ b/include/openssl/ssl.h
+@@ -1393,7 +1393,7 @@ DECLARE_PEM_rw(SSL_SESSION, SSL_SESSION)
+ # define SSL_get1_groups(s, glist) \
+         SSL_ctrl(s,SSL_CTRL_GET_GROUPS,0,(int*)(glist))
+ # define SSL_CTX_set1_groups(ctx, glist, glistlen) \
+-        SSL_CTX_ctrl(ctx,SSL_CTRL_SET_GROUPS,glistlen,(char *)(glist))
++        SSL_CTX_ctrl(ctx,SSL_CTRL_SET_GROUPS,glistlen,(int *)(glist))
+ # define SSL_CTX_set1_groups_list(ctx, s) \
+         SSL_CTX_ctrl(ctx,SSL_CTRL_SET_GROUPS_LIST,0,(char *)(s))
+ # define SSL_set1_groups(s, glist, glistlen) \

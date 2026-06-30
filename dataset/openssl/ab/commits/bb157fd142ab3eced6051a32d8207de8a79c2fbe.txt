@@ -1,0 +1,31 @@
+From bb157fd142ab3eced6051a32d8207de8a79c2fbe Mon Sep 17 00:00:00 2001
+From: Christian Heimes <christian@python.org>
+Date: Mon, 17 Dec 2018 22:56:17 +0100
+Subject: [PATCH] Fix function names in ct(7) documentation
+
+The correct function name is SSL_CTX_enable_ct, not SSL_CTX_ct_enable.
+
+Signed-off-by: Christian Heimes <christian@python.org>
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7916)
+
+(cherry picked from commit 6f8b858d054c4eb1112531e39da9ceb5fa37e5f1)
+---
+ doc/man7/ct.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man7/ct.pod b/doc/man7/ct.pod
+index b65cbd63f11d8..9f82c0ba44bec 100644
+--- a/doc/man7/ct.pod
++++ b/doc/man7/ct.pod
+@@ -15,7 +15,7 @@ clients, as defined in RFC 6962. This verification can provide some confidence
+ that a certificate has been publicly logged in a set of CT logs.
+ 
+ By default, these checks are disabled. They can be enabled using
+-SSL_CTX_ct_enable() or SSL_ct_enable().
++L<SSL_CTX_enable_ct(3)> or L<SSL_enable_ct(3)>.
+ 
+ This library can also be used to parse and examine CT data structures, such as
+ Signed Certificate Timestamps (SCTs), or to read a list of CT logs. There are

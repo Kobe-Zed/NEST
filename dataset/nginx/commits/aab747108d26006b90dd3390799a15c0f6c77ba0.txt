@@ -1,0 +1,41 @@
+From aab747108d26006b90dd3390799a15c0f6c77ba0 Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Thu, 8 Sep 2011 13:26:06 +0000
+Subject: [PATCH] Basic inter-document and external linking support.
+
+---
+ docs/dtd/module.dtd    | 1 +
+ docs/xsls/content.xsls | 7 +++++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/docs/dtd/module.dtd b/docs/dtd/module.dtd
+index 0b21673ef7..d280b90a35 100644
+--- a/docs/dtd/module.dtd
++++ b/docs/dtd/module.dtd
+@@ -55,6 +55,7 @@
+ <!ATTLIST   link
+             doc         CDATA #IMPLIED
+             id          CDATA #IMPLIED
++            url         CDATA #IMPLIED
+ >
+ 
+ <!ELEMENT   list        (listitem+ | (tag-name | tag-desc)+) >
+diff --git a/docs/xsls/content.xsls b/docs/xsls/content.xsls
+index 9d4bd02e3d..c6fe14e9fc 100644
+--- a/docs/xsls/content.xsls
++++ b/docs/xsls/content.xsls
+@@ -39,7 +39,14 @@ X:stylesheet {
+         X:text{ (} !{@code} X:text{)}
+     }
+ 
++    X:template = "link[@url]" { <a href="{@url}"> !!; </a> }
+     X:template = "link[@id and not(@doc)]" { <a href="#{@id}"> !!; </a> }
++    X:template = "link[@doc and not(@id)]" {
++        <a href="{substring-before(@doc, '.xml')}.html"> !!; </a>
++    }
++    X:template = "link[@id and @doc]" {
++        <a href="{substring-before(@doc, '.xml')}.html#{@id}"> !!; </a>
++    }
+     X:template = "link" { <u> !!; </u> }
+ 
+     X:template = "list[@type='bullet']" { <ul> !!; </ul> }

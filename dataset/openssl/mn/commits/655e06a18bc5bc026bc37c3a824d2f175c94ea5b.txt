@@ -1,0 +1,27 @@
+From 655e06a18bc5bc026bc37c3a824d2f175c94ea5b Mon Sep 17 00:00:00 2001
+From: Todd Short <todd.short@me.com>
+Date: Wed, 9 Mar 2022 17:05:45 -0500
+Subject: [PATCH] DOC: TLS compression is disabled by default
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/17854)
+
+(cherry picked from commit 2cb52118ddd1d82d7b6028372238eaa2467bbd48)
+---
+ doc/man3/SSL_CONF_cmd.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/SSL_CONF_cmd.pod b/doc/man3/SSL_CONF_cmd.pod
+index 900c4f3a56480..76fe1e16c7e3e 100644
+--- a/doc/man3/SSL_CONF_cmd.pod
++++ b/doc/man3/SSL_CONF_cmd.pod
+@@ -434,7 +434,7 @@ B<SessionTicket>: session ticket support, enabled by default. Inverse of
+ B<SSL_OP_NO_TICKET>: that is B<-SessionTicket> is the same as setting
+ B<SSL_OP_NO_TICKET>.
+ 
+-B<Compression>: SSL/TLS compression support, enabled by default. Inverse
++B<Compression>: SSL/TLS compression support, disabled by default. Inverse
+ of B<SSL_OP_NO_COMPRESSION>.
+ 
+ B<EmptyFragments>: use empty fragments as a countermeasure against a

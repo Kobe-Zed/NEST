@@ -1,0 +1,29 @@
+From 00e5603de13e4f436a0f07abed28b7ea8e3a236e Mon Sep 17 00:00:00 2001
+From: Pauli <pauli@openssl.org>
+Date: Wed, 16 Mar 2022 14:13:25 +1100
+Subject: [PATCH] Fix Coverity 1498612: integer overflow
+
+The assert added cannot ever fail because (current & 0xFFFF) != 0 from the
+while loop and the trailing zero bit count therefore cannot be as large as 32.
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Reviewed-by: Dmitry Belyavskiy <beldmit@gmail.com>
+(Merged from https://github.com/openssl/openssl/pull/17892)
+
+(cherry picked from commit 81487b65b9eb8148471e729b8c1959521d62c69e)
+---
+ crypto/ec/curve448/curve448.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/crypto/ec/curve448/curve448.c b/crypto/ec/curve448/curve448.c
+index 12d97f06795b5..3aff9802092c7 100644
+--- a/crypto/ec/curve448/curve448.c
++++ b/crypto/ec/curve448/curve448.c
+@@ -577,6 +577,7 @@ static int recode_wnaf(struct smvt_control *control,
+             int32_t delta = odd & mask;
+ 
+             assert(position >= 0);
++            assert(pos < 32);       /* can't fail since current & 0xFFFF != 0 */
+             if (odd & (1 << (table_bits + 1)))
+                 delta -= (1 << (table_bits + 1));
+             current -= delta * (1 << pos);

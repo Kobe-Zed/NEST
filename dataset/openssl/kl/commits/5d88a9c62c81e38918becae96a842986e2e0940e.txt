@@ -1,0 +1,74 @@
+From 5d88a9c62c81e38918becae96a842986e2e0940e Mon Sep 17 00:00:00 2001
+From: Benjamin Kaduk <bkaduk@akamai.com>
+Date: Mon, 29 Mar 2021 23:08:10 -0700
+Subject: [PATCH] make update
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/15255)
+---
+ crypto/err/openssl.txt   | 2 ++
+ include/openssl/sslerr.h | 2 ++
+ ssl/ssl_err.c            | 3 +++
+ 3 files changed, 7 insertions(+)
+
+diff --git a/crypto/err/openssl.txt b/crypto/err/openssl.txt
+index e0e60ffa38bce..017a9a6652767 100644
+--- a/crypto/err/openssl.txt
++++ b/crypto/err/openssl.txt
+@@ -1160,6 +1160,7 @@ SSL_F_FINAL_EC_PT_FORMATS:485:final_ec_pt_formats
+ SSL_F_FINAL_EMS:486:final_ems
+ SSL_F_FINAL_KEY_SHARE:503:final_key_share
+ SSL_F_FINAL_MAXFRAGMENTLEN:557:final_maxfragmentlen
++SSL_F_FINAL_PSK:639:final_psk
+ SSL_F_FINAL_RENEGOTIATE:483:final_renegotiate
+ SSL_F_FINAL_SERVER_NAME:558:final_server_name
+ SSL_F_FINAL_SIG_ALGS:497:final_sig_algs
+@@ -2741,6 +2742,7 @@ SSL_R_MISSING_DSA_SIGNING_CERT:165:missing dsa signing cert
+ SSL_R_MISSING_ECDSA_SIGNING_CERT:381:missing ecdsa signing cert
+ SSL_R_MISSING_FATAL:256:missing fatal
+ SSL_R_MISSING_PARAMETERS:290:missing parameters
++SSL_R_MISSING_PSK_KEX_MODES_EXTENSION:310:missing psk kex modes extension
+ SSL_R_MISSING_RSA_CERTIFICATE:168:missing rsa certificate
+ SSL_R_MISSING_RSA_ENCRYPTING_CERT:169:missing rsa encrypting cert
+ SSL_R_MISSING_RSA_SIGNING_CERT:170:missing rsa signing cert
+diff --git a/include/openssl/sslerr.h b/include/openssl/sslerr.h
+index 9060fd1b75a73..701d61c6e9cb5 100644
+--- a/include/openssl/sslerr.h
++++ b/include/openssl/sslerr.h
+@@ -70,6 +70,7 @@ int ERR_load_SSL_strings(void);
+ # define SSL_F_FINAL_EMS                                  486
+ # define SSL_F_FINAL_KEY_SHARE                            503
+ # define SSL_F_FINAL_MAXFRAGMENTLEN                       557
++# define SSL_F_FINAL_PSK                                  639
+ # define SSL_F_FINAL_RENEGOTIATE                          483
+ # define SSL_F_FINAL_SERVER_NAME                          558
+ # define SSL_F_FINAL_SIG_ALGS                             497
+@@ -592,6 +593,7 @@ int ERR_load_SSL_strings(void);
+ # define SSL_R_MISSING_ECDSA_SIGNING_CERT                 381
+ # define SSL_R_MISSING_FATAL                              256
+ # define SSL_R_MISSING_PARAMETERS                         290
++# define SSL_R_MISSING_PSK_KEX_MODES_EXTENSION            310
+ # define SSL_R_MISSING_RSA_CERTIFICATE                    168
+ # define SSL_R_MISSING_RSA_ENCRYPTING_CERT                169
+ # define SSL_R_MISSING_RSA_SIGNING_CERT                   170
+diff --git a/ssl/ssl_err.c b/ssl/ssl_err.c
+index d0c69821b5a3f..324f2ccbb0de0 100644
+--- a/ssl/ssl_err.c
++++ b/ssl/ssl_err.c
+@@ -85,6 +85,7 @@ static const ERR_STRING_DATA SSL_str_functs[] = {
+     {ERR_PACK(ERR_LIB_SSL, SSL_F_FINAL_KEY_SHARE, 0), "final_key_share"},
+     {ERR_PACK(ERR_LIB_SSL, SSL_F_FINAL_MAXFRAGMENTLEN, 0),
+      "final_maxfragmentlen"},
++    {ERR_PACK(ERR_LIB_SSL, SSL_F_FINAL_PSK, 0), "final_psk"},
+     {ERR_PACK(ERR_LIB_SSL, SSL_F_FINAL_RENEGOTIATE, 0), "final_renegotiate"},
+     {ERR_PACK(ERR_LIB_SSL, SSL_F_FINAL_SERVER_NAME, 0), "final_server_name"},
+     {ERR_PACK(ERR_LIB_SSL, SSL_F_FINAL_SIG_ALGS, 0), "final_sig_algs"},
+@@ -948,6 +949,8 @@ static const ERR_STRING_DATA SSL_str_reasons[] = {
+     "missing ecdsa signing cert"},
+     {ERR_PACK(ERR_LIB_SSL, 0, SSL_R_MISSING_FATAL), "missing fatal"},
+     {ERR_PACK(ERR_LIB_SSL, 0, SSL_R_MISSING_PARAMETERS), "missing parameters"},
++    {ERR_PACK(ERR_LIB_SSL, 0, SSL_R_MISSING_PSK_KEX_MODES_EXTENSION),
++    "missing psk kex modes extension"},
+     {ERR_PACK(ERR_LIB_SSL, 0, SSL_R_MISSING_RSA_CERTIFICATE),
+     "missing rsa certificate"},
+     {ERR_PACK(ERR_LIB_SSL, 0, SSL_R_MISSING_RSA_ENCRYPTING_CERT),

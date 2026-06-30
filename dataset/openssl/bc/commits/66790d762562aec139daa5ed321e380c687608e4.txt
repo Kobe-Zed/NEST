@@ -1,0 +1,34 @@
+From 66790d762562aec139daa5ed321e380c687608e4 Mon Sep 17 00:00:00 2001
+From: "Dr. Matthias St. Pierre" <Matthias.St.Pierre@ncp-e.com>
+Date: Thu, 2 May 2019 14:49:34 +0200
+Subject: [PATCH] openssl cms: add error message if operation option is missing
+
+If the `openssl cms` command is called without specifying an
+operation option, it replies with the following laconic error message:
+
+    cms: Use -help for summary.
+
+This commit adds a helpful error message:
+
+    No operation option (-encrypt|-decrypt|-sign|-verify|...) specified.
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8861)
+
+(cherry picked from commit 42151b8edb112d23d81f6e0d6606d98797771b4b)
+---
+ apps/cms.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/apps/cms.c b/apps/cms.c
+index e9d760c999b78..83cc3e55defff 100644
+--- a/apps/cms.c
++++ b/apps/cms.c
+@@ -636,6 +636,7 @@ int cms_main(int argc, char **argv)
+             goto opthelp;
+         }
+     } else if (!operation) {
++        BIO_printf(bio_err, "No operation option (-encrypt|-decrypt|-sign|-verify|...) specified.\n");
+         goto opthelp;
+     }
+ 

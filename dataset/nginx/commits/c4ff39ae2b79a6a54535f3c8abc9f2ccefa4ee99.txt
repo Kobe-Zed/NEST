@@ -1,0 +1,23 @@
+From c4ff39ae2b79a6a54535f3c8abc9f2ccefa4ee99 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Thu, 18 Aug 2011 16:27:30 +0000
+Subject: [PATCH] Fix names of the referer hash size directives introduced in
+ r3940.
+
+---
+ src/http/modules/ngx_http_referer_module.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/http/modules/ngx_http_referer_module.c b/src/http/modules/ngx_http_referer_module.c
+index 252fb5a93d..cf2d744f10 100644
+--- a/src/http/modules/ngx_http_referer_module.c
++++ b/src/http/modules/ngx_http_referer_module.c
+@@ -309,7 +309,7 @@ ngx_http_referer_merge_conf(ngx_conf_t *cf, void *parent, void *child)
+     hash.key = ngx_hash_key_lc;
+     hash.max_size = conf->referer_hash_max_size;
+     hash.bucket_size = conf->referer_hash_bucket_size;
+-    hash.name = "referers_hash";
++    hash.name = "referer_hash";
+     hash.pool = cf->pool;
+ 
+     if (conf->keys->keys.nelts) {

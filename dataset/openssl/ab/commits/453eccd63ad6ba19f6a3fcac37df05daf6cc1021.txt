@@ -1,0 +1,30 @@
+From 453eccd63ad6ba19f6a3fcac37df05daf6cc1021 Mon Sep 17 00:00:00 2001
+From: batist73 <agrigoryev@gmail.com>
+Date: Sat, 2 Feb 2019 13:45:06 +0300
+Subject: [PATCH] Android build: fix usage of NDK home variable ($ndk_var)
+
+CLA: trivial
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8153)
+
+(cherry picked from commit adc7e221f12462c6e10bc7c2c7afaf52490cb292)
+---
+ Configurations/15-android.conf | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/Configurations/15-android.conf b/Configurations/15-android.conf
+index c94da41231c99..7b496a4529bd3 100644
+--- a/Configurations/15-android.conf
++++ b/Configurations/15-android.conf
+@@ -24,7 +24,8 @@
+ 
+             my $ndk_var;
+             my $ndk;
+-            foreach $ndk_var (qw(ANDROID_NDK_HOME ANDROID_NDK)) {
++            foreach (qw(ANDROID_NDK_HOME ANDROID_NDK)) {
++                $ndk_var = $_;
+                 $ndk = $ENV{$ndk_var};
+                 last if defined $ndk;
+             }

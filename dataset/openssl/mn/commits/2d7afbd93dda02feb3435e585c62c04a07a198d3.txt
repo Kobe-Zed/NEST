@@ -1,0 +1,50 @@
+From 2d7afbd93dda02feb3435e585c62c04a07a198d3 Mon Sep 17 00:00:00 2001
+From: Daniel <daniel@openssl.org>
+Date: Mon, 21 Feb 2022 13:25:25 +0100
+Subject: [PATCH] Improve documentation of BIO_FLAGS_BASE64_NO_NL flag.
+
+Fixes #12491.
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17744)
+
+(cherry picked from commit 8bfb7506d210841f2ee4eda8afe96441a0e33fa5)
+---
+ doc/man3/BIO_f_base64.pod | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/doc/man3/BIO_f_base64.pod b/doc/man3/BIO_f_base64.pod
+index 5097c2849ba1b..b58a32592eaa1 100644
+--- a/doc/man3/BIO_f_base64.pod
++++ b/doc/man3/BIO_f_base64.pod
+@@ -21,13 +21,26 @@ any data read through it.
+ 
+ Base64 BIOs do not support BIO_gets() or BIO_puts().
+ 
++For writing, output is by default divided to lines of length 64
++characters and there is always a newline at the end of output.
++
++For reading, first line should be at most 1024
++characters long. If it is longer then it is ignored completely.
++Other input lines can be of any length. There must be a newline
++at the end of input.
++
++This behavior can be changed with BIO_FLAGS_BASE64_NO_NL flag.
++
+ BIO_flush() on a base64 BIO that is being written through is
+ used to signal that no more data is to be encoded: this is used
+ to flush the final block through the BIO.
+ 
+-The flag BIO_FLAGS_BASE64_NO_NL can be set with BIO_set_flags()
+-to encode the data all on one line or expect the data to be all
+-on one line.
++The flag BIO_FLAGS_BASE64_NO_NL can be set with BIO_set_flags().
++For writing, it causes all data to be written on one line without
++newline at the end.
++For reading, it forces the decoder to process the data regardless
++of newlines. All newlines are ignored and the input does not need
++to contain any newline at all.
+ 
+ =head1 NOTES
+ 

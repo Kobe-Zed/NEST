@@ -1,0 +1,26 @@
+From 32d738c9a2abeea5a709de9c33e4e6d6b87938bd Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Fri, 12 Jun 2020 10:52:41 +0100
+Subject: [PATCH] Ensure that SSL_dup copies the min/max protocol version
+
+With thanks to Rebekah Johnson for reporting this issue.
+
+Reviewed-by: Tomas Mraz <tmraz@fedoraproject.org>
+(Merged from https://github.com/openssl/openssl/pull/12245)
+---
+ ssl/ssl_lib.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/ssl/ssl_lib.c b/ssl/ssl_lib.c
+index 7c7e59789ccdc..1d96eb4d3b727 100644
+--- a/ssl/ssl_lib.c
++++ b/ssl/ssl_lib.c
+@@ -3824,6 +3824,8 @@ SSL *SSL_dup(SSL *s)
+         goto err;
+     ret->version = s->version;
+     ret->options = s->options;
++    ret->min_proto_version = s->min_proto_version;
++    ret->max_proto_version = s->max_proto_version;
+     ret->mode = s->mode;
+     SSL_set_max_cert_list(ret, SSL_get_max_cert_list(s));
+     SSL_set_read_ahead(ret, SSL_get_read_ahead(s));

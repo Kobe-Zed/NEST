@@ -1,0 +1,9 @@
+case: pq
+units: 16
+selected_units: 8
+selected_changes: 26
+selected_unit_ids: U0002, U0003, U0004, U0005, U0007, U0008, U0009, U0010
+
+specification:
+From 29708a562a1887a91de0fa6ca668c71871accde9 Mon Sep 17 00:00:00 2001 From: Richard Levitte <levitte@openssl.org> Date: Tue, 5 Jul 2022 11:08:33 +0200 Subject: [PATCH] Prepare for 1.1.1q release
+Preserve declarations, includes, call signatures, data/control dependencies, and reachability for selected security-effect units.

@@ -1,0 +1,384 @@
+From 9f3c16a430e8ac6b8211da106f4e4841d896ec99 Mon Sep 17 00:00:00 2001
+From: Miaoqian Lin <linmq006@gmail.com>
+Date: Tue, 14 Dec 2021 01:10:27 +0000
+Subject: [PATCH 1/6] perf expr: Fix return value of ids__new()
+
+callers of ids__new() function only do NULL checking for the return
+value. ids__new() calles hashmap__new(), which may return
+ERR_PTR(-ENOMEM).
+
+Instead of changing the checking one-by-one return NULL instead of
+ERR_PTR(-ENOMEM) to keep it consistent.
+
+Signed-off-by: Miaoqian Lin <linmq006@gmail.com>
+Reviewed-by: German Gomez <german.gomez@arm.com>
+Tested-by: German Gomez <german.gomez@arm.com>
+Acked-by: Jiri Olsa <jolsa@redhat.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Cc: Ian Rogers <irogers@google.com>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Link: http://lore.kernel.org/lkml/20211214011030.20200-1-linmq006@gmail.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/util/expr.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/tools/perf/util/expr.c b/tools/perf/util/expr.c
+index 254601060b392c..666b59baeb70c7 100644
+--- a/tools/perf/util/expr.c
++++ b/tools/perf/util/expr.c
+@@ -66,7 +66,12 @@ static bool key_equal(const void *key1, const void *key2,
+ 
+ struct hashmap *ids__new(void)
+ {
+-	return hashmap__new(key_hash, key_equal, NULL);
++	struct hashmap *hash;
++
++	hash = hashmap__new(key_hash, key_equal, NULL);
++	if (IS_ERR(hash))
++		return NULL;
++	return hash;
+ }
+ 
+ void ids__free(struct hashmap *ids)
+
+From a78abde220243d6f44a265fe36c49957f6fa9851 Mon Sep 17 00:00:00 2001
+From: Adrian Hunter <adrian.hunter@intel.com>
+Date: Wed, 15 Dec 2021 10:06:34 +0200
+Subject: [PATCH 2/6] perf intel-pt: Fix parsing of VM time correlation
+ arguments
+
+Parser did not take ':' into account.
+
+Example:
+
+ Before:
+
+  $ perf record -e intel_pt//u uname
+  Linux
+  [ perf record: Woken up 1 times to write data ]
+  [ perf record: Captured and wrote 0.026 MB perf.data ]
+  $ perf inject -i perf.data --vm-time-correlation="dry-run 123"
+  $ perf inject -i perf.data --vm-time-correlation="dry-run 123:456"
+  Failed to parse VM Time Correlation options
+  0x620 [0x98]: failed to process type: 70 [Invalid argument]
+  $
+
+ After:
+
+  $ perf inject -i perf.data --vm-time-correlation="dry-run 123:456"
+  $
+
+Fixes: e3ff42bdebcfeb5f ("perf intel-pt: Parse VM Time Correlation options and set up decoding")
+Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@redhat.com>
+Cc: Riccardo Mancini <rickyman7@gmail.com>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20211215080636.149562-2-adrian.hunter@intel.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/util/intel-pt.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
+index 10c3187e4c5aae..e8613cbda331a7 100644
+--- a/tools/perf/util/intel-pt.c
++++ b/tools/perf/util/intel-pt.c
+@@ -3625,6 +3625,7 @@ static int intel_pt_parse_vm_tm_corr_arg(struct intel_pt *pt, char **args)
+ 		*args = p;
+ 		return 0;
+ 	}
++	p += 1;
+ 	while (1) {
+ 		vmcs = strtoull(p, &p, 0);
+ 		if (errno)
+
+From 5e0c325cdb714409a5b242c9e73a1b61157abb36 Mon Sep 17 00:00:00 2001
+From: Adrian Hunter <adrian.hunter@intel.com>
+Date: Wed, 15 Dec 2021 10:06:35 +0200
+Subject: [PATCH 3/6] perf script: Fix CPU filtering of a script's switch
+ events
+
+CPU filtering was not being applied to a script's switch events.
+
+Fixes: 5bf83c29a0ad2e78 ("perf script: Add scripting operation process_switch()")
+Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@redhat.com>
+Cc: Riccardo Mancini <rickyman7@gmail.com>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20211215080636.149562-3-adrian.hunter@intel.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/builtin-script.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+index 9434367af1668a..c82b033e8942ba 100644
+--- a/tools/perf/builtin-script.c
++++ b/tools/perf/builtin-script.c
+@@ -2473,7 +2473,7 @@ static int process_switch_event(struct perf_tool *tool,
+ 	if (perf_event__process_switch(tool, event, sample, machine) < 0)
+ 		return -1;
+ 
+-	if (scripting_ops && scripting_ops->process_switch)
++	if (scripting_ops && scripting_ops->process_switch && !filter_cpu(sample))
+ 		scripting_ops->process_switch(event, sample, machine);
+ 
+ 	if (!script->show_switch_events)
+
+From 0f80bfbf4919e32f52fe1312c3900ff4fbb7eeb9 Mon Sep 17 00:00:00 2001
+From: Adrian Hunter <adrian.hunter@intel.com>
+Date: Wed, 15 Dec 2021 10:06:36 +0200
+Subject: [PATCH 4/6] perf scripts python: intel-pt-events.py: Fix printing of
+ switch events
+
+The intel-pt-events.py script displays only the last of consecutive switch
+statements but that may not be the last switch event for the CPU. Fix by
+keeping a dictionary of last context switch keyed by CPU, and make it
+possible to see all switch events by adding option --all-switch-events.
+
+Fixes: a92bf335fd82eeee ("perf scripts python: intel-pt-events.py: Add branches to script")
+Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Jiri Olsa <jolsa@redhat.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Riccardo Mancini <rickyman7@gmail.com>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20211215080636.149562-4-adrian.hunter@intel.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/scripts/python/intel-pt-events.py | 23 +++++++++++---------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/tools/perf/scripts/python/intel-pt-events.py b/tools/perf/scripts/python/intel-pt-events.py
+index 1d3a189a9a5477..66452a8ec35867 100644
+--- a/tools/perf/scripts/python/intel-pt-events.py
++++ b/tools/perf/scripts/python/intel-pt-events.py
+@@ -32,8 +32,7 @@
+ except:
+ 	broken_pipe_exception = IOError
+ 
+-glb_switch_str		= None
+-glb_switch_printed	= True
++glb_switch_str		= {}
+ glb_insn		= False
+ glb_disassembler	= None
+ glb_src			= False
+@@ -70,6 +69,7 @@ def trace_begin():
+ 	ap = argparse.ArgumentParser(usage = "", add_help = False)
+ 	ap.add_argument("--insn-trace", action='store_true')
+ 	ap.add_argument("--src-trace", action='store_true')
++	ap.add_argument("--all-switch-events", action='store_true')
+ 	global glb_args
+ 	global glb_insn
+ 	global glb_src
+@@ -256,10 +256,6 @@ def print_srccode(comm, param_dict, sample, symbol, dso, with_insn):
+ 	print(start_str, src_str)
+ 
+ def do_process_event(param_dict):
+-	global glb_switch_printed
+-	if not glb_switch_printed:
+-		print(glb_switch_str)
+-		glb_switch_printed = True
+ 	event_attr = param_dict["attr"]
+ 	sample	   = param_dict["sample"]
+ 	raw_buf	   = param_dict["raw_buf"]
+@@ -274,6 +270,11 @@ def do_process_event(param_dict):
+ 	dso    = get_optional(param_dict, "dso")
+ 	symbol = get_optional(param_dict, "symbol")
+ 
++	cpu = sample["cpu"]
++	if cpu in glb_switch_str:
++		print(glb_switch_str[cpu])
++		del glb_switch_str[cpu]
++
+ 	if name[0:12] == "instructions":
+ 		if glb_src:
+ 			print_srccode(comm, param_dict, sample, symbol, dso, True)
+@@ -336,8 +337,6 @@ def auxtrace_error(typ, code, cpu, pid, tid, ip, ts, msg, cpumode, *x):
+ 		sys.exit(1)
+ 
+ def context_switch(ts, cpu, pid, tid, np_pid, np_tid, machine_pid, out, out_preempt, *x):
+-	global glb_switch_printed
+-	global glb_switch_str
+ 	if out:
+ 		out_str = "Switch out "
+ 	else:
+@@ -350,6 +349,10 @@ def context_switch(ts, cpu, pid, tid, np_pid, np_tid, machine_pid, out, out_pree
+ 		machine_str = ""
+ 	else:
+ 		machine_str = "machine PID %d" % machine_pid
+-	glb_switch_str = "%16s %5d/%-5d [%03u] %9u.%09u %5d/%-5d %s %s" % \
++	switch_str = "%16s %5d/%-5d [%03u] %9u.%09u %5d/%-5d %s %s" % \
+ 		(out_str, pid, tid, cpu, ts / 1000000000, ts %1000000000, np_pid, np_tid, machine_str, preempt_str)
+-	glb_switch_printed = False
++	if glb_args.all_switch_events:
++		print(switch_str);
++	else:
++		global glb_switch_str
++		glb_switch_str[cpu] = switch_str
+
+From e0257a01d6689c273a019756ed5e13911cc1bfed Mon Sep 17 00:00:00 2001
+From: John Garry <john.garry@huawei.com>
+Date: Wed, 22 Dec 2021 00:11:30 +0800
+Subject: [PATCH 5/6] perf pmu: Fix alias events list
+
+Commit 0e0ae8742207c3b4 ("perf list: Display hybrid PMU events with cpu
+type") changes the event list for uncore PMUs or arm64 heterogeneous CPU
+systems, such that duplicate aliases are incorrectly listed per PMU
+(which they should not be), like:
+
+  # perf list
+  ...
+  unc_cbo_cache_lookup.any_es
+  [Unit: uncore_cbox L3 Lookup any request that access cache and found
+  line in E or S-state]
+  unc_cbo_cache_lookup.any_es
+  [Unit: uncore_cbox L3 Lookup any request that access cache and found
+  line in E or S-state]
+  unc_cbo_cache_lookup.any_i
+  [Unit: uncore_cbox L3 Lookup any request that access cache and found
+  line in I-state]
+  unc_cbo_cache_lookup.any_i
+  [Unit: uncore_cbox L3 Lookup any request that access cache and found
+  line in I-state]
+  ...
+
+Notice how the events are listed twice.
+
+The named commit changed how we remove duplicate events, in that events
+for different PMUs are not treated as duplicates. I suppose this is to
+handle how "Each hybrid pmu event has been assigned with a pmu name".
+
+Fix PMU alias listing by restoring behaviour to remove duplicates for
+non-hybrid PMUs.
+
+Fixes: 0e0ae8742207c3b4 ("perf list: Display hybrid PMU events with cpu type")
+Signed-off-by: John Garry <john.garry@huawei.com>
+Tested-by: Zhengjun Xing <zhengjun.xing@linux.intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Jiri Olsa <jolsa@redhat.com>
+Cc: Kan Liang <kan.liang@linux.intel.com>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Link: https://lore.kernel.org/r/1640103090-140490-1-git-send-email-john.garry@huawei.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/util/pmu.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index 6ae58406f4fc6e..8dfbba15aeb840 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -1659,6 +1659,21 @@ bool is_pmu_core(const char *name)
+ 	return !strcmp(name, "cpu") || is_arm_pmu_core(name);
+ }
+ 
++static bool pmu_alias_is_duplicate(struct sevent *alias_a,
++				   struct sevent *alias_b)
++{
++	/* Different names -> never duplicates */
++	if (strcmp(alias_a->name, alias_b->name))
++		return false;
++
++	/* Don't remove duplicates for hybrid PMUs */
++	if (perf_pmu__is_hybrid(alias_a->pmu) &&
++	    perf_pmu__is_hybrid(alias_b->pmu))
++		return false;
++
++	return true;
++}
++
+ void print_pmu_events(const char *event_glob, bool name_only, bool quiet_flag,
+ 			bool long_desc, bool details_flag, bool deprecated,
+ 			const char *pmu_name)
+@@ -1744,12 +1759,8 @@ void print_pmu_events(const char *event_glob, bool name_only, bool quiet_flag,
+ 	qsort(aliases, len, sizeof(struct sevent), cmp_sevent);
+ 	for (j = 0; j < len; j++) {
+ 		/* Skip duplicates */
+-		if (j > 0 && !strcmp(aliases[j].name, aliases[j - 1].name)) {
+-			if (!aliases[j].pmu || !aliases[j - 1].pmu ||
+-			    !strcmp(aliases[j].pmu, aliases[j - 1].pmu)) {
+-				continue;
+-			}
+-		}
++		if (j > 0 && pmu_alias_is_duplicate(&aliases[j], &aliases[j - 1]))
++			continue;
+ 
+ 		if (name_only) {
+ 			printf("%s ", aliases[j].name);
+
+From 64f18d2d043015b3f835ce4c9f3beb97cfd19b6e Mon Sep 17 00:00:00 2001
+From: yaowenbin <yaowenbin1@huawei.com>
+Date: Wed, 29 Dec 2021 16:55:19 +0800
+Subject: [PATCH 6/6] perf top: Fix TUI exit screen refresh race condition
+
+When the following command is executed several times, a coredump file is
+generated.
+
+	$ timeout -k 9 5 perf top -e task-clock
+	*******
+	*******
+	*******
+	0.01%  [kernel]                  [k] __do_softirq
+	0.01%  libpthread-2.28.so        [.] __pthread_mutex_lock
+	0.01%  [kernel]                  [k] __ll_sc_atomic64_sub_return
+	double free or corruption (!prev) perf top --sort comm,dso
+	timeout: the monitored command dumped core
+
+When we terminate "perf top" using sending signal method,
+SLsmg_reset_smg() called. SLsmg_reset_smg() resets the SLsmg screen
+management routines by freeing all memory allocated while it was active.
+
+However SLsmg_reinit_smg() maybe be called by another thread.
+
+SLsmg_reinit_smg() will free the same memory accessed by
+SLsmg_reset_smg(), thus it results in a double free.
+
+SLsmg_reinit_smg() is called already protected by ui__lock, so we fix
+the problem by adding pthread_mutex_trylock of ui__lock when calling
+SLsmg_reset_smg().
+
+Signed-off-by: Wenyu Liu <liuwenyu7@huawei.com>
+Tested-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Jiri Olsa <jolsa@redhat.com>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: wuxu.wu@huawei.com
+Link: http://lore.kernel.org/lkml/a91e3943-7ddc-f5c0-a7f5-360f073c20e6@huawei.com
+Signed-off-by: Hewenliang <hewenliang4@huawei.com>
+Signed-off-by: yaowenbin <yaowenbin1@huawei.com>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/ui/tui/setup.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/tools/perf/ui/tui/setup.c b/tools/perf/ui/tui/setup.c
+index e9bfe856a5dee8..b1be59b4e2a4f6 100644
+--- a/tools/perf/ui/tui/setup.c
++++ b/tools/perf/ui/tui/setup.c
+@@ -170,9 +170,11 @@ void ui__exit(bool wait_for_ok)
+ 				    "Press any key...", 0);
+ 
+ 	SLtt_set_cursor_visibility(1);
+-	SLsmg_refresh();
+-	SLsmg_reset_smg();
++	if (!pthread_mutex_trylock(&ui__lock)) {
++		SLsmg_refresh();
++		SLsmg_reset_smg();
++		pthread_mutex_unlock(&ui__lock);
++	}
+ 	SLang_reset_tty();
+-
+ 	perf_error__unregister(&perf_tui_eops);
+ }

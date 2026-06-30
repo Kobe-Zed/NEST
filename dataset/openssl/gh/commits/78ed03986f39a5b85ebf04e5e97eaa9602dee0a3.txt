@@ -1,0 +1,35 @@
+From 78ed03986f39a5b85ebf04e5e97eaa9602dee0a3 Mon Sep 17 00:00:00 2001
+From: nia <nia@netbsd.org>
+Date: Thu, 30 Apr 2020 14:41:07 +0100
+Subject: [PATCH] rand_unix.c: Include correct headers for sysctl() on NetBSD
+
+This allows sysctl(KERN_ARND) to be detected properly.
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/11689)
+
+(cherry picked from commit e2e4b784e65eaafb133a7db3d344446c43112d41)
+---
+ crypto/rand/rand_unix.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/rand/rand_unix.c b/crypto/rand/rand_unix.c
+index fe457cab4a3b1..6d30d35b90ada 100644
+--- a/crypto/rand/rand_unix.c
++++ b/crypto/rand/rand_unix.c
+@@ -26,12 +26,12 @@
+ #  include <sys/utsname.h>
+ # endif
+ #endif
+-#if defined(__FreeBSD__) && !defined(OPENSSL_SYS_UEFI)
++#if (defined(__FreeBSD__) || defined(__NetBSD__)) && !defined(OPENSSL_SYS_UEFI)
+ # include <sys/types.h>
+ # include <sys/sysctl.h>
+ # include <sys/param.h>
+ #endif
+-#if defined(__OpenBSD__) || defined(__NetBSD__)
++#if defined(__OpenBSD__)
+ # include <sys/param.h>
+ #endif
+ 

@@ -1,0 +1,31 @@
+From 8595adc781b9a1c0a7d0ed7099a0653986331667 Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Mon, 12 Sep 2011 09:49:56 +0000
+Subject: [PATCH] - The "example" element can now contain sub-elements. - Added
+ entities for Unicode quotes.
+
+---
+ docs/dtd/module.dtd | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/docs/dtd/module.dtd b/docs/dtd/module.dtd
+index d280b90a35..40a807e1b4 100644
+--- a/docs/dtd/module.dtd
++++ b/docs/dtd/module.dtd
+@@ -41,7 +41,7 @@
+ 
+ <!ELEMENT   emphasis    (#PCDATA)* >
+ 
+-<!ELEMENT   example     (#PCDATA)* >
++<!ELEMENT   example     ANY >
+ 
+ <!ELEMENT   header      (#PCDATA | argument)* >
+ 
+@@ -79,3 +79,7 @@
+ 
+ <!ENTITY    nbsp        "&#xA0;" >
+ <!ENTITY    mdash       "&nbsp;- " >
++<!ENTITY    lsquo       "&#8216;">
++<!ENTITY    rsquo       "&#8217;">
++<!ENTITY    ldquo       "&#8220;">
++<!ENTITY    rdquo       "&#8221;">

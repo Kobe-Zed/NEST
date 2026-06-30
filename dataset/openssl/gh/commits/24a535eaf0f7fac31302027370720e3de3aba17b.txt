@@ -1,0 +1,2686 @@
+From 24a535eaf0f7fac31302027370720e3de3aba17b Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 22 Sep 2020 13:14:20 +0100
+Subject: [PATCH] Update copyright year
+
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/12949)
+---
+ apps/genpkey.c                                | 2 +-
+ apps/s_client.c                               | 2 +-
+ crypto/aes/aes_ige.c                          | 2 +-
+ crypto/asn1/d2i_pr.c                          | 2 +-
+ crypto/asn1/x_algor.c                         | 2 +-
+ crypto/bio/b_print.c                          | 2 +-
+ crypto/bn/bn_gcd.c                            | 2 +-
+ crypto/bn/bn_lib.c                            | 2 +-
+ crypto/bn/bn_mpi.c                            | 2 +-
+ crypto/cmac/cmac.c                            | 2 +-
+ crypto/cms/cms_lib.c                          | 2 +-
+ crypto/cms/cms_sd.c                           | 2 +-
+ crypto/conf/conf_def.c                        | 2 +-
+ crypto/dso/dso_win32.c                        | 2 +-
+ crypto/ec/ec_ameth.c                          | 2 +-
+ crypto/ec/ec_local.h                          | 2 +-
+ crypto/engine/eng_lib.c                       | 2 +-
+ crypto/evp/encode.c                           | 2 +-
+ crypto/mem_sec.c                              | 2 +-
+ crypto/modes/cbc128.c                         | 2 +-
+ crypto/modes/ccm128.c                         | 2 +-
+ crypto/modes/cfb128.c                         | 2 +-
+ crypto/modes/ctr128.c                         | 2 +-
+ crypto/modes/gcm128.c                         | 2 +-
+ crypto/modes/modes_local.h                    | 2 +-
+ crypto/modes/ofb128.c                         | 2 +-
+ crypto/modes/xts128.c                         | 2 +-
+ crypto/o_str.c                                | 2 +-
+ crypto/o_time.c                               | 2 +-
+ crypto/pem/pem_lib.c                          | 2 +-
+ crypto/pem/pem_pkey.c                         | 2 +-
+ crypto/pem/pvkfmt.c                           | 2 +-
+ crypto/rand/randfile.c                        | 2 +-
+ crypto/rsa/rsa_ameth.c                        | 2 +-
+ crypto/store/loader_file.c                    | 2 +-
+ crypto/store/store_lib.c                      | 2 +-
+ crypto/ui/ui_openssl.c                        | 2 +-
+ crypto/whrlpool/wp_block.c                    | 2 +-
+ crypto/x509/x509_local.h                      | 2 +-
+ crypto/x509/x509_req.c                        | 2 +-
+ crypto/x509/x509_txt.c                        | 2 +-
+ crypto/x509/x_pubkey.c                        | 2 +-
+ crypto/x509v3/pcy_data.c                      | 2 +-
+ crypto/x509v3/v3_alt.c                        | 2 +-
+ doc/man1/CA.pl.pod                            | 2 +-
+ doc/man1/ca.pod                               | 2 +-
+ doc/man1/dgst.pod                             | 2 +-
+ doc/man1/enc.pod                              | 2 +-
+ doc/man1/ocsp.pod                             | 2 +-
+ doc/man1/pkcs12.pod                           | 2 +-
+ doc/man1/pkcs8.pod                            | 2 +-
+ doc/man1/pkeyutl.pod                          | 2 +-
+ doc/man1/s_server.pod                         | 2 +-
+ doc/man1/ts.pod                               | 2 +-
+ doc/man1/tsget.pod                            | 2 +-
+ doc/man1/verify.pod                           | 2 +-
+ doc/man3/ASN1_INTEGER_get_int64.pod           | 2 +-
+ doc/man3/ASN1_STRING_length.pod               | 2 +-
+ doc/man3/ASN1_TIME_set.pod                    | 2 +-
+ doc/man3/ASYNC_WAIT_CTX_new.pod               | 2 +-
+ doc/man3/ASYNC_start_job.pod                  | 2 +-
+ doc/man3/BF_encrypt.pod                       | 2 +-
+ doc/man3/BIO_ADDR.pod                         | 2 +-
+ doc/man3/BIO_ADDRINFO.pod                     | 2 +-
+ doc/man3/BIO_connect.pod                      | 2 +-
+ doc/man3/BIO_ctrl.pod                         | 2 +-
+ doc/man3/BIO_get_data.pod                     | 2 +-
+ doc/man3/BIO_parse_hostserv.pod               | 2 +-
+ doc/man3/BIO_read.pod                         | 2 +-
+ doc/man3/BIO_s_accept.pod                     | 2 +-
+ doc/man3/BIO_s_bio.pod                        | 2 +-
+ doc/man3/BIO_s_connect.pod                    | 2 +-
+ doc/man3/BIO_s_file.pod                       | 2 +-
+ doc/man3/BIO_set_callback.pod                 | 2 +-
+ doc/man3/BN_add.pod                           | 2 +-
+ doc/man3/BN_bn2bin.pod                        | 2 +-
+ doc/man3/BN_mod_mul_montgomery.pod            | 2 +-
+ doc/man3/BN_set_bit.pod                       | 2 +-
+ doc/man3/CMS_verify.pod                       | 2 +-
+ doc/man3/CRYPTO_THREAD_run_once.pod           | 2 +-
+ doc/man3/CRYPTO_memcmp.pod                    | 2 +-
+ doc/man3/DES_random_key.pod                   | 2 +-
+ doc/man3/DH_get0_pqg.pod                      | 2 +-
+ doc/man3/DH_set_method.pod                    | 2 +-
+ doc/man3/DSA_set_method.pod                   | 2 +-
+ doc/man3/DTLSv1_listen.pod                    | 2 +-
+ doc/man3/ECDSA_SIG_new.pod                    | 2 +-
+ doc/man3/EC_GROUP_new.pod                     | 2 +-
+ doc/man3/EC_KEY_new.pod                       | 2 +-
+ doc/man3/EC_POINT_new.pod                     | 2 +-
+ doc/man3/ENGINE_add.pod                       | 2 +-
+ doc/man3/ERR_get_error.pod                    | 2 +-
+ doc/man3/ERR_print_errors.pod                 | 2 +-
+ doc/man3/ERR_put_error.pod                    | 2 +-
+ doc/man3/EVP_DigestInit.pod                   | 2 +-
+ doc/man3/EVP_DigestVerifyInit.pod             | 2 +-
+ doc/man3/EVP_EncodeInit.pod                   | 2 +-
+ doc/man3/EVP_EncryptInit.pod                  | 2 +-
+ doc/man3/EVP_OpenInit.pod                     | 2 +-
+ doc/man3/EVP_PKEY_CTX_ctrl.pod                | 2 +-
+ doc/man3/EVP_PKEY_CTX_new.pod                 | 2 +-
+ doc/man3/EVP_PKEY_keygen.pod                  | 2 +-
+ doc/man3/EVP_SealInit.pod                     | 2 +-
+ doc/man3/EVP_VerifyInit.pod                   | 2 +-
+ doc/man3/HMAC.pod                             | 2 +-
+ doc/man3/OCSP_cert_to_id.pod                  | 2 +-
+ doc/man3/OCSP_resp_find_status.pod            | 2 +-
+ doc/man3/OPENSSL_LH_COMPFUNC.pod              | 2 +-
+ doc/man3/OPENSSL_config.pod                   | 2 +-
+ doc/man3/OPENSSL_ia32cap.pod                  | 2 +-
+ doc/man3/OPENSSL_init_crypto.pod              | 2 +-
+ doc/man3/OPENSSL_init_ssl.pod                 | 2 +-
+ doc/man3/OSSL_STORE_open.pod                  | 2 +-
+ doc/man3/PEM_read_bio_PrivateKey.pod          | 2 +-
+ doc/man3/PKCS7_verify.pod                     | 2 +-
+ doc/man3/RAND_DRBG_new.pod                    | 2 +-
+ doc/man3/RAND_DRBG_set_callbacks.pod          | 2 +-
+ doc/man3/RAND_add.pod                         | 2 +-
+ doc/man3/RAND_load_file.pod                   | 2 +-
+ doc/man3/RSA_blinding_on.pod                  | 2 +-
+ doc/man3/RSA_private_encrypt.pod              | 2 +-
+ doc/man3/RSA_set_method.pod                   | 2 +-
+ doc/man3/SHA256_Init.pod                      | 2 +-
+ doc/man3/SSL_CONF_cmd.pod                     | 2 +-
+ doc/man3/SSL_CTX_dane_enable.pod              | 2 +-
+ doc/man3/SSL_CTX_set_alpn_select_cb.pod       | 2 +-
+ doc/man3/SSL_CTX_set_generate_session_id.pod  | 2 +-
+ doc/man3/SSL_CTX_set_info_callback.pod        | 2 +-
+ doc/man3/SSL_CTX_set_max_cert_list.pod        | 2 +-
+ doc/man3/SSL_CTX_set_mode.pod                 | 2 +-
+ doc/man3/SSL_CTX_set_options.pod              | 2 +-
+ doc/man3/SSL_CTX_set_psk_client_callback.pod  | 2 +-
+ doc/man3/SSL_CTX_set_read_ahead.pod           | 2 +-
+ doc/man3/SSL_CTX_set_security_level.pod       | 2 +-
+ doc/man3/SSL_CTX_set_session_cache_mode.pod   | 2 +-
+ doc/man3/SSL_CTX_set_session_id_context.pod   | 2 +-
+ doc/man3/SSL_CTX_set_session_ticket_cb.pod    | 2 +-
+ doc/man3/SSL_CTX_set_split_send_fragment.pod  | 2 +-
+ doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod | 2 +-
+ doc/man3/SSL_CTX_use_psk_identity_hint.pod    | 2 +-
+ doc/man3/SSL_alloc_buffers.pod                | 2 +-
+ doc/man3/SSL_get_all_async_fds.pod            | 2 +-
+ doc/man3/SSL_new.pod                          | 2 +-
+ doc/man3/SSL_pending.pod                      | 2 +-
+ doc/man3/SSL_read.pod                         | 2 +-
+ doc/man3/SSL_read_early_data.pod              | 2 +-
+ doc/man3/SSL_set1_host.pod                    | 2 +-
+ doc/man3/SSL_set_bio.pod                      | 2 +-
+ doc/man3/SSL_set_fd.pod                       | 2 +-
+ doc/man3/SSL_set_shutdown.pod                 | 2 +-
+ doc/man3/SSL_shutdown.pod                     | 2 +-
+ doc/man3/SSL_state_string.pod                 | 2 +-
+ doc/man3/SSL_want.pod                         | 2 +-
+ doc/man3/SSL_write.pod                        | 2 +-
+ doc/man3/UI_UTIL_read_pw.pod                  | 2 +-
+ doc/man3/UI_create_method.pod                 | 2 +-
+ doc/man3/UI_new.pod                           | 2 +-
+ doc/man3/X509V3_get_d2i.pod                   | 2 +-
+ doc/man3/X509_ALGOR_dup.pod                   | 2 +-
+ doc/man3/X509_LOOKUP_hash_dir.pod             | 2 +-
+ doc/man3/X509_STORE_CTX_get_error.pod         | 2 +-
+ doc/man3/X509_STORE_CTX_new.pod               | 2 +-
+ doc/man3/X509_STORE_CTX_set_verify_cb.pod     | 2 +-
+ doc/man3/X509_STORE_set_verify_cb_func.pod    | 2 +-
+ doc/man3/X509_VERIFY_PARAM_set_flags.pod      | 2 +-
+ doc/man3/X509_check_ca.pod                    | 2 +-
+ doc/man3/X509_check_host.pod                  | 2 +-
+ doc/man3/X509_check_issued.pod                | 2 +-
+ doc/man3/X509_get0_signature.pod              | 2 +-
+ doc/man3/X509v3_get_ext_by_NID.pod            | 2 +-
+ doc/man3/d2i_DHparams.pod                     | 2 +-
+ doc/man5/x509v3_config.pod                    | 2 +-
+ doc/man7/SM2.pod                              | 2 +-
+ doc/man7/evp.pod                              | 2 +-
+ doc/man7/ossl_store.pod                       | 2 +-
+ fuzz/asn1.c                                   | 2 +-
+ include/openssl/bn.h                          | 2 +-
+ include/openssl/e_os2.h                       | 2 +-
+ include/openssl/ec.h                          | 2 +-
+ include/openssl/opensslconf.h.in              | 2 +-
+ include/openssl/ssl.h                         | 2 +-
+ include/openssl/ssl3.h                        | 2 +-
+ include/openssl/x509.h                        | 2 +-
+ include/openssl/x509_vfy.h                    | 2 +-
+ ssl/bio_ssl.c                                 | 2 +-
+ ssl/record/ssl3_buffer.c                      | 2 +-
+ ssl/ssl_conf.c                                | 2 +-
+ ssl/ssl_rsa.c                                 | 2 +-
+ ssl/t1_trce.c                                 | 2 +-
+ test/bioprinttest.c                           | 2 +-
+ test/drbgtest.c                               | 2 +-
+ test/ec_internal_test.c                       | 2 +-
+ test/ectest.c                                 | 2 +-
+ test/handshake_helper.c                       | 2 +-
+ test/recipes/04-test_pem.t                    | 2 +-
+ test/recipes/05-test_cmac.t                   | 2 +-
+ test/recipes/15-test_ec.t                     | 2 +-
+ test/recipes/20-test_dgst.t                   | 2 +-
+ test/recipes/25-test_req.t                    | 2 +-
+ test/tls13encryptiontest.c                    | 2 +-
+ util/mkrc.pl                                  | 2 +-
+ 201 files changed, 201 insertions(+), 201 deletions(-)
+
+diff --git a/apps/genpkey.c b/apps/genpkey.c
+index e74c74a7a82c1..3fe87e853c570 100644
+--- a/apps/genpkey.c
++++ b/apps/genpkey.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/apps/s_client.c b/apps/s_client.c
+index 4fc0af4ab6cae..83b3fc9c7f13d 100644
+--- a/apps/s_client.c
++++ b/apps/s_client.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/crypto/aes/aes_ige.c b/crypto/aes/aes_ige.c
+index 0df04b3bb2839..804b3a723d1fb 100644
+--- a/crypto/aes/aes_ige.c
++++ b/crypto/aes/aes_ige.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2006-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/asn1/d2i_pr.c b/crypto/asn1/d2i_pr.c
+index ac1a8c429a24b..7b127d2092fa2 100644
+--- a/crypto/asn1/d2i_pr.c
++++ b/crypto/asn1/d2i_pr.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/asn1/x_algor.c b/crypto/asn1/x_algor.c
+index 2046d8f3cf31e..c9a8f1e9d1d49 100644
+--- a/crypto/asn1/x_algor.c
++++ b/crypto/asn1/x_algor.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1998-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1998-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/bio/b_print.c b/crypto/bio/b_print.c
+index 2f68fe79cc79a..41b7f5e2f61d1 100644
+--- a/crypto/bio/b_print.c
++++ b/crypto/bio/b_print.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/bn/bn_gcd.c b/crypto/bn/bn_gcd.c
+index 795dc0b698dfd..0941f7b97f3f7 100644
+--- a/crypto/bn/bn_gcd.c
++++ b/crypto/bn/bn_gcd.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/bn/bn_lib.c b/crypto/bn/bn_lib.c
+index 438743e48ddae..eb4a31849bef1 100644
+--- a/crypto/bn/bn_lib.c
++++ b/crypto/bn/bn_lib.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/bn/bn_mpi.c b/crypto/bn/bn_mpi.c
+index b6e35a8ed947a..0902da5d076e6 100644
+--- a/crypto/bn/bn_mpi.c
++++ b/crypto/bn/bn_mpi.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/cmac/cmac.c b/crypto/cmac/cmac.c
+index 1a76486205e0b..1fac531016878 100644
+--- a/crypto/cmac/cmac.c
++++ b/crypto/cmac/cmac.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2010-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2010-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/cms/cms_lib.c b/crypto/cms/cms_lib.c
+index cdd794e2115dd..be4c2c703f1a8 100644
+--- a/crypto/cms/cms_lib.c
++++ b/crypto/cms/cms_lib.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2008-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2008-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/cms/cms_sd.c b/crypto/cms/cms_sd.c
+index 6030f071816db..3f2a782565a8a 100644
+--- a/crypto/cms/cms_sd.c
++++ b/crypto/cms/cms_sd.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2008-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2008-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/conf/conf_def.c b/crypto/conf/conf_def.c
+index 72669b15f9e1b..3d710f12ae07e 100644
+--- a/crypto/conf/conf_def.c
++++ b/crypto/conf/conf_def.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/dso/dso_win32.c b/crypto/dso/dso_win32.c
+index 5066331c864a1..af1e559d7695d 100644
+--- a/crypto/dso/dso_win32.c
++++ b/crypto/dso/dso_win32.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/ec/ec_ameth.c b/crypto/ec/ec_ameth.c
+index 06e2519c20225..5098bd7a66025 100644
+--- a/crypto/ec/ec_ameth.c
++++ b/crypto/ec/ec_ameth.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2006-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/ec/ec_local.h b/crypto/ec/ec_local.h
+index 6ea26193e1aef..64725a9c92f41 100644
+--- a/crypto/ec/ec_local.h
++++ b/crypto/ec/ec_local.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/crypto/engine/eng_lib.c b/crypto/engine/eng_lib.c
+index dd87ebaca74a2..5bd584c5999a2 100644
+--- a/crypto/engine/eng_lib.c
++++ b/crypto/engine/eng_lib.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/evp/encode.c b/crypto/evp/encode.c
+index b178be067aa22..85926434c3007 100644
+--- a/crypto/evp/encode.c
++++ b/crypto/evp/encode.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/mem_sec.c b/crypto/mem_sec.c
+index 8bcb0509c150e..b5f959ba15d55 100644
+--- a/crypto/mem_sec.c
++++ b/crypto/mem_sec.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright 2004-2014, Akamai Technologies. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/crypto/modes/cbc128.c b/crypto/modes/cbc128.c
+index f25f14aa5b17b..c85e37c6a546d 100644
+--- a/crypto/modes/cbc128.c
++++ b/crypto/modes/cbc128.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2008-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2008-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/modes/ccm128.c b/crypto/modes/ccm128.c
+index 170a7c9edb250..655b10350201e 100644
+--- a/crypto/modes/ccm128.c
++++ b/crypto/modes/ccm128.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2011-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2011-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/modes/cfb128.c b/crypto/modes/cfb128.c
+index 806adb4ead16c..b2530007b6e41 100644
+--- a/crypto/modes/cfb128.c
++++ b/crypto/modes/cfb128.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2008-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2008-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/modes/ctr128.c b/crypto/modes/ctr128.c
+index 9e610f4f4934d..1ed7decedfd33 100644
+--- a/crypto/modes/ctr128.c
++++ b/crypto/modes/ctr128.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2008-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2008-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/modes/gcm128.c b/crypto/modes/gcm128.c
+index cdab35339df11..0c0bf3cda5b5d 100644
+--- a/crypto/modes/gcm128.c
++++ b/crypto/modes/gcm128.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2010-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2010-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/modes/modes_local.h b/crypto/modes/modes_local.h
+index abcca797d7760..28c32c0643f4a 100644
+--- a/crypto/modes/modes_local.h
++++ b/crypto/modes/modes_local.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2010-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2010-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/modes/ofb128.c b/crypto/modes/ofb128.c
+index df0fb559cb79d..a3469712b2de3 100644
+--- a/crypto/modes/ofb128.c
++++ b/crypto/modes/ofb128.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2008-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2008-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/modes/xts128.c b/crypto/modes/xts128.c
+index b2d3fff74cfe2..fe1626c62e104 100644
+--- a/crypto/modes/xts128.c
++++ b/crypto/modes/xts128.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2011-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2011-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/o_str.c b/crypto/o_str.c
+index 2d321045bd78f..eb9f21cc0c453 100644
+--- a/crypto/o_str.c
++++ b/crypto/o_str.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2003-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2003-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/o_time.c b/crypto/o_time.c
+index d990556d1e281..3502edda6238f 100644
+--- a/crypto/o_time.c
++++ b/crypto/o_time.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/pem/pem_lib.c b/crypto/pem/pem_lib.c
+index 4406365ee8fbf..a26322119aa7c 100644
+--- a/crypto/pem/pem_lib.c
++++ b/crypto/pem/pem_lib.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/pem/pem_pkey.c b/crypto/pem/pem_pkey.c
+index 7bd9aa097e119..4a94927244876 100644
+--- a/crypto/pem/pem_pkey.c
++++ b/crypto/pem/pem_pkey.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/pem/pvkfmt.c b/crypto/pem/pvkfmt.c
+index e6156df533b70..a933b7c1813c3 100644
+--- a/crypto/pem/pvkfmt.c
++++ b/crypto/pem/pvkfmt.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2005-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2005-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/rand/randfile.c b/crypto/rand/randfile.c
+index af6cd385c7c07..229ce864a3123 100644
+--- a/crypto/rand/randfile.c
++++ b/crypto/rand/randfile.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/rsa/rsa_ameth.c b/crypto/rsa/rsa_ameth.c
+index cc686fcbda0d5..fb045544a832f 100644
+--- a/crypto/rsa/rsa_ameth.c
++++ b/crypto/rsa/rsa_ameth.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2006-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/store/loader_file.c b/crypto/store/loader_file.c
+index e47375153957a..9c9e3bd085068 100644
+--- a/crypto/store/loader_file.c
++++ b/crypto/store/loader_file.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/store/store_lib.c b/crypto/store/store_lib.c
+index 637466ce10552..fb71f84725b12 100644
+--- a/crypto/store/store_lib.c
++++ b/crypto/store/store_lib.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/ui/ui_openssl.c b/crypto/ui/ui_openssl.c
+index 6830bd25c2d7d..9526c16536cbe 100644
+--- a/crypto/ui/ui_openssl.c
++++ b/crypto/ui/ui_openssl.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/whrlpool/wp_block.c b/crypto/whrlpool/wp_block.c
+index 0e31253e1d994..39ad009c01bfb 100644
+--- a/crypto/whrlpool/wp_block.c
++++ b/crypto/whrlpool/wp_block.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2005-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2005-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/x509/x509_local.h b/crypto/x509/x509_local.h
+index 6ac3c7eaa6d7a..10807e1def045 100644
+--- a/crypto/x509/x509_local.h
++++ b/crypto/x509/x509_local.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2014-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2014-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/x509/x509_req.c b/crypto/x509/x509_req.c
+index 64df2d03794bf..dd674926ddb5f 100644
+--- a/crypto/x509/x509_req.c
++++ b/crypto/x509/x509_req.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/x509/x509_txt.c b/crypto/x509/x509_txt.c
+index c22aab9756d05..02bde640d8e8d 100644
+--- a/crypto/x509/x509_txt.c
++++ b/crypto/x509/x509_txt.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2017 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/x509/x_pubkey.c b/crypto/x509/x_pubkey.c
+index f175097094e53..9be7e9286571d 100644
+--- a/crypto/x509/x_pubkey.c
++++ b/crypto/x509/x_pubkey.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/x509v3/pcy_data.c b/crypto/x509v3/pcy_data.c
+index 62db3b48e2489..8c7bc69576a4c 100644
+--- a/crypto/x509v3/pcy_data.c
++++ b/crypto/x509v3/pcy_data.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2004-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2004-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/x509v3/v3_alt.c b/crypto/x509v3/v3_alt.c
+index 0bcee334a8d56..4dce0041012e4 100644
+--- a/crypto/x509v3/v3_alt.c
++++ b/crypto/x509v3/v3_alt.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1999-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/CA.pl.pod b/doc/man1/CA.pl.pod
+index 7b72e32338f4e..4e8958e554dd4 100644
+--- a/doc/man1/CA.pl.pod
++++ b/doc/man1/CA.pl.pod
+@@ -204,7 +204,7 @@ L<config(5)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/ca.pod b/doc/man1/ca.pod
+index 15029469063f6..159d9d8125650 100644
+--- a/doc/man1/ca.pod
++++ b/doc/man1/ca.pod
+@@ -759,7 +759,7 @@ L<config(5)>, L<x509v3_config(5)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/dgst.pod b/doc/man1/dgst.pod
+index 8fc78ff5671d6..4c6034cdd6ce6 100644
+--- a/doc/man1/dgst.pod
++++ b/doc/man1/dgst.pod
+@@ -241,7 +241,7 @@ The FIPS-related options were removed in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/enc.pod b/doc/man1/enc.pod
+index 9f5a4f487f732..7bba89ee0783d 100644
+--- a/doc/man1/enc.pod
++++ b/doc/man1/enc.pod
+@@ -428,7 +428,7 @@ The B<-list> option was added in OpenSSL 1.1.1e.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/ocsp.pod b/doc/man1/ocsp.pod
+index d4d18f8ffdd16..1f724b42bde4c 100644
+--- a/doc/man1/ocsp.pod
++++ b/doc/man1/ocsp.pod
+@@ -490,7 +490,7 @@ The -no_alt_chains option was added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/pkcs12.pod b/doc/man1/pkcs12.pod
+index d07e8bd6133dd..fdaf6e49cd1d9 100644
+--- a/doc/man1/pkcs12.pod
++++ b/doc/man1/pkcs12.pod
+@@ -383,7 +383,7 @@ L<pkcs8(1)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/pkcs8.pod b/doc/man1/pkcs8.pod
+index 53367dc6503fa..9efc8bc11e77f 100644
+--- a/doc/man1/pkcs8.pod
++++ b/doc/man1/pkcs8.pod
+@@ -309,7 +309,7 @@ The B<-iter> option was added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/pkeyutl.pod b/doc/man1/pkeyutl.pod
+index e24021508e944..ae24fdc100458 100644
+--- a/doc/man1/pkeyutl.pod
++++ b/doc/man1/pkeyutl.pod
+@@ -327,7 +327,7 @@ L<EVP_PKEY_CTX_set_hkdf_md(3)>, L<EVP_PKEY_CTX_set_tls1_prf_md(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/s_server.pod b/doc/man1/s_server.pod
+index 5e9d09cebffd0..c78a677abcfcd 100644
+--- a/doc/man1/s_server.pod
++++ b/doc/man1/s_server.pod
+@@ -845,7 +845,7 @@ The
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/ts.pod b/doc/man1/ts.pod
+index a21e2a5f05a5f..ee700a8f6ea42 100644
+--- a/doc/man1/ts.pod
++++ b/doc/man1/ts.pod
+@@ -665,7 +665,7 @@ L<config(5)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/tsget.pod b/doc/man1/tsget.pod
+index 9f58201fd542c..8fe417f2a06f8 100644
+--- a/doc/man1/tsget.pod
++++ b/doc/man1/tsget.pod
+@@ -192,7 +192,7 @@ B<RFC 3161>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man1/verify.pod b/doc/man1/verify.pod
+index 0a49d790c0b48..71288be40d4c9 100644
+--- a/doc/man1/verify.pod
++++ b/doc/man1/verify.pod
+@@ -772,7 +772,7 @@ is silently ignored.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ASN1_INTEGER_get_int64.pod b/doc/man3/ASN1_INTEGER_get_int64.pod
+index b4f961eab828f..faf34eb186375 100644
+--- a/doc/man3/ASN1_INTEGER_get_int64.pod
++++ b/doc/man3/ASN1_INTEGER_get_int64.pod
+@@ -123,7 +123,7 @@ were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ASN1_STRING_length.pod b/doc/man3/ASN1_STRING_length.pod
+index 595e63ad51ea9..ab109c2ede78d 100644
+--- a/doc/man3/ASN1_STRING_length.pod
++++ b/doc/man3/ASN1_STRING_length.pod
+@@ -103,7 +103,7 @@ L<ERR_get_error(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2002-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2002-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ASN1_TIME_set.pod b/doc/man3/ASN1_TIME_set.pod
+index a115db4c85278..584ae232acf69 100644
+--- a/doc/man3/ASN1_TIME_set.pod
++++ b/doc/man3/ASN1_TIME_set.pod
+@@ -248,7 +248,7 @@ The ASN1_TIME_compare() function was added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ASYNC_WAIT_CTX_new.pod b/doc/man3/ASYNC_WAIT_CTX_new.pod
+index 6f6a217e1676c..0e8c1d8010a25 100644
+--- a/doc/man3/ASYNC_WAIT_CTX_new.pod
++++ b/doc/man3/ASYNC_WAIT_CTX_new.pod
+@@ -134,7 +134,7 @@ were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ASYNC_start_job.pod b/doc/man3/ASYNC_start_job.pod
+index b7f3448bb5454..810b9678731fe 100644
+--- a/doc/man3/ASYNC_start_job.pod
++++ b/doc/man3/ASYNC_start_job.pod
+@@ -321,7 +321,7 @@ added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BF_encrypt.pod b/doc/man3/BF_encrypt.pod
+index ebf1e3f89ba28..02e04b7f34cb1 100644
+--- a/doc/man3/BF_encrypt.pod
++++ b/doc/man3/BF_encrypt.pod
+@@ -109,7 +109,7 @@ L<des_modes(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_ADDR.pod b/doc/man3/BIO_ADDR.pod
+index c23d62be92d71..e9652ed550e2d 100644
+--- a/doc/man3/BIO_ADDR.pod
++++ b/doc/man3/BIO_ADDR.pod
+@@ -115,7 +115,7 @@ L<BIO_connect(3)>, L<BIO_s_connect(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_ADDRINFO.pod b/doc/man3/BIO_ADDRINFO.pod
+index 8414a118d5ea1..37609666fdbf2 100644
+--- a/doc/man3/BIO_ADDRINFO.pod
++++ b/doc/man3/BIO_ADDRINFO.pod
+@@ -104,7 +104,7 @@ The BIO_lookup_ex() function was added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_connect.pod b/doc/man3/BIO_connect.pod
+index c695e0730a054..0ebf17cacf476 100644
+--- a/doc/man3/BIO_connect.pod
++++ b/doc/man3/BIO_connect.pod
+@@ -107,7 +107,7 @@ Use the functions described above instead.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_ctrl.pod b/doc/man3/BIO_ctrl.pod
+index 9fd60a674762b..2e438c3ce9528 100644
+--- a/doc/man3/BIO_ctrl.pod
++++ b/doc/man3/BIO_ctrl.pod
+@@ -126,7 +126,7 @@ the case of BIO_seek() on a file BIO for a successful operation.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_get_data.pod b/doc/man3/BIO_get_data.pod
+index 4b10e1a90ee3b..da1651c7576f4 100644
+--- a/doc/man3/BIO_get_data.pod
++++ b/doc/man3/BIO_get_data.pod
+@@ -55,7 +55,7 @@ The functions described here were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_parse_hostserv.pod b/doc/man3/BIO_parse_hostserv.pod
+index 01fa8abd853ec..35c14d1bc1c9f 100644
+--- a/doc/man3/BIO_parse_hostserv.pod
++++ b/doc/man3/BIO_parse_hostserv.pod
+@@ -68,7 +68,7 @@ L<BIO_ADDRINFO(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_read.pod b/doc/man3/BIO_read.pod
+index f548cdd2267bd..d0ebf32caace4 100644
+--- a/doc/man3/BIO_read.pod
++++ b/doc/man3/BIO_read.pod
+@@ -87,7 +87,7 @@ keep the '\n' at the end of the line in the buffer.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_s_accept.pod b/doc/man3/BIO_s_accept.pod
+index 7b5ac87e66153..312c881bbc49b 100644
+--- a/doc/man3/BIO_s_accept.pod
++++ b/doc/man3/BIO_s_accept.pod
+@@ -224,7 +224,7 @@ down each and finally closes both down.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_s_bio.pod b/doc/man3/BIO_s_bio.pod
+index ba6225c893725..4837d19440bbd 100644
+--- a/doc/man3/BIO_s_bio.pod
++++ b/doc/man3/BIO_s_bio.pod
+@@ -191,7 +191,7 @@ L<BIO_should_retry(3)>, L<BIO_read_ex(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_s_connect.pod b/doc/man3/BIO_s_connect.pod
+index aa99c92abeee1..1223fad831cb6 100644
+--- a/doc/man3/BIO_s_connect.pod
++++ b/doc/man3/BIO_s_connect.pod
+@@ -203,7 +203,7 @@ Use BIO_set_conn_address() and BIO_get_conn_address() instead.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_s_file.pod b/doc/man3/BIO_s_file.pod
+index 12843b0125438..f1a75f7c627ac 100644
+--- a/doc/man3/BIO_s_file.pod
++++ b/doc/man3/BIO_s_file.pod
+@@ -158,7 +158,7 @@ L<BIO_set_close(3)>, L<BIO_get_close(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BIO_set_callback.pod b/doc/man3/BIO_set_callback.pod
+index c9281a83ad28c..f7ee104c28556 100644
+--- a/doc/man3/BIO_set_callback.pod
++++ b/doc/man3/BIO_set_callback.pod
+@@ -230,7 +230,7 @@ in crypto/bio/bio_cb.c
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BN_add.pod b/doc/man3/BN_add.pod
+index 7203b78d13e3e..dccd4790ede7f 100644
+--- a/doc/man3/BN_add.pod
++++ b/doc/man3/BN_add.pod
+@@ -119,7 +119,7 @@ L<BN_add_word(3)>, L<BN_set_bit(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BN_bn2bin.pod b/doc/man3/BN_bn2bin.pod
+index 8548a169549f5..67595e05b85ad 100644
+--- a/doc/man3/BN_bn2bin.pod
++++ b/doc/man3/BN_bn2bin.pod
+@@ -106,7 +106,7 @@ L<BN_num_bytes(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BN_mod_mul_montgomery.pod b/doc/man3/BN_mod_mul_montgomery.pod
+index c0d43bbad6b62..911945fd9dbaf 100644
+--- a/doc/man3/BN_mod_mul_montgomery.pod
++++ b/doc/man3/BN_mod_mul_montgomery.pod
+@@ -80,7 +80,7 @@ BN_MONT_CTX_init() was removed in OpenSSL 1.1.0
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/BN_set_bit.pod b/doc/man3/BN_set_bit.pod
+index 537d730d74944..67c2bac241024 100644
+--- a/doc/man3/BN_set_bit.pod
++++ b/doc/man3/BN_set_bit.pod
+@@ -59,7 +59,7 @@ L<BN_num_bytes(3)>, L<BN_add(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/CMS_verify.pod b/doc/man3/CMS_verify.pod
+index b761c9281b961..c7dbb6b6c275b 100644
+--- a/doc/man3/CMS_verify.pod
++++ b/doc/man3/CMS_verify.pod
+@@ -122,7 +122,7 @@ L<ERR_get_error(3)>, L<CMS_sign(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2008-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2008-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/CRYPTO_THREAD_run_once.pod b/doc/man3/CRYPTO_THREAD_run_once.pod
+index 7f0392ceb1da9..946147e5d24ed 100644
+--- a/doc/man3/CRYPTO_THREAD_run_once.pod
++++ b/doc/man3/CRYPTO_THREAD_run_once.pod
+@@ -161,7 +161,7 @@ L<crypto(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/CRYPTO_memcmp.pod b/doc/man3/CRYPTO_memcmp.pod
+index a65a41fdcf063..20578c557b9eb 100644
+--- a/doc/man3/CRYPTO_memcmp.pod
++++ b/doc/man3/CRYPTO_memcmp.pod
+@@ -29,7 +29,7 @@ as the return value when they differ is undefined, other than being nonzero.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2019-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the Apache License 2.0 (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/DES_random_key.pod b/doc/man3/DES_random_key.pod
+index 035d7f876a7df..a52099053ec8e 100644
+--- a/doc/man3/DES_random_key.pod
++++ b/doc/man3/DES_random_key.pod
+@@ -313,7 +313,7 @@ on some platforms.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/DH_get0_pqg.pod b/doc/man3/DH_get0_pqg.pod
+index feec38e492dba..6b5e843e4832a 100644
+--- a/doc/man3/DH_get0_pqg.pod
++++ b/doc/man3/DH_get0_pqg.pod
+@@ -118,7 +118,7 @@ The functions described here were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/DH_set_method.pod b/doc/man3/DH_set_method.pod
+index c18338386062f..b36011d627f3b 100644
+--- a/doc/man3/DH_set_method.pod
++++ b/doc/man3/DH_set_method.pod
+@@ -78,7 +78,7 @@ L<DH_new(3)>, L<DH_new(3)>, L<DH_meth_new(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/DSA_set_method.pod b/doc/man3/DSA_set_method.pod
+index ee91e01cb9acc..f6eb260c316c6 100644
+--- a/doc/man3/DSA_set_method.pod
++++ b/doc/man3/DSA_set_method.pod
+@@ -78,7 +78,7 @@ L<DSA_new(3)>, L<DSA_new(3)>, L<DSA_meth_new(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/DTLSv1_listen.pod b/doc/man3/DTLSv1_listen.pod
+index 7daa32bd1a34f..272a8c2ee0999 100644
+--- a/doc/man3/DTLSv1_listen.pod
++++ b/doc/man3/DTLSv1_listen.pod
+@@ -126,7 +126,7 @@ The type of "peer" also changed in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ECDSA_SIG_new.pod b/doc/man3/ECDSA_SIG_new.pod
+index bce8691f283be..010c163c414a5 100644
+--- a/doc/man3/ECDSA_SIG_new.pod
++++ b/doc/man3/ECDSA_SIG_new.pod
+@@ -199,7 +199,7 @@ L<d2i_ECDSA_SIG(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2004-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2004-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EC_GROUP_new.pod b/doc/man3/EC_GROUP_new.pod
+index 04767d7688632..b1141a0777392 100644
+--- a/doc/man3/EC_GROUP_new.pod
++++ b/doc/man3/EC_GROUP_new.pod
+@@ -152,7 +152,7 @@ L<EC_GFp_simple_method(3)>, L<d2i_ECPKParameters(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2013-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2013-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EC_KEY_new.pod b/doc/man3/EC_KEY_new.pod
+index 530979833d519..6507dc95cdffb 100644
+--- a/doc/man3/EC_KEY_new.pod
++++ b/doc/man3/EC_KEY_new.pod
+@@ -184,7 +184,7 @@ L<d2i_ECPKParameters(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2013-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2013-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EC_POINT_new.pod b/doc/man3/EC_POINT_new.pod
+index 4820d8597a61b..5d2c3f2e9b229 100644
+--- a/doc/man3/EC_POINT_new.pod
++++ b/doc/man3/EC_POINT_new.pod
+@@ -243,7 +243,7 @@ L<EC_GFp_simple_method(3)>, L<d2i_ECPKParameters(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2013-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2013-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ENGINE_add.pod b/doc/man3/ENGINE_add.pod
+index b44c8e591f61d..369900c248c5b 100644
+--- a/doc/man3/ENGINE_add.pod
++++ b/doc/man3/ENGINE_add.pod
+@@ -657,7 +657,7 @@ and should not be used.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2002-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2002-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ERR_get_error.pod b/doc/man3/ERR_get_error.pod
+index bfeaa3d48f847..fc155ad081999 100644
+--- a/doc/man3/ERR_get_error.pod
++++ b/doc/man3/ERR_get_error.pod
+@@ -69,7 +69,7 @@ L<ERR_GET_LIB(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ERR_print_errors.pod b/doc/man3/ERR_print_errors.pod
+index 7f83c1937e5d9..78a4b6a8d9106 100644
+--- a/doc/man3/ERR_print_errors.pod
++++ b/doc/man3/ERR_print_errors.pod
+@@ -49,7 +49,7 @@ L<ERR_get_error(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/ERR_put_error.pod b/doc/man3/ERR_put_error.pod
+index e63494ea59674..ee6a61ffe2c25 100644
+--- a/doc/man3/ERR_put_error.pod
++++ b/doc/man3/ERR_put_error.pod
+@@ -65,7 +65,7 @@ L<ERR_load_strings(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_DigestInit.pod b/doc/man3/EVP_DigestInit.pod
+index b03e52cc54891..a0ed943a3f604 100644
+--- a/doc/man3/EVP_DigestInit.pod
++++ b/doc/man3/EVP_DigestInit.pod
+@@ -443,7 +443,7 @@ The EVP_MD_CTX_set_pkey_ctx() function was added in 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_DigestVerifyInit.pod b/doc/man3/EVP_DigestVerifyInit.pod
+index 984cef4db3151..e7d8c83184458 100644
+--- a/doc/man3/EVP_DigestVerifyInit.pod
++++ b/doc/man3/EVP_DigestVerifyInit.pod
+@@ -104,7 +104,7 @@ were added in OpenSSL 1.0.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_EncodeInit.pod b/doc/man3/EVP_EncodeInit.pod
+index 811110f1bfab0..e8b65d3818907 100644
+--- a/doc/man3/EVP_EncodeInit.pod
++++ b/doc/man3/EVP_EncodeInit.pod
+@@ -151,7 +151,7 @@ L<evp(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_EncryptInit.pod b/doc/man3/EVP_EncryptInit.pod
+index 17d17d5ca095f..0d8a780bb794a 100644
+--- a/doc/man3/EVP_EncryptInit.pod
++++ b/doc/man3/EVP_EncryptInit.pod
+@@ -659,7 +659,7 @@ EVP_CIPHER_CTX_reset().
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_OpenInit.pod b/doc/man3/EVP_OpenInit.pod
+index 2f4693710a282..37223c8abf4c4 100644
+--- a/doc/man3/EVP_OpenInit.pod
++++ b/doc/man3/EVP_OpenInit.pod
+@@ -59,7 +59,7 @@ L<EVP_SealInit(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_PKEY_CTX_ctrl.pod b/doc/man3/EVP_PKEY_CTX_ctrl.pod
+index 9215e943cf6bd..e4753168abf72 100644
+--- a/doc/man3/EVP_PKEY_CTX_ctrl.pod
++++ b/doc/man3/EVP_PKEY_CTX_ctrl.pod
+@@ -459,7 +459,7 @@ macros were added in 1.1.1, other functions were added in OpenSSL 1.0.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_PKEY_CTX_new.pod b/doc/man3/EVP_PKEY_CTX_new.pod
+index 9abf3e1cd4e37..8c3c796f6fdd5 100644
+--- a/doc/man3/EVP_PKEY_CTX_new.pod
++++ b/doc/man3/EVP_PKEY_CTX_new.pod
+@@ -52,7 +52,7 @@ These functions were added in OpenSSL 1.0.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_PKEY_keygen.pod b/doc/man3/EVP_PKEY_keygen.pod
+index 3850fb31e5233..82df153630353 100644
+--- a/doc/man3/EVP_PKEY_keygen.pod
++++ b/doc/man3/EVP_PKEY_keygen.pod
+@@ -196,7 +196,7 @@ in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_SealInit.pod b/doc/man3/EVP_SealInit.pod
+index eeb6d64b0219e..4bee44922d53d 100644
+--- a/doc/man3/EVP_SealInit.pod
++++ b/doc/man3/EVP_SealInit.pod
+@@ -82,7 +82,7 @@ L<RAND(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/EVP_VerifyInit.pod b/doc/man3/EVP_VerifyInit.pod
+index 929b4c6e2c7dd..3c6b2daeca78c 100644
+--- a/doc/man3/EVP_VerifyInit.pod
++++ b/doc/man3/EVP_VerifyInit.pod
+@@ -85,7 +85,7 @@ L<SHA1(3)>, L<dgst(1)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/HMAC.pod b/doc/man3/HMAC.pod
+index 97089c73895c8..27022686f7aa4 100644
+--- a/doc/man3/HMAC.pod
++++ b/doc/man3/HMAC.pod
+@@ -149,7 +149,7 @@ OpenSSL before version 1.0.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OCSP_cert_to_id.pod b/doc/man3/OCSP_cert_to_id.pod
+index cc03452a9f5a8..49393f7329a05 100644
+--- a/doc/man3/OCSP_cert_to_id.pod
++++ b/doc/man3/OCSP_cert_to_id.pod
+@@ -79,7 +79,7 @@ L<OCSP_sendreq_new(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OCSP_resp_find_status.pod b/doc/man3/OCSP_resp_find_status.pod
+index 3c8ed39e74a57..72dcc426c649f 100644
+--- a/doc/man3/OCSP_resp_find_status.pod
++++ b/doc/man3/OCSP_resp_find_status.pod
+@@ -189,7 +189,7 @@ L<OCSP_sendreq_new(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OPENSSL_LH_COMPFUNC.pod b/doc/man3/OPENSSL_LH_COMPFUNC.pod
+index ed884ddbd864c..ae0a4bbf978b7 100644
+--- a/doc/man3/OPENSSL_LH_COMPFUNC.pod
++++ b/doc/man3/OPENSSL_LH_COMPFUNC.pod
+@@ -229,7 +229,7 @@ type checking.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OPENSSL_config.pod b/doc/man3/OPENSSL_config.pod
+index 4e4eef7757217..528eef0cf927c 100644
+--- a/doc/man3/OPENSSL_config.pod
++++ b/doc/man3/OPENSSL_config.pod
+@@ -75,7 +75,7 @@ deprecated in OpenSSL 1.1.0 by OPENSSL_init_crypto().
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2004-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2004-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OPENSSL_ia32cap.pod b/doc/man3/OPENSSL_ia32cap.pod
+index c367f7078951e..73c96d70e698e 100644
+--- a/doc/man3/OPENSSL_ia32cap.pod
++++ b/doc/man3/OPENSSL_ia32cap.pod
+@@ -157,7 +157,7 @@ Not available.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2004-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2004-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OPENSSL_init_crypto.pod b/doc/man3/OPENSSL_init_crypto.pod
+index fe41086cfdf62..3447f5f1138fb 100644
+--- a/doc/man3/OPENSSL_init_crypto.pod
++++ b/doc/man3/OPENSSL_init_crypto.pod
+@@ -264,7 +264,7 @@ and OPENSSL_INIT_free() functions were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OPENSSL_init_ssl.pod b/doc/man3/OPENSSL_init_ssl.pod
+index 56d8f8222f25d..cf4f089114096 100644
+--- a/doc/man3/OPENSSL_init_ssl.pod
++++ b/doc/man3/OPENSSL_init_ssl.pod
+@@ -74,7 +74,7 @@ The OPENSSL_init_ssl() function was added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/OSSL_STORE_open.pod b/doc/man3/OSSL_STORE_open.pod
+index 432ba9da92651..71fdd6932f827 100644
+--- a/doc/man3/OSSL_STORE_open.pod
++++ b/doc/man3/OSSL_STORE_open.pod
+@@ -156,7 +156,7 @@ was introduced in OpenSSL 1.1.1h.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/PEM_read_bio_PrivateKey.pod b/doc/man3/PEM_read_bio_PrivateKey.pod
+index 79bff12618836..233df7fca2170 100644
+--- a/doc/man3/PEM_read_bio_PrivateKey.pod
++++ b/doc/man3/PEM_read_bio_PrivateKey.pod
+@@ -483,7 +483,7 @@ as they will be formally deprecated in a future releases.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/PKCS7_verify.pod b/doc/man3/PKCS7_verify.pod
+index 01e8efc442b16..9e238c565952e 100644
+--- a/doc/man3/PKCS7_verify.pod
++++ b/doc/man3/PKCS7_verify.pod
+@@ -119,7 +119,7 @@ L<ERR_get_error(3)>, L<PKCS7_sign(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2002-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2002-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_DRBG_new.pod b/doc/man3/RAND_DRBG_new.pod
+index 4f76a2b569597..ca52e2f3ddfc4 100644
+--- a/doc/man3/RAND_DRBG_new.pod
++++ b/doc/man3/RAND_DRBG_new.pod
+@@ -117,7 +117,7 @@ The RAND_DRBG functions were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_DRBG_set_callbacks.pod b/doc/man3/RAND_DRBG_set_callbacks.pod
+index 4af628daab0e1..4d04645694ce9 100644
+--- a/doc/man3/RAND_DRBG_set_callbacks.pod
++++ b/doc/man3/RAND_DRBG_set_callbacks.pod
+@@ -136,7 +136,7 @@ The RAND_DRBG functions were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_add.pod b/doc/man3/RAND_add.pod
+index 85ae64bffb175..e4454d44124e4 100644
+--- a/doc/man3/RAND_add.pod
++++ b/doc/man3/RAND_add.pod
+@@ -94,7 +94,7 @@ not be used.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RAND_load_file.pod b/doc/man3/RAND_load_file.pod
+index 3169c78578d45..6ddd2c89b0d6e 100644
+--- a/doc/man3/RAND_load_file.pod
++++ b/doc/man3/RAND_load_file.pod
+@@ -77,7 +77,7 @@ L<RAND(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RSA_blinding_on.pod b/doc/man3/RSA_blinding_on.pod
+index 3d7c0e12c6812..85f4453b5cc8e 100644
+--- a/doc/man3/RSA_blinding_on.pod
++++ b/doc/man3/RSA_blinding_on.pod
+@@ -33,7 +33,7 @@ RSA_blinding_off() returns no value.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RSA_private_encrypt.pod b/doc/man3/RSA_private_encrypt.pod
+index 6e6d9a3d07151..6629fff3c95bb 100644
+--- a/doc/man3/RSA_private_encrypt.pod
++++ b/doc/man3/RSA_private_encrypt.pod
+@@ -64,7 +64,7 @@ L<RSA_sign(3)>, L<RSA_verify(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/RSA_set_method.pod b/doc/man3/RSA_set_method.pod
+index d486ffcdd91fb..449b841ed2ad5 100644
+--- a/doc/man3/RSA_set_method.pod
++++ b/doc/man3/RSA_set_method.pod
+@@ -176,7 +176,7 @@ was replaced to always return NULL in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SHA256_Init.pod b/doc/man3/SHA256_Init.pod
+index 52e89e526af35..f50839db63854 100644
+--- a/doc/man3/SHA256_Init.pod
++++ b/doc/man3/SHA256_Init.pod
+@@ -95,7 +95,7 @@ L<EVP_DigestInit(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CONF_cmd.pod b/doc/man3/SSL_CONF_cmd.pod
+index 1f9e06a4ba33a..900c4f3a56480 100644
+--- a/doc/man3/SSL_CONF_cmd.pod
++++ b/doc/man3/SSL_CONF_cmd.pod
+@@ -694,7 +694,7 @@ B<AllowNoDHEKEX> and B<PrioritizeChaCha> were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2012-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2012-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_dane_enable.pod b/doc/man3/SSL_CTX_dane_enable.pod
+index e504f95a7a3db..6f9514ae77da1 100644
+--- a/doc/man3/SSL_CTX_dane_enable.pod
++++ b/doc/man3/SSL_CTX_dane_enable.pod
+@@ -372,7 +372,7 @@ These functions were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_alpn_select_cb.pod b/doc/man3/SSL_CTX_set_alpn_select_cb.pod
+index 62ad20f0aba17..e90caecda4251 100644
+--- a/doc/man3/SSL_CTX_set_alpn_select_cb.pod
++++ b/doc/man3/SSL_CTX_set_alpn_select_cb.pod
+@@ -187,7 +187,7 @@ L<SSL_CTX_set_tlsext_servername_arg(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_generate_session_id.pod b/doc/man3/SSL_CTX_set_generate_session_id.pod
+index 8d9d1598ab77c..2ad3bf0fbf9df 100644
+--- a/doc/man3/SSL_CTX_set_generate_session_id.pod
++++ b/doc/man3/SSL_CTX_set_generate_session_id.pod
+@@ -128,7 +128,7 @@ L<ssl(7)>, L<SSL_get_version(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_info_callback.pod b/doc/man3/SSL_CTX_set_info_callback.pod
+index a957bf0890f79..cc032f870934a 100644
+--- a/doc/man3/SSL_CTX_set_info_callback.pod
++++ b/doc/man3/SSL_CTX_set_info_callback.pod
+@@ -156,7 +156,7 @@ L<SSL_alert_type_string(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_max_cert_list.pod b/doc/man3/SSL_CTX_set_max_cert_list.pod
+index 893b35d063ab0..3996c97682bc5 100644
+--- a/doc/man3/SSL_CTX_set_max_cert_list.pod
++++ b/doc/man3/SSL_CTX_set_max_cert_list.pod
+@@ -72,7 +72,7 @@ L<SSL_CTX_set_verify(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_mode.pod b/doc/man3/SSL_CTX_set_mode.pod
+index a91648ab226bf..85e3353e0e2c5 100644
+--- a/doc/man3/SSL_CTX_set_mode.pod
++++ b/doc/man3/SSL_CTX_set_mode.pod
+@@ -137,7 +137,7 @@ SSL_MODE_ASYNC was added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_options.pod b/doc/man3/SSL_CTX_set_options.pod
+index 245a7b2b9eb60..969e0366c45a4 100644
+--- a/doc/man3/SSL_CTX_set_options.pod
++++ b/doc/man3/SSL_CTX_set_options.pod
+@@ -368,7 +368,7 @@ were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_psk_client_callback.pod b/doc/man3/SSL_CTX_set_psk_client_callback.pod
+index d24e5411afe1b..0273ccb97a831 100644
+--- a/doc/man3/SSL_CTX_set_psk_client_callback.pod
++++ b/doc/man3/SSL_CTX_set_psk_client_callback.pod
+@@ -168,7 +168,7 @@ were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_read_ahead.pod b/doc/man3/SSL_CTX_set_read_ahead.pod
+index a7d1662edcb35..6d1e8bd5e8e92 100644
+--- a/doc/man3/SSL_CTX_set_read_ahead.pod
++++ b/doc/man3/SSL_CTX_set_read_ahead.pod
+@@ -64,7 +64,7 @@ L<ssl(7)>, L<SSL_pending(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_security_level.pod b/doc/man3/SSL_CTX_set_security_level.pod
+index ba0aa0b9cae69..f85959e7c0452 100644
+--- a/doc/man3/SSL_CTX_set_security_level.pod
++++ b/doc/man3/SSL_CTX_set_security_level.pod
+@@ -174,7 +174,7 @@ These functions were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2014-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2014-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_session_cache_mode.pod b/doc/man3/SSL_CTX_set_session_cache_mode.pod
+index fd863627e1fa9..38603f250dabb 100644
+--- a/doc/man3/SSL_CTX_set_session_cache_mode.pod
++++ b/doc/man3/SSL_CTX_set_session_cache_mode.pod
+@@ -131,7 +131,7 @@ L<SSL_CTX_flush_sessions(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_session_id_context.pod b/doc/man3/SSL_CTX_set_session_id_context.pod
+index 93382d73a14b9..ccd37ba681d3f 100644
+--- a/doc/man3/SSL_CTX_set_session_id_context.pod
++++ b/doc/man3/SSL_CTX_set_session_id_context.pod
+@@ -82,7 +82,7 @@ L<ssl(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_session_ticket_cb.pod b/doc/man3/SSL_CTX_set_session_ticket_cb.pod
+index 19765d2fd4e4f..aa520f4a62619 100644
+--- a/doc/man3/SSL_CTX_set_session_ticket_cb.pod
++++ b/doc/man3/SSL_CTX_set_session_ticket_cb.pod
+@@ -182,7 +182,7 @@ and SSL_SESSION_get_ticket_appdata() functions were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_split_send_fragment.pod b/doc/man3/SSL_CTX_set_split_send_fragment.pod
+index 0853d49475eae..d8fd3f5390c8c 100644
+--- a/doc/man3/SSL_CTX_set_split_send_fragment.pod
++++ b/doc/man3/SSL_CTX_set_split_send_fragment.pod
+@@ -178,7 +178,7 @@ and SSL_SESSION_get_max_fragment_length() functions were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod b/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod
+index d56c0c540b22c..b2637efc1a727 100644
+--- a/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod
++++ b/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod
+@@ -193,7 +193,7 @@ L<SSL_CTX_set_session_id_context(3)>,
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2014-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2014-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_use_psk_identity_hint.pod b/doc/man3/SSL_CTX_use_psk_identity_hint.pod
+index 42acd7fc92f29..b39fc09169ac6 100644
+--- a/doc/man3/SSL_CTX_use_psk_identity_hint.pod
++++ b/doc/man3/SSL_CTX_use_psk_identity_hint.pod
+@@ -147,7 +147,7 @@ were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_alloc_buffers.pod b/doc/man3/SSL_alloc_buffers.pod
+index 8a447d5a58e16..ac3bd814c67cd 100644
+--- a/doc/man3/SSL_alloc_buffers.pod
++++ b/doc/man3/SSL_alloc_buffers.pod
+@@ -57,7 +57,7 @@ L<CRYPTO_set_mem_functions>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_get_all_async_fds.pod b/doc/man3/SSL_get_all_async_fds.pod
+index 35ae178f3aa5b..6fa6ed4a62efd 100644
+--- a/doc/man3/SSL_get_all_async_fds.pod
++++ b/doc/man3/SSL_get_all_async_fds.pod
+@@ -78,7 +78,7 @@ and SSL_get_changed_async_fds() functions were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_new.pod b/doc/man3/SSL_new.pod
+index 7a6c9d4b1a6a2..b8680526b8db5 100644
+--- a/doc/man3/SSL_new.pod
++++ b/doc/man3/SSL_new.pod
+@@ -124,7 +124,7 @@ L<ssl(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_pending.pod b/doc/man3/SSL_pending.pod
+index 6aa59c5412378..eb42b554895eb 100644
+--- a/doc/man3/SSL_pending.pod
++++ b/doc/man3/SSL_pending.pod
+@@ -59,7 +59,7 @@ The SSL_has_pending() function was added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_read.pod b/doc/man3/SSL_read.pod
+index c86fcc8e08718..29ccd9947c32a 100644
+--- a/doc/man3/SSL_read.pod
++++ b/doc/man3/SSL_read.pod
+@@ -142,7 +142,7 @@ The SSL_read_ex() and SSL_peek_ex() functions were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_read_early_data.pod b/doc/man3/SSL_read_early_data.pod
+index 27d210f89bb7d..178bad731f1f9 100644
+--- a/doc/man3/SSL_read_early_data.pod
++++ b/doc/man3/SSL_read_early_data.pod
+@@ -365,7 +365,7 @@ All of the functions described above were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_set1_host.pod b/doc/man3/SSL_set1_host.pod
+index 88dc3532849ab..5754d480c84aa 100644
+--- a/doc/man3/SSL_set1_host.pod
++++ b/doc/man3/SSL_set1_host.pod
+@@ -108,7 +108,7 @@ These functions were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_set_bio.pod b/doc/man3/SSL_set_bio.pod
+index 8a1c8aaf42904..b824b5ae20ac3 100644
+--- a/doc/man3/SSL_set_bio.pod
++++ b/doc/man3/SSL_set_bio.pod
+@@ -104,7 +104,7 @@ SSL_set0_rbio() and SSL_set0_wbio() were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_set_fd.pod b/doc/man3/SSL_set_fd.pod
+index 3a1bb972b86ba..6780d515f91fe 100644
+--- a/doc/man3/SSL_set_fd.pod
++++ b/doc/man3/SSL_set_fd.pod
+@@ -53,7 +53,7 @@ L<SSL_shutdown(3)>, L<ssl(7)> , L<bio(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_set_shutdown.pod b/doc/man3/SSL_set_shutdown.pod
+index de1a71aa966d3..1d08f6c2cf0f9 100644
+--- a/doc/man3/SSL_set_shutdown.pod
++++ b/doc/man3/SSL_set_shutdown.pod
+@@ -71,7 +71,7 @@ L<SSL_clear(3)>, L<SSL_free(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_shutdown.pod b/doc/man3/SSL_shutdown.pod
+index 5b7ef94dd1ddb..a77721c85269e 100644
+--- a/doc/man3/SSL_shutdown.pod
++++ b/doc/man3/SSL_shutdown.pod
+@@ -169,7 +169,7 @@ L<ssl(7)>, L<bio(7)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_state_string.pod b/doc/man3/SSL_state_string.pod
+index ad6ee8fb9e57b..54dfdd6c231fb 100644
+--- a/doc/man3/SSL_state_string.pod
++++ b/doc/man3/SSL_state_string.pod
+@@ -44,7 +44,7 @@ L<ssl(7)>, L<SSL_CTX_set_info_callback(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_want.pod b/doc/man3/SSL_want.pod
+index 6e283dda150c8..4827e7eeac7f0 100644
+--- a/doc/man3/SSL_want.pod
++++ b/doc/man3/SSL_want.pod
+@@ -106,7 +106,7 @@ were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2017 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_write.pod b/doc/man3/SSL_write.pod
+index 8857a87e90708..5e3ce1e7e4dd0 100644
+--- a/doc/man3/SSL_write.pod
++++ b/doc/man3/SSL_write.pod
+@@ -118,7 +118,7 @@ The SSL_write_ex() function was added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/UI_UTIL_read_pw.pod b/doc/man3/UI_UTIL_read_pw.pod
+index 032c6a1916006..a6528a0300aaa 100644
+--- a/doc/man3/UI_UTIL_read_pw.pod
++++ b/doc/man3/UI_UTIL_read_pw.pod
+@@ -62,7 +62,7 @@ L<UI_get_default_method(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/UI_create_method.pod b/doc/man3/UI_create_method.pod
+index 210ebb4743a41..c9295ff52649a 100644
+--- a/doc/man3/UI_create_method.pod
++++ b/doc/man3/UI_create_method.pod
+@@ -210,7 +210,7 @@ and UI_method_get_data_destructor() functions were added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/UI_new.pod b/doc/man3/UI_new.pod
+index 0186632445652..f40b65df40e92 100644
+--- a/doc/man3/UI_new.pod
++++ b/doc/man3/UI_new.pod
+@@ -243,7 +243,7 @@ The UI_dup_user_data() function was added in OpenSSL 1.1.1.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509V3_get_d2i.pod b/doc/man3/X509V3_get_d2i.pod
+index f42bc4006efa9..159948b17029a 100644
+--- a/doc/man3/X509V3_get_d2i.pod
++++ b/doc/man3/X509V3_get_d2i.pod
+@@ -231,7 +231,7 @@ L<X509_verify_cert(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_ALGOR_dup.pod b/doc/man3/X509_ALGOR_dup.pod
+index ceef19a3b5119..de2faf8547afc 100644
+--- a/doc/man3/X509_ALGOR_dup.pod
++++ b/doc/man3/X509_ALGOR_dup.pod
+@@ -58,7 +58,7 @@ The X509_ALGOR_copy() was added in 1.1.1e.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2002-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2002-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_LOOKUP_hash_dir.pod b/doc/man3/X509_LOOKUP_hash_dir.pod
+index 8700b2bd17b91..365d0dea1c76c 100644
+--- a/doc/man3/X509_LOOKUP_hash_dir.pod
++++ b/doc/man3/X509_LOOKUP_hash_dir.pod
+@@ -129,7 +129,7 @@ L<X509_LOOKUP_meth_new(3)>,
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_STORE_CTX_get_error.pod b/doc/man3/X509_STORE_CTX_get_error.pod
+index 1bded017948d7..74a28c07aa53f 100644
+--- a/doc/man3/X509_STORE_CTX_get_error.pod
++++ b/doc/man3/X509_STORE_CTX_get_error.pod
+@@ -328,7 +328,7 @@ L<X509_free(3)>.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2009-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2009-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_STORE_CTX_new.pod b/doc/man3/X509_STORE_CTX_new.pod
+index 4b5c11e38594b..aba7fff781e57 100644
+--- a/doc/man3/X509_STORE_CTX_new.pod
++++ b/doc/man3/X509_STORE_CTX_new.pod
+@@ -164,7 +164,7 @@ The X509_STORE_CTX_get_num_untrusted() function was added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2009-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2009-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_STORE_CTX_set_verify_cb.pod b/doc/man3/X509_STORE_CTX_set_verify_cb.pod
+index cf3fe092c5af4..81fe0b25a9b25 100644
+--- a/doc/man3/X509_STORE_CTX_set_verify_cb.pod
++++ b/doc/man3/X509_STORE_CTX_set_verify_cb.pod
+@@ -202,7 +202,7 @@ and X509_STORE_CTX_get_cleanup() functions were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2009-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2009-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_STORE_set_verify_cb_func.pod b/doc/man3/X509_STORE_set_verify_cb_func.pod
+index 47de27d1c7e67..526790938acd5 100644
+--- a/doc/man3/X509_STORE_set_verify_cb_func.pod
++++ b/doc/man3/X509_STORE_set_verify_cb_func.pod
+@@ -258,7 +258,7 @@ were added in OpenSSL 1.1.0.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2009-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2009-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_VERIFY_PARAM_set_flags.pod b/doc/man3/X509_VERIFY_PARAM_set_flags.pod
+index 66620344ff822..f6f304bf7bd04 100644
+--- a/doc/man3/X509_VERIFY_PARAM_set_flags.pod
++++ b/doc/man3/X509_VERIFY_PARAM_set_flags.pod
+@@ -379,7 +379,7 @@ The X509_VERIFY_PARAM_get_hostflags() function was added in OpenSSL 1.1.0i.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2009-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2009-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_check_ca.pod b/doc/man3/X509_check_ca.pod
+index ea8008a69f061..b70ecb787a689 100644
+--- a/doc/man3/X509_check_ca.pod
++++ b/doc/man3/X509_check_ca.pod
+@@ -35,7 +35,7 @@ L<X509_check_purpose(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_check_host.pod b/doc/man3/X509_check_host.pod
+index 0e27dda8457e2..b8bdd4c831560 100644
+--- a/doc/man3/X509_check_host.pod
++++ b/doc/man3/X509_check_host.pod
+@@ -150,7 +150,7 @@ These functions were added in OpenSSL 1.0.2.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2012-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2012-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_check_issued.pod b/doc/man3/X509_check_issued.pod
+index 507198698cc10..55f75ac84bb47 100644
+--- a/doc/man3/X509_check_issued.pod
++++ b/doc/man3/X509_check_issued.pod
+@@ -36,7 +36,7 @@ L<verify(1)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509_get0_signature.pod b/doc/man3/X509_get0_signature.pod
+index 2fe2fef61bfac..99565e2a1d800 100644
+--- a/doc/man3/X509_get0_signature.pod
++++ b/doc/man3/X509_get0_signature.pod
+@@ -132,7 +132,7 @@ were added in OpenSSL 1.1.1e.
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/X509v3_get_ext_by_NID.pod b/doc/man3/X509v3_get_ext_by_NID.pod
+index 20f17936454c5..67a7df58823db 100644
+--- a/doc/man3/X509v3_get_ext_by_NID.pod
++++ b/doc/man3/X509v3_get_ext_by_NID.pod
+@@ -132,7 +132,7 @@ L<X509V3_get_d2i(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/d2i_DHparams.pod b/doc/man3/d2i_DHparams.pod
+index befcafa8a16e3..5be0c2986e53a 100644
+--- a/doc/man3/d2i_DHparams.pod
++++ b/doc/man3/d2i_DHparams.pod
+@@ -32,7 +32,7 @@ L<d2i_X509(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man5/x509v3_config.pod b/doc/man5/x509v3_config.pod
+index 9407d8bedac0e..5c0caa5b2bf69 100644
+--- a/doc/man5/x509v3_config.pod
++++ b/doc/man5/x509v3_config.pod
+@@ -534,7 +534,7 @@ L<ASN1_generate_nconf(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2004-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2004-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man7/SM2.pod b/doc/man7/SM2.pod
+index 73960fe70b69b..43786749b1eb7 100644
+--- a/doc/man7/SM2.pod
++++ b/doc/man7/SM2.pod
+@@ -69,7 +69,7 @@ L<EVP_MD_CTX_set_pkey_ctx(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2018-2019 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2018-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man7/evp.pod b/doc/man7/evp.pod
+index cd2df206cbab9..fd8d6c7fe38d0 100644
+--- a/doc/man7/evp.pod
++++ b/doc/man7/evp.pod
+@@ -104,7 +104,7 @@ L<ENGINE_by_id(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man7/ossl_store.pod b/doc/man7/ossl_store.pod
+index e9652cff143dc..b70619685103e 100644
+--- a/doc/man7/ossl_store.pod
++++ b/doc/man7/ossl_store.pod
+@@ -77,7 +77,7 @@ L<OSSL_STORE_SEARCH(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/fuzz/asn1.c b/fuzz/asn1.c
+index d3148c0b31496..9fa5f20b54b71 100644
+--- a/fuzz/asn1.c
++++ b/fuzz/asn1.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL licenses, (the "License");
+  * you may not use this file except in compliance with the License.
+diff --git a/include/openssl/bn.h b/include/openssl/bn.h
+index 88091df6938cc..d87766049a42d 100644
+--- a/include/openssl/bn.h
++++ b/include/openssl/bn.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/include/openssl/e_os2.h b/include/openssl/e_os2.h
+index c7e637c4a46ff..cf308eee2cd25 100644
+--- a/include/openssl/e_os2.h
++++ b/include/openssl/e_os2.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/include/openssl/ec.h b/include/openssl/ec.h
+index ca86ec15c5a52..44cc139966ef1 100644
+--- a/include/openssl/ec.h
++++ b/include/openssl/ec.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2002-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2002-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/include/openssl/opensslconf.h.in b/include/openssl/opensslconf.h.in
+index ee40809aed05d..06270922c2aca 100644
+--- a/include/openssl/opensslconf.h.in
++++ b/include/openssl/opensslconf.h.in
+@@ -1,7 +1,7 @@
+ /*
+  * {- join("\n * ", @autowarntext) -}
+  *
+- * Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/include/openssl/ssl.h b/include/openssl/ssl.h
+index b2cd11f80c00f..fd0c5a99967ff 100644
+--- a/include/openssl/ssl.h
++++ b/include/openssl/ssl.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+diff --git a/include/openssl/ssl3.h b/include/openssl/ssl3.h
+index 407db0b5f0aba..07effba287d37 100644
+--- a/include/openssl/ssl3.h
++++ b/include/openssl/ssl3.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/include/openssl/x509.h b/include/openssl/x509.h
+index e63d043e5f593..b97ec342e2c9c 100644
+--- a/include/openssl/x509.h
++++ b/include/openssl/x509.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/include/openssl/x509_vfy.h b/include/openssl/x509_vfy.h
+index 18186c9a98d76..25c79f1be2f01 100644
+--- a/include/openssl/x509_vfy.h
++++ b/include/openssl/x509_vfy.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/bio_ssl.c b/ssl/bio_ssl.c
+index efa23bf1b1ef7..53129bfb88111 100644
+--- a/ssl/bio_ssl.c
++++ b/ssl/bio_ssl.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/record/ssl3_buffer.c b/ssl/record/ssl3_buffer.c
+index 56c0d78b12911..9b2a6964c6891 100644
+--- a/ssl/record/ssl3_buffer.c
++++ b/ssl/record/ssl3_buffer.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2017 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/ssl_conf.c b/ssl/ssl_conf.c
+index 3890d16fc95cc..0a3fef7c8c14b 100644
+--- a/ssl/ssl_conf.c
++++ b/ssl/ssl_conf.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2012-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2012-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/ssl_rsa.c b/ssl/ssl_rsa.c
+index 51abd27e27a7c..6457c0c0efa37 100644
+--- a/ssl/ssl_rsa.c
++++ b/ssl/ssl_rsa.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/t1_trce.c b/ssl/t1_trce.c
+index edd839a3a70da..e2c397b756575 100644
+--- a/ssl/t1_trce.c
++++ b/ssl/t1_trce.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2012-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2012-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/bioprinttest.c b/test/bioprinttest.c
+index e97de03b2db6c..40218e3fadad1 100644
+--- a/test/bioprinttest.c
++++ b/test/bioprinttest.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/drbgtest.c b/test/drbgtest.c
+index e7a7710790c61..a9ba5b49393be 100644
+--- a/test/drbgtest.c
++++ b/test/drbgtest.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2011-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2011-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/ec_internal_test.c b/test/ec_internal_test.c
+index d1eede3a7ffba..5b708e201c230 100644
+--- a/test/ec_internal_test.c
++++ b/test/ec_internal_test.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2019-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the Apache License 2.0 (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/ectest.c b/test/ectest.c
+index d33285ae14294..9bdbf70afb402 100644
+--- a/test/ectest.c
++++ b/test/ectest.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/test/handshake_helper.c b/test/handshake_helper.c
+index 347f6b49eddaa..167447b20e603 100644
+--- a/test/handshake_helper.c
++++ b/test/handshake_helper.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/recipes/04-test_pem.t b/test/recipes/04-test_pem.t
+index e26127564f63d..4f24011eeea39 100644
+--- a/test/recipes/04-test_pem.t
++++ b/test/recipes/04-test_pem.t
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2017 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/recipes/05-test_cmac.t b/test/recipes/05-test_cmac.t
+index 499f713f93dfa..da4272c7bd46d 100644
+--- a/test/recipes/05-test_cmac.t
++++ b/test/recipes/05-test_cmac.t
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the Apache License 2.0 (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/recipes/15-test_ec.t b/test/recipes/15-test_ec.t
+index 7bce442a44734..87301665acbb6 100644
+--- a/test/recipes/15-test_ec.t
++++ b/test/recipes/15-test_ec.t
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/recipes/20-test_dgst.t b/test/recipes/20-test_dgst.t
+index 1080770f53a35..13c2b3af4bc68 100644
+--- a/test/recipes/20-test_dgst.t
++++ b/test/recipes/20-test_dgst.t
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2017 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the Apache License 2.0 (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/recipes/25-test_req.t b/test/recipes/25-test_req.t
+index 52260d6e56a97..5e1ea308a2f1f 100644
+--- a/test/recipes/25-test_req.t
++++ b/test/recipes/25-test_req.t
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/tls13encryptiontest.c b/test/tls13encryptiontest.c
+index dbe80a20fa0fa..3625db9220f3c 100644
+--- a/test/tls13encryptiontest.c
++++ b/test/tls13encryptiontest.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/util/mkrc.pl b/util/mkrc.pl
+index ee61b9e5983b8..18bde4d01a4c6 100755
+--- a/util/mkrc.pl
++++ b/util/mkrc.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy

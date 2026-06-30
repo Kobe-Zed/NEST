@@ -1,0 +1,28 @@
+From 316fe11b0a0a6a3c7e3ff72129f09f3ef01bab07 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Sun, 25 Nov 2018 00:52:24 +0100
+Subject: [PATCH] VMS build: in descrip.mms.tmpl's src2obj, do .S -> .asm too
+
+We only convert lowercase .s to .asm, that turned out not to be sufficient.
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/7703)
+
+(cherry picked from commit c739e676ebc6e7f66aabee1ac3d2040b3103a890)
+---
+ Configurations/descrip.mms.tmpl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Configurations/descrip.mms.tmpl b/Configurations/descrip.mms.tmpl
+index 40876bdf88aa2..dfea89de64232 100644
+--- a/Configurations/descrip.mms.tmpl
++++ b/Configurations/descrip.mms.tmpl
+@@ -820,7 +820,7 @@ EOF
+ 
+   sub src2obj {
+       my %args = @_;
+-      my @srcs = map { (my $x = $_) =~ s/\.s$/.asm/; $x
++      my @srcs = map { (my $x = $_) =~ s/\.[sS]$/.asm/; $x
+                      } ( @{$args{srcs}} );
+       (my $obj = $args{obj}) =~ s|\.o$||;
+       my $deps = join(", -\n\t\t", @srcs, @{$args{deps}});

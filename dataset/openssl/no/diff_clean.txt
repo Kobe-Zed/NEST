@@ -1,0 +1,531 @@
+diff --git a/apps/apps.c b/apps/apps.c
+index 1a92271595..db5b48e4cf 100644
+--- a/apps/apps.c
++++ b/apps/apps.c
+@@ -309,0 +310,2 @@ int password_callback(char *buf, int bufsiz, int verify, PW_CB_DATA *cb_tmp)
++        else if (!verify)
++            pw_min_len = 0;
+diff --git a/apps/x509.c b/apps/x509.c
+index 1043eba0c8..1f53504209 100644
+--- a/apps/x509.c
++++ b/apps/x509.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -592,0 +593,2 @@ int x509_main(int argc, char **argv)
++        if (!X509_set_issuer_name(x, X509_get_subject_name(xca)))
++            goto end;
+@@ -990,2 +991,0 @@ static int x509_certify(X509_STORE *ctx, const char *CAfile, const EVP_MD *diges
+-    if (!X509_set_issuer_name(x, X509_get_subject_name(xca)))
+-        goto end;
+diff --git a/crypto/bn/bn_div.c b/crypto/bn/bn_div.c
+index 0da9f39b31..4273618825 100644
+--- a/crypto/bn/bn_div.c
++++ b/crypto/bn/bn_div.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -449,2 +449,4 @@ int bn_div_fixed_top(BIGNUM *dv, BIGNUM *rm, const BIGNUM *num,
+-    if (rm != NULL)
+-        bn_rshift_fixed_top(rm, snum, norm_shift);
++
++    if (rm != NULL && bn_rshift_fixed_top(rm, snum, norm_shift) == 0)
++        goto err;
++
+diff --git a/crypto/bn/bn_exp.c b/crypto/bn/bn_exp.c
+index 9531acfc3c..8c54ab005c 100644
+--- a/crypto/bn/bn_exp.c
++++ b/crypto/bn/bn_exp.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -190,0 +191,2 @@ int BN_mod_exp_recp(BIGNUM *r, const BIGNUM *a, const BIGNUM *p,
++    BN_RECP_CTX_init(&recp);
++
+@@ -197 +198,0 @@ int BN_mod_exp_recp(BIGNUM *r, const BIGNUM *a, const BIGNUM *p,
+-    BN_RECP_CTX_init(&recp);
+diff --git a/crypto/ec/curve448/curve448.c b/crypto/ec/curve448/curve448.c
+index 12d97f0679..3d4db44564 100644
+--- a/crypto/ec/curve448/curve448.c
++++ b/crypto/ec/curve448/curve448.c
+@@ -2 +2 @@
+- * Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -579,0 +580 @@ static int recode_wnaf(struct smvt_control *control,
++            assert(pos < 32);       /* can't fail since current & 0xFFFF != 0 */
+diff --git a/crypto/ec/ecp_nistz256.c b/crypto/ec/ecp_nistz256.c
+index 5005249b05..cfad3e15b0 100644
+--- a/crypto/ec/ecp_nistz256.c
++++ b/crypto/ec/ecp_nistz256.c
+@@ -2 +2 @@
+- * Copyright 2014-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2014-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -975,0 +976 @@ __owur static int ecp_nistz256_points_mul(const EC_GROUP *group,
++    memset(&p, 0, sizeof(p));
+diff --git a/crypto/engine/eng_dyn.c b/crypto/engine/eng_dyn.c
+index 6a0ddc162d..27d7b893cd 100644
+--- a/crypto/engine/eng_dyn.c
++++ b/crypto/engine/eng_dyn.c
+@@ -395,0 +396,20 @@ static int int_load(dynamic_data_ctx *ctx)
++/*
++ * Unfortunately the version checker does not distinguish between
++ * engines built for openssl 1.1.x and openssl 3.x, but loading
++ * an engine that is built for openssl 3.x will cause a fatal
++ * error.  Detect such engines, since EVP_PKEY_get_base_id is exported
++ * as a function in openssl 3.x, while it is named EVP_PKEY_base_id
++ * in openssl 1.1.x.  Therefore we take the presence of that symbol
++ * as an indication that the engine will be incompatible.
++ */
++static int using_libcrypto_3(dynamic_data_ctx *ctx)
++{
++    int ret;
++
++    ERR_set_mark();
++    ret = DSO_bind_func(ctx->dynamic_dso, "EVP_PKEY_get_base_id") != NULL;
++    ERR_pop_to_mark();
++
++    return ret;
++}
++
+@@ -445,8 +465 @@ static int dynamic_load(ENGINE *e, dynamic_data_ctx *ctx)
+-         * old.
+-         * Unfortunately the version checker does not distinguish between
+-         * engines built for openssl 1.1.x and openssl 3.x, but loading
+-         * an engine that is built for openssl 3.x will cause a fatal
+-         * error.  Detect such engines, since EVP_PKEY_get_base_id is exported
+-         * as a function in openssl 3.x, while it is named EVP_PKEY_base_id
+-         * in openssl 1.1.x.  Therefore we take the presence of that symbol
+-         * as an indication that the engine will be incompatible.
++         * old. Also fail if this is engine for openssl 3.x.
+@@ -454,3 +467 @@ static int dynamic_load(ENGINE *e, dynamic_data_ctx *ctx)
+-        if (vcheck_res < OSSL_DYNAMIC_OLDEST
+-                || DSO_bind_func(ctx->dynamic_dso,
+-                                 "EVP_PKEY_get_base_id") != NULL) {
++        if (vcheck_res < OSSL_DYNAMIC_OLDEST || using_libcrypto_3(ctx)) {
+diff --git a/crypto/err/err.c b/crypto/err/err.c
+index bd116e249a..239a3cea9c 100644
+--- a/crypto/err/err.c
++++ b/crypto/err/err.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -25,0 +26 @@
++#ifndef OPENSSL_NO_ERR
+@@ -26,0 +28 @@ static int err_load_strings(const ERR_STRING_DATA *str);
++#endif
+@@ -79 +81 @@ static ERR_STRING_DATA ERR_str_functs[] = {
+-# ifdef OPENSSL_SYS_WINDOWS
++#ifdef OPENSSL_SYS_WINDOWS
+@@ -81 +83 @@ static ERR_STRING_DATA ERR_str_functs[] = {
+-# endif
++#endif
+@@ -144 +146 @@ static CRYPTO_ONCE err_string_init = CRYPTO_ONCE_STATIC_INIT;
+-static CRYPTO_RWLOCK *err_string_lock;
++static CRYPTO_RWLOCK *err_string_lock = NULL;
+@@ -145,0 +148 @@ static CRYPTO_RWLOCK *err_string_lock;
++#ifndef OPENSSL_NO_ERR
+@@ -146,0 +150 @@ static ERR_STRING_DATA *int_err_get_item(const ERR_STRING_DATA *);
++#endif
+@@ -151,0 +156 @@ static ERR_STRING_DATA *int_err_get_item(const ERR_STRING_DATA *);
++#ifndef OPENSSL_NO_ERR
+@@ -152,0 +158 @@ static LHASH_OF(ERR_STRING_DATA) *int_error_hash = NULL;
++#endif
+@@ -158,0 +165 @@ static unsigned long get_error_values(int inc, int top, const char **file,
++#ifndef OPENSSL_NO_ERR
+@@ -187 +193,0 @@ static ERR_STRING_DATA *int_err_get_item(const ERR_STRING_DATA *d)
+-#ifndef OPENSSL_NO_ERR
+@@ -301,0 +308 @@ DEFINE_RUN_ONCE_STATIC(do_err_strings_init)
++#ifndef OPENSSL_NO_ERR
+@@ -308,0 +316 @@ DEFINE_RUN_ONCE_STATIC(do_err_strings_init)
++#endif
+@@ -317,0 +326 @@ void err_cleanup(void)
++#ifndef OPENSSL_NO_ERR
+@@ -319,0 +329 @@ void err_cleanup(void)
++#endif
+@@ -321,0 +332 @@ void err_cleanup(void)
++#ifndef OPENSSL_NO_ERR
+@@ -344,0 +356 @@ static int err_load_strings(const ERR_STRING_DATA *str)
++#endif
+@@ -362,0 +375 @@ int ERR_load_strings(int lib, ERR_STRING_DATA *str)
++#ifndef OPENSSL_NO_ERR
+@@ -367,0 +381,2 @@ int ERR_load_strings(int lib, ERR_STRING_DATA *str)
++#endif
++
+@@ -372,0 +388 @@ int ERR_load_strings_const(const ERR_STRING_DATA *str)
++#ifndef OPENSSL_NO_ERR
+@@ -375,0 +392,2 @@ int ERR_load_strings_const(const ERR_STRING_DATA *str)
++#endif
++
+@@ -380,0 +399 @@ int ERR_unload_strings(int lib, ERR_STRING_DATA *str)
++#ifndef OPENSSL_NO_ERR
+@@ -391,0 +411 @@ int ERR_unload_strings(int lib, ERR_STRING_DATA *str)
++#endif
+@@ -398,2 +418 @@ void err_free_strings_int(void)
+-    if (!RUN_ONCE(&err_string_init, do_err_strings_init))
+-        return;
++    /* obsolete */
+@@ -638,0 +658 @@ const char *ERR_lib_error_string(unsigned long e)
++#ifndef OPENSSL_NO_ERR
+@@ -649,0 +670,3 @@ const char *ERR_lib_error_string(unsigned long e)
++#else
++    return NULL;
++#endif
+@@ -653,0 +677 @@ const char *ERR_func_error_string(unsigned long e)
++#ifndef OPENSSL_NO_ERR
+@@ -665,0 +690,3 @@ const char *ERR_func_error_string(unsigned long e)
++#else
++    return NULL;
++#endif
+@@ -669,0 +697 @@ const char *ERR_reason_error_string(unsigned long e)
++#ifndef OPENSSL_NO_ERR
+@@ -685,0 +714,3 @@ const char *ERR_reason_error_string(unsigned long e)
++#else
++    return NULL;
++#endif
+diff --git a/crypto/evp/evp_enc.c b/crypto/evp/evp_enc.c
+index d835968f25..e756624b2c 100644
+--- a/crypto/evp/evp_enc.c
++++ b/crypto/evp/evp_enc.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -284 +284 @@ int EVP_DecryptInit_ex(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+-int is_partially_overlapping(const void *ptr1, const void *ptr2, int len)
++int is_partially_overlapping(const void *ptr1, const void *ptr2, size_t len)
+@@ -302 +302,2 @@ static int evp_EncryptDecryptUpdate(EVP_CIPHER_CTX *ctx,
+-    int i, j, bl, cmpl = inl;
++    int i, j, bl;
++    size_t cmpl = (size_t)inl;
+@@ -467 +468 @@ int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out, int *outl,
+-    int fix_len, cmpl = inl;
++    int fix_len;
+@@ -468,0 +470 @@ int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out, int *outl,
++    size_t cmpl = (size_t)inl;
+diff --git a/crypto/evp/evp_local.h b/crypto/evp/evp_local.h
+index f1589d6828..b59beee49f 100644
+--- a/crypto/evp/evp_local.h
++++ b/crypto/evp/evp_local.h
+@@ -2 +2 @@
+- * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -68 +68 @@ DEFINE_STACK_OF(EVP_PBE_CTL)
+-int is_partially_overlapping(const void *ptr1, const void *ptr2, int len);
++int is_partially_overlapping(const void *ptr1, const void *ptr2, size_t len);
+diff --git a/crypto/init.c b/crypto/init.c
+index 1b0d523bea..b23af7977c 100644
+--- a/crypto/init.c
++++ b/crypto/init.c
+@@ -2 +2 @@
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -214 +214 @@ static CRYPTO_ONCE load_crypto_strings = CRYPTO_ONCE_STATIC_INIT;
+-static int load_crypto_strings_inited = 0;
++
+@@ -228 +227,0 @@ DEFINE_RUN_ONCE_STATIC(ossl_init_load_crypto_strings)
+-    load_crypto_strings_inited = 1;
+@@ -552,8 +550,0 @@ void OPENSSL_cleanup(void)
+-    if (load_crypto_strings_inited) {
+-#ifdef OPENSSL_INIT_DEBUG
+-        fprintf(stderr, "OPENSSL_INIT: OPENSSL_cleanup: "
+-                        "err_free_strings_int()\n");
+-#endif
+-        err_free_strings_int();
+-    }
+-
+diff --git a/crypto/s390x_arch.h b/crypto/s390x_arch.h
+index 4d2cc02eb3..64e7ebb566 100644
+--- a/crypto/s390x_arch.h
++++ b/crypto/s390x_arch.h
+@@ -2 +2 @@
+- * Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -49,0 +50,3 @@ struct OPENSSL_s390xcap_st {
++#if defined(__GNUC__) && defined(__linux)
++__attribute__ ((visibility("hidden")))
++#endif
+diff --git a/crypto/s390xcap.c b/crypto/s390xcap.c
+index 5d58b2d807..1097c703b4 100644
+--- a/crypto/s390xcap.c
++++ b/crypto/s390xcap.c
+@@ -2 +2 @@
+- * Copyright 2010-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2010-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -28,0 +29,3 @@ struct OPENSSL_s390xcap_st OPENSSL_s390xcap_P;
++#if defined(__GNUC__) && defined(__linux)
++__attribute__ ((visibility("hidden")))
++#endif
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index c486264470..bd9dc92091 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -2 +2 @@
+- * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -42,2 +42,2 @@ extern "C" {
+-# define OPENSSL_VERSION_NUMBER  0x101010efL
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1n  15 Mar 2022"
++# define OPENSSL_VERSION_NUMBER  0x101010ffL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1o  3 May 2022"
+diff --git a/ssl/s3_enc.c b/ssl/s3_enc.c
+index 8a89f512fe..7b119b452f 100644
+--- a/ssl/s3_enc.c
++++ b/ssl/s3_enc.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -591,0 +592,2 @@ int ssl3_alert_code(int code)
++    case SSL_AD_MISSING_EXTENSION:
++        return SSL_AD_HANDSHAKE_FAILURE;
+diff --git a/ssl/ssl_init.c b/ssl/ssl_init.c
+index d083d95970..a5d45480c9 100644
+--- a/ssl/ssl_init.c
++++ b/ssl/ssl_init.c
+@@ -2 +2 @@
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -119 +119 @@ static CRYPTO_ONCE ssl_strings = CRYPTO_ONCE_STATIC_INIT;
+-static int ssl_strings_inited = 0;
++
+@@ -132 +131,0 @@ DEFINE_RUN_ONCE_STATIC(ossl_init_load_ssl_strings)
+-    ssl_strings_inited = 1;
+@@ -160,14 +158,0 @@ static void ssl_library_stop(void)
+-
+-    if (ssl_strings_inited) {
+-#ifdef OPENSSL_INIT_DEBUG
+-        fprintf(stderr, "OPENSSL_INIT: ssl_library_stop: "
+-                "err_free_strings_int()\n");
+-#endif
+-        /*
+-         * If both crypto and ssl error strings are inited we will end up
+-         * calling err_free_strings_int() twice - but that's ok. The second
+-         * time will be a no-op. It's easier to do that than to try and track
+-         * between the two libraries whether they have both been inited.
+-         */
+-        err_free_strings_int();
+-    }
+diff --git a/ssl/ssl_lib.c b/ssl/ssl_lib.c
+index 9c411a3293..25a1a44785 100644
+--- a/ssl/ssl_lib.c
++++ b/ssl/ssl_lib.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -2086,0 +2087 @@ int SSL_shutdown(SSL *s)
++            memset(&args, 0, sizeof(args));
+@@ -3711,0 +3713 @@ int SSL_do_handshake(SSL *s)
++            memset(&args, 0, sizeof(args));
+diff --git a/ssl/ssl_txt.c b/ssl/ssl_txt.c
+index 457bc8b3c2..759e1873e6 100644
+--- a/ssl/ssl_txt.c
++++ b/ssl/ssl_txt.c
+@@ -2 +2 @@
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -133 +133 @@ int SSL_SESSION_print(BIO *bp, const SSL_SESSION *x)
+-        if (BIO_printf(bp, "\n    Start Time: %ld", x->time) <= 0)
++        if (BIO_printf(bp, "\n    Start Time: %lld", (long long)x->time) <= 0)
+@@ -137 +137 @@ int SSL_SESSION_print(BIO *bp, const SSL_SESSION *x)
+-        if (BIO_printf(bp, "\n    Timeout   : %ld (sec)", x->timeout) <= 0)
++        if (BIO_printf(bp, "\n    Timeout   : %lld (sec)", (long long)x->timeout) <= 0)
+diff --git a/ssl/statem/statem_clnt.c b/ssl/statem/statem_clnt.c
+index d1a3969812..d19c44e8d9 100644
+--- a/ssl/statem/statem_clnt.c
++++ b/ssl/statem/statem_clnt.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -1424,0 +1425,5 @@ MSG_PROCESS_RETURN tls_process_server_hello(SSL *s, PACKET *pkt)
++        if (s->hello_retry_request != SSL_HRR_NONE) {
++            SSLfatal(s, SSL_AD_UNEXPECTED_MESSAGE,
++                     SSL_F_TLS_PROCESS_SERVER_HELLO, SSL_R_UNEXPECTED_MESSAGE);
++            goto err;
++        }
+diff --git a/ssl/statem/statem_dtls.c b/ssl/statem/statem_dtls.c
+index 8e3fb686ee..8fe6cea723 100644
+--- a/ssl/statem/statem_dtls.c
++++ b/ssl/statem/statem_dtls.c
+@@ -2 +2 @@
+- * Copyright 2005-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2005-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -221,2 +221,2 @@ int dtls1_do_write(SSL *s, int type)
+-        if (len > s->max_send_fragment)
+-            len = s->max_send_fragment;
++        if (len > ssl_get_max_send_fragment(s))
++            len = ssl_get_max_send_fragment(s);
+@@ -244 +244 @@ int dtls1_do_write(SSL *s, int type)
+-        if (ret < 0) {
++        if (ret <= 0) {
+diff --git a/ssl/statem/statem_srvr.c b/ssl/statem/statem_srvr.c
+index d701c46b43..43f77a5899 100644
+--- a/ssl/statem/statem_srvr.c
++++ b/ssl/statem/statem_srvr.c
+@@ -2 +2 @@
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -3822,0 +3823,2 @@ static int create_ticket_prequel(SSL *s, WPACKET *pkt, uint32_t age_add,
++    uint32_t timeout = (uint32_t)s->session->timeout;
++
+@@ -3824,2 +3826 @@ static int create_ticket_prequel(SSL *s, WPACKET *pkt, uint32_t age_add,
+-     * Ticket lifetime hint: For TLSv1.2 this is advisory only and we leave this
+-     * unspecified for resumed session (for simplicity).
++     * Ticket lifetime hint:
+@@ -3827 +3828,3 @@ static int create_ticket_prequel(SSL *s, WPACKET *pkt, uint32_t age_add,
+-     * timeout.
++     * timeout, limited to a 1 week period per RFC8446.
++     * For TLSv1.2 this is advisory only and we leave this unspecified for
++     * resumed session (for simplicity).
+@@ -3829,3 +3832,9 @@ static int create_ticket_prequel(SSL *s, WPACKET *pkt, uint32_t age_add,
+-    if (!WPACKET_put_bytes_u32(pkt,
+-                               (s->hit && !SSL_IS_TLS13(s))
+-                               ? 0 : s->session->timeout)) {
++#define ONE_WEEK_SEC (7 * 24 * 60 * 60)
++
++    if (SSL_IS_TLS13(s)) {
++        if (s->session->timeout > ONE_WEEK_SEC)
++            timeout = ONE_WEEK_SEC;
++    } else if (s->hit)
++        timeout = 0;
++
++    if (!WPACKET_put_bytes_u32(pkt, timeout)) {
+diff --git a/ssl/t1_enc.c b/ssl/t1_enc.c
+index c85c0b0310..f8e53d4efc 100644
+--- a/ssl/t1_enc.c
++++ b/ssl/t1_enc.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -674,0 +675,2 @@ int tls1_alert_code(int code)
++    case SSL_AD_MISSING_EXTENSION:
++        return SSL_AD_HANDSHAKE_FAILURE;
+diff --git a/test/dtls_mtu_test.c b/test/dtls_mtu_test.c
+index f20edf02d2..62b44be742 100644
+--- a/test/dtls_mtu_test.c
++++ b/test/dtls_mtu_test.c
+@@ -2 +2 @@
+- * Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -188 +187,0 @@ static int run_mtu_tests(void)
+-    bio_s_mempacket_test_free();
+@@ -191,0 +191,41 @@ static int run_mtu_tests(void)
++static int test_server_mtu_larger_than_max_fragment_length(void)
++{
++    SSL_CTX *ctx = NULL;
++    SSL *srvr_ssl = NULL, *clnt_ssl = NULL;
++    int rv = 0;
++
++    if (!TEST_ptr(ctx = SSL_CTX_new(DTLS_method())))
++        goto end;
++
++    SSL_CTX_set_psk_server_callback(ctx, srvr_psk_callback);
++    SSL_CTX_set_psk_client_callback(ctx, clnt_psk_callback);
++
++#ifndef OPENSSL_NO_DH
++    if (!TEST_true(SSL_CTX_set_dh_auto(ctx, 1)))
++        goto end;
++#endif
++
++    if (!TEST_true(create_ssl_objects(ctx, ctx, &srvr_ssl, &clnt_ssl,
++                                      NULL, NULL)))
++        goto end;
++
++    SSL_set_options(srvr_ssl, SSL_OP_NO_QUERY_MTU);
++    if (!TEST_true(DTLS_set_link_mtu(srvr_ssl, 1500)))
++        goto end;
++
++    SSL_set_tlsext_max_fragment_length(clnt_ssl,
++                                       TLSEXT_max_fragment_length_512);
++
++    if (!TEST_true(create_ssl_connection(srvr_ssl, clnt_ssl,
++                                         SSL_ERROR_NONE)))
++        goto end;
++
++    rv = 1;
++
++ end:
++    SSL_free(clnt_ssl);
++    SSL_free(srvr_ssl);
++    SSL_CTX_free(ctx);
++    return rv;
++}
++
+@@ -194,0 +235 @@ int setup_tests(void)
++    ADD_TEST(test_server_mtu_larger_than_max_fragment_length);
+@@ -196,0 +238,5 @@ int setup_tests(void)
++
++void cleanup_tests(void)
++{
++    bio_s_mempacket_test_free();
++}
+diff --git a/test/sslapitest.c b/test/sslapitest.c
+index 21322ceec5..6b5d9449a0 100644
+--- a/test/sslapitest.c
++++ b/test/sslapitest.c
+@@ -2 +2 @@
+- * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -6736,0 +6737,63 @@ end:
++
++/*
++ * Test that the lifetime hint of a TLSv1.3 ticket is no more than 1 week
++ * 0 = TLSv1.2
++ * 1 = TLSv1.3
++ */
++static int test_ticket_lifetime(int idx)
++{
++    SSL_CTX *cctx = NULL, *sctx = NULL;
++    SSL *clientssl = NULL, *serverssl = NULL;
++    int testresult = 0;
++    int version = TLS1_3_VERSION;
++
++#define ONE_WEEK_SEC (7 * 24 * 60 * 60)
++#define TWO_WEEK_SEC (2 * ONE_WEEK_SEC)
++
++    if (idx == 0) {
++#ifdef OPENSSL_NO_TLS1_2
++        TEST_info("Skipping: TLS 1.2 is disabled.");
++        return 1;
++#else
++        version = TLS1_2_VERSION;
++#endif
++    }
++
++    if (!TEST_true(create_ssl_ctx_pair(TLS_server_method(),
++                                       TLS_client_method(), version, version,
++                                       &sctx, &cctx, cert, privkey)))
++        goto end;
++
++    if (!TEST_true(create_ssl_objects(sctx, cctx, &serverssl,
++                                      &clientssl, NULL, NULL)))
++        goto end;
++
++    /*
++     * Set the timeout to be more than 1 week
++     * make sure the returned value is the default
++     */
++    if (!TEST_long_eq(SSL_CTX_set_timeout(sctx, TWO_WEEK_SEC),
++                      SSL_get_default_timeout(serverssl)))
++        goto end;
++
++    if (!TEST_true(create_ssl_connection(serverssl, clientssl, SSL_ERROR_NONE)))
++        goto end;
++
++    if (idx == 0) {
++        /* TLSv1.2 uses the set value */
++        if (!TEST_ulong_eq(SSL_SESSION_get_ticket_lifetime_hint(SSL_get_session(clientssl)), TWO_WEEK_SEC))
++            goto end;
++    } else {
++        /* TLSv1.3 uses the limited value */
++        if (!TEST_ulong_le(SSL_SESSION_get_ticket_lifetime_hint(SSL_get_session(clientssl)), ONE_WEEK_SEC))
++            goto end;
++    }
++    testresult = 1;
++
++end:
++    SSL_free(serverssl);
++    SSL_free(clientssl);
++    SSL_CTX_free(sctx);
++    SSL_CTX_free(cctx);
++    return testresult;
++}
+@@ -6975,0 +7039 @@ int setup_tests(void)
++    ADD_ALL_TESTS(test_ticket_lifetime, 2);

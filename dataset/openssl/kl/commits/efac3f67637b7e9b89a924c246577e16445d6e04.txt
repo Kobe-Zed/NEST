@@ -1,0 +1,30 @@
+From efac3f67637b7e9b89a924c246577e16445d6e04 Mon Sep 17 00:00:00 2001
+From: luyahan <yahan@iscas.ac.cn>
+Date: Mon, 29 Mar 2021 16:33:23 +0900
+Subject: [PATCH] Add riscv64 target
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/14724)
+---
+ Configurations/10-main.conf | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/Configurations/10-main.conf b/Configurations/10-main.conf
+index 8dc3e858dfa8f..61c6689a0cf7d 100644
+--- a/Configurations/10-main.conf
++++ b/Configurations/10-main.conf
+@@ -754,6 +754,13 @@ my %targets = (
+         multilib         => "64",
+     },
+ 
++    # riscv64 below refers to contemporary RISCV Architecture
++    # specifications,
++    "linux64-riscv64" => {
++        inherit_from     => [ "linux-generic64"],
++        perlasm_scheme   => "linux64",
++    },
++
+     #### IA-32 targets...
+     #### These two targets are a bit aged and are to be used on older Linux
+     #### machines where gcc doesn't understand -m32 and -m64

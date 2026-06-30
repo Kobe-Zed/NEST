@@ -1,0 +1,353 @@
+From b5b37553bcf9b90a5be5d8ed573b377d1766bd95 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 3 May 2022 11:54:12 +0100
+Subject: [PATCH] Update copyright year
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Release: yes
+---
+ README                                                  | 2 +-
+ apps/x509.c                                             | 2 +-
+ crypto/bn/bn_div.c                                      | 2 +-
+ crypto/bn/bn_exp.c                                      | 2 +-
+ crypto/ec/curve448/curve448.c                           | 2 +-
+ crypto/ec/ecp_nistz256.c                                | 2 +-
+ crypto/err/err.c                                        | 2 +-
+ crypto/evp/evp_enc.c                                    | 2 +-
+ crypto/evp/evp_local.h                                  | 2 +-
+ crypto/init.c                                           | 2 +-
+ crypto/s390x_arch.h                                     | 2 +-
+ crypto/s390xcap.c                                       | 2 +-
+ doc/man3/SSL_CTX_set_timeout.pod                        | 2 +-
+ include/openssl/opensslv.h                              | 2 +-
+ ssl/s3_enc.c                                            | 2 +-
+ ssl/ssl_init.c                                          | 2 +-
+ ssl/ssl_lib.c                                           | 2 +-
+ ssl/ssl_txt.c                                           | 2 +-
+ ssl/statem/statem_clnt.c                                | 2 +-
+ ssl/statem/statem_dtls.c                                | 2 +-
+ ssl/statem/statem_srvr.c                                | 2 +-
+ ssl/t1_enc.c                                            | 2 +-
+ test/dtls_mtu_test.c                                    | 2 +-
+ test/recipes/70-test_tls13hrr.t                         | 2 +-
+ test/recipes/95-test_external_pyca_data/cryptography.sh | 2 +-
+ test/ssl-tests/protocol_version.pm                      | 2 +-
+ test/sslapitest.c                                       | 2 +-
+ tools/c_rehash.in                                       | 2 +-
+ 28 files changed, 28 insertions(+), 28 deletions(-)
+
+diff --git a/README b/README
+index a4b60aa5fd0c7..14d955f9f3a27 100644
+--- a/README
++++ b/README
+@@ -1,7 +1,7 @@
+ 
+  OpenSSL 1.1.1o-dev
+ 
+- Copyright (c) 1998-2021 The OpenSSL Project
++ Copyright (c) 1998-2022 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+  All rights reserved.
+ 
+diff --git a/apps/x509.c b/apps/x509.c
+index 2329d9b2d4078..1f53504209dea 100644
+--- a/apps/x509.c
++++ b/apps/x509.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/bn/bn_div.c b/crypto/bn/bn_div.c
+index e2821fb6cd228..4273618825cc1 100644
+--- a/crypto/bn/bn_div.c
++++ b/crypto/bn/bn_div.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/bn/bn_exp.c b/crypto/bn/bn_exp.c
+index 451e88ac3c5e8..8c54ab005ca68 100644
+--- a/crypto/bn/bn_exp.c
++++ b/crypto/bn/bn_exp.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/ec/curve448/curve448.c b/crypto/ec/curve448/curve448.c
+index 3aff9802092c7..3d4db44564e9d 100644
+--- a/crypto/ec/curve448/curve448.c
++++ b/crypto/ec/curve448/curve448.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright 2015-2016 Cryptography Research, Inc.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/crypto/ec/ecp_nistz256.c b/crypto/ec/ecp_nistz256.c
+index 43eab75fa7438..cfad3e15b0bf3 100644
+--- a/crypto/ec/ecp_nistz256.c
++++ b/crypto/ec/ecp_nistz256.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2014-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2014-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2014, Intel Corporation. All Rights Reserved.
+  * Copyright (c) 2015, CloudFlare, Inc.
+  *
+diff --git a/crypto/err/err.c b/crypto/err/err.c
+index 49e6f479db8b5..239a3cea9cc22 100644
+--- a/crypto/err/err.c
++++ b/crypto/err/err.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/evp/evp_enc.c b/crypto/evp/evp_enc.c
+index b8b9d90d3652f..e756624b2cdf8 100644
+--- a/crypto/evp/evp_enc.c
++++ b/crypto/evp/evp_enc.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/evp/evp_local.h b/crypto/evp/evp_local.h
+index cd3c1cf148fd3..b59beee49fa8c 100644
+--- a/crypto/evp/evp_local.h
++++ b/crypto/evp/evp_local.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/init.c b/crypto/init.c
+index 09d75864f45a7..b23af7977cd28 100644
+--- a/crypto/init.c
++++ b/crypto/init.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/s390x_arch.h b/crypto/s390x_arch.h
+index b47dd53ad61ad..64e7ebb5662e9 100644
+--- a/crypto/s390x_arch.h
++++ b/crypto/s390x_arch.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/s390xcap.c b/crypto/s390xcap.c
+index 1878b6a4a7c9e..1097c703b4fba 100644
+--- a/crypto/s390xcap.c
++++ b/crypto/s390xcap.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2010-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2010-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/doc/man3/SSL_CTX_set_timeout.pod b/doc/man3/SSL_CTX_set_timeout.pod
+index 54592654ffd1f..e76353cfd4b9c 100644
+--- a/doc/man3/SSL_CTX_set_timeout.pod
++++ b/doc/man3/SSL_CTX_set_timeout.pod
+@@ -68,7 +68,7 @@ L<SSL_get_default_timeout(3)>
+ 
+ =head1 COPYRIGHT
+ 
+-Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved.
+ 
+ Licensed under the OpenSSL license (the "License").  You may not use
+ this file except in compliance with the License.  You can obtain a copy
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 561593b4ddaef..670f74fed2bd5 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/s3_enc.c b/ssl/s3_enc.c
+index eb1f36ac7e18d..7b119b452fd7f 100644
+--- a/ssl/s3_enc.c
++++ b/ssl/s3_enc.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/ssl/ssl_init.c b/ssl/ssl_init.c
+index d2bcd97398a4a..a5d45480c9e01 100644
+--- a/ssl/ssl_init.c
++++ b/ssl/ssl_init.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/ssl_lib.c b/ssl/ssl_lib.c
+index 7383badce37cf..25a1a447853a0 100644
+--- a/ssl/ssl_lib.c
++++ b/ssl/ssl_lib.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+diff --git a/ssl/ssl_txt.c b/ssl/ssl_txt.c
+index eb5d01e3a3843..759e1873e6b19 100644
+--- a/ssl/ssl_txt.c
++++ b/ssl/ssl_txt.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/ssl/statem/statem_clnt.c b/ssl/statem/statem_clnt.c
+index 2bc5cf5ec37cc..d19c44e8d984d 100644
+--- a/ssl/statem/statem_clnt.c
++++ b/ssl/statem/statem_clnt.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+diff --git a/ssl/statem/statem_dtls.c b/ssl/statem/statem_dtls.c
+index 620367ace4a22..8fe6cea723592 100644
+--- a/ssl/statem/statem_dtls.c
++++ b/ssl/statem/statem_dtls.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2005-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2005-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/ssl/statem/statem_srvr.c b/ssl/statem/statem_srvr.c
+index 79cfd1d8353a0..43f77a58992f9 100644
+--- a/ssl/statem/statem_srvr.c
++++ b/ssl/statem/statem_srvr.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+diff --git a/ssl/t1_enc.c b/ssl/t1_enc.c
+index 2087b274d1ad8..f8e53d4efc796 100644
+--- a/ssl/t1_enc.c
++++ b/ssl/t1_enc.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+  * Copyright 2005 Nokia. All rights reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/test/dtls_mtu_test.c b/test/dtls_mtu_test.c
+index 9b69e80a62dd6..62b44be742977 100644
+--- a/test/dtls_mtu_test.c
++++ b/test/dtls_mtu_test.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/recipes/70-test_tls13hrr.t b/test/recipes/70-test_tls13hrr.t
+index 411e749971edc..0092a9d747abb 100644
+--- a/test/recipes/70-test_tls13hrr.t
++++ b/test/recipes/70-test_tls13hrr.t
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/recipes/95-test_external_pyca_data/cryptography.sh b/test/recipes/95-test_external_pyca_data/cryptography.sh
+index 303ba10be463d..0af3e56c98063 100755
+--- a/test/recipes/95-test_external_pyca_data/cryptography.sh
++++ b/test/recipes/95-test_external_pyca_data/cryptography.sh
+@@ -1,6 +1,6 @@
+ #!/bin/sh
+ #
+-# Copyright 2017-2021 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2017-2022 The OpenSSL Project Authors. All Rights Reserved.
+ # Copyright (c) 2017, Oracle and/or its affiliates.  All rights reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+diff --git a/test/ssl-tests/protocol_version.pm b/test/ssl-tests/protocol_version.pm
+index 039d782b7346f..bca0f0ba03e42 100644
+--- a/test/ssl-tests/protocol_version.pm
++++ b/test/ssl-tests/protocol_version.pm
+@@ -1,5 +1,5 @@
+ # -*- mode: perl; -*-
+-# Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/test/sslapitest.c b/test/sslapitest.c
+index ee6940cf1ec57..6b5d9449a0ef9 100644
+--- a/test/sslapitest.c
++++ b/test/sslapitest.c
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2022 The OpenSSL Project Authors. All Rights Reserved.
+  *
+  * Licensed under the OpenSSL license (the "License").  You may not use
+  * this file except in compliance with the License.  You can obtain a copy
+diff --git a/tools/c_rehash.in b/tools/c_rehash.in
+index 83c1cc80e08a1..cfd18f5da110f 100644
+--- a/tools/c_rehash.in
++++ b/tools/c_rehash.in
+@@ -1,7 +1,7 @@
+ #!{- $config{HASHBANGPERL} -}
+ 
+ # {- join("\n# ", @autowarntext) -}
+-# Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 1999-2022 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy

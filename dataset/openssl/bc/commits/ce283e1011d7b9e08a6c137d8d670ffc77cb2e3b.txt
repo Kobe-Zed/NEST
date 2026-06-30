@@ -1,0 +1,56 @@
+From ce283e1011d7b9e08a6c137d8d670ffc77cb2e3b Mon Sep 17 00:00:00 2001
+From: "Dr. Matthias St. Pierre" <Matthias.St.Pierre@ncp-e.com>
+Date: Wed, 27 Mar 2019 00:55:55 +0100
+Subject: [PATCH] Fix three identical grammatical errors
+
+Reported by Mak Kolybabi
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8591)
+
+(cherry picked from commit fc4e500b037fcbe89238b1c9f0c1ccf46a7c6559)
+---
+ doc/man1/s_client.pod | 2 +-
+ doc/man1/s_server.pod | 2 +-
+ doc/man1/s_time.pod   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/doc/man1/s_client.pod b/doc/man1/s_client.pod
+index 7e42932cbc089..15752b5e16131 100644
+--- a/doc/man1/s_client.pod
++++ b/doc/man1/s_client.pod
+@@ -542,7 +542,7 @@ further information).
+ 
+ =item B<-bugs>
+ 
+-There are several known bug in SSL and TLS implementations. Adding this
++There are several known bugs in SSL and TLS implementations. Adding this
+ option enables various workarounds.
+ 
+ =item B<-comp>
+diff --git a/doc/man1/s_server.pod b/doc/man1/s_server.pod
+index c4c014fdc18b1..768789633e7f6 100644
+--- a/doc/man1/s_server.pod
++++ b/doc/man1/s_server.pod
+@@ -542,7 +542,7 @@ OpenSSL was built.
+ 
+ =item B<-bugs>
+ 
+-There are several known bug in SSL and TLS implementations. Adding this
++There are several known bugs in SSL and TLS implementations. Adding this
+ option enables various workarounds.
+ 
+ =item B<-no_comp>
+diff --git a/doc/man1/s_time.pod b/doc/man1/s_time.pod
+index c08e44a431be3..3a555b2a7fd39 100644
+--- a/doc/man1/s_time.pod
++++ b/doc/man1/s_time.pod
+@@ -127,7 +127,7 @@ OpenSSL was built.
+ 
+ =item B<-bugs>
+ 
+-There are several known bug in SSL and TLS implementations. Adding this
++There are several known bugs in SSL and TLS implementations. Adding this
+ option enables various workarounds.
+ 
+ =item B<-cipher cipherlist>

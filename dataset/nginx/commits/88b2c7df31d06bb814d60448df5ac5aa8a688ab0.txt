@@ -1,0 +1,60 @@
+From 88b2c7df31d06bb814d60448df5ac5aa8a688ab0 Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Fri, 19 Aug 2011 08:33:47 +0000
+Subject: [PATCH] - Added missing dependencies for the CHANGES{,ru} targets. -
+ Pass string params to xsltproc. - Removed extraneous rule bodies.
+
+---
+ docs/GNUmakefile | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/docs/GNUmakefile b/docs/GNUmakefile
+index abb14601d5..548e5b829c 100644
+--- a/docs/GNUmakefile
++++ b/docs/GNUmakefile
+@@ -29,21 +29,23 @@ changes:	$(TEMP)/$(NGINX)/CHANGES.ru				\
+ 
+ 
+ $(TEMP)/$(NGINX)/CHANGES.ru:	docs/xml/nginx/changes.xml		\
++				docs/xml/change_log_conf.xml		\
+ 				docs/xslt/changes.xslt
+ 
+ 	test -d $(TEMP)/$(NGINX) || mkdir -p $(TEMP)/$(NGINX)
+ 
+-	xsltproc --param lang "'ru'"					\
++	xsltproc --stringparam lang ru					\
+ 		-o $(TEMP)/$(NGINX)/CHANGES.ru				\
+ 		docs/xslt/changes.xslt docs/xml/nginx/changes.xml
+ 
+ 
+ $(TEMP)/$(NGINX)/CHANGES:	docs/xml/nginx/changes.xml		\
++				docs/xml/change_log_conf.xml		\
+ 				docs/xslt/changes.xslt
+ 
+ 	test -d $(TEMP)/$(NGINX) || mkdir -p $(TEMP)/$(NGINX)
+ 
+-	xsltproc --param lang "'en'"					\
++	xsltproc --stringparam lang en					\
+ 		-o $(TEMP)/$(NGINX)/CHANGES				\
+ 		docs/xslt/changes.xslt docs/xml/nginx/changes.xml
+ 
+@@ -55,16 +57,15 @@ docs/xslt/changes.xslt:		docs/xsls/changes.xsls
+ html:									\
+ 	docs/html/http/ngx_http_core_module.html
+ 
+-docs/html/http/ngx_http_core_module.html:				\
+-		docs/xml/http/ngx_http_core_module.xml			\
++docs/html/http/%.html:							\
++		docs/xml/http/%.xml					\
+ 		docs/xslt/module.xslt					\
+ 		docs/dtd/module.dtd
+ 	$(call XSLT, docs/xslt/module.xslt, $<, $@)
+ 
+-docs/xslt/module.xslt:		docs/xsls/module.xsls			\
++docs/xslt/module.xslt:							\
+ 		docs/xslt/directive.xslt				\
+ 		docs/xslt/content.xslt
+-	$(call XSLScript, $<, $@)
+ 
+ docs/xslt/%.xslt:		docs/xsls/%.xsls
+ 	$(call XSLScript, $<, $@)

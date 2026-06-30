@@ -1,0 +1,69 @@
+From 69fc126cfdc0171eaf57a91959beda548247b94b Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 26 Feb 2019 14:17:50 +0000
+Subject: [PATCH] Prepare for 1.1.1c-dev
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+---
+ CHANGES                    | 4 ++++
+ NEWS                       | 4 ++++
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index 67a6bd2338163..f58022b3b9947 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,6 +7,10 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
++ Changes between 1.1.1b and 1.1.1c [xx XXX xxxx]
++
++  *)
++
+  Changes between 1.1.1a and 1.1.1b [26 Feb 2019]
+ 
+   *) Added SCA hardening for modular field inversion in EC_GROUP through
+diff --git a/NEWS b/NEWS
+index aa104ddc053ed..2baab79f34222 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,6 +5,10 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
++  Major changes between OpenSSL 1.1.1b and OpenSSL 1.1.1c [under development]
++
++      o
++
+   Major changes between OpenSSL 1.1.1a and OpenSSL 1.1.1b [26 Feb 2019]
+ 
+       o Change the info callback signals for the start and end of a post-handshake
+diff --git a/README b/README
+index d0023229572fa..fb98b88920db1 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1b 26 Feb 2019
++ OpenSSL 1.1.1c-dev
+ 
+  Copyright (c) 1998-2018 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index a4aa45bd246ce..b4b255acb3a5a 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x1010102fL
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1b  26 Feb 2019"
++# define OPENSSL_VERSION_NUMBER  0x10101030L
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1c-dev  xx XXX xxxx"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

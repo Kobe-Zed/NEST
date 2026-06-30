@@ -1,0 +1,66 @@
+From ba4c89a9700ff07cecde90248707056292bf36d1 Mon Sep 17 00:00:00 2001
+From: Tomas Mraz <tomas@openssl.org>
+Date: Wed, 21 Jul 2021 18:45:01 +0200
+Subject: [PATCH] DSA/RSA_print(): Fix potential memory leak
+
+Fixes #10777
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/16130)
+
+(cherry picked from commit 40184c96103a388209939c1c19920971c05bb78c)
+---
+ crypto/dsa/dsa_prn.c | 12 ++++++++----
+ crypto/rsa/rsa_prn.c |  6 ++++--
+ 2 files changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/crypto/dsa/dsa_prn.c b/crypto/dsa/dsa_prn.c
+index a4a1fd5650e45..6bc336c50e85d 100644
+--- a/crypto/dsa/dsa_prn.c
++++ b/crypto/dsa/dsa_prn.c
+@@ -49,9 +49,11 @@ int DSA_print(BIO *bp, const DSA *x, int off)
+     EVP_PKEY *pk;
+     int ret;
+     pk = EVP_PKEY_new();
+-    if (pk == NULL || !EVP_PKEY_set1_DSA(pk, (DSA *)x))
++    if (pk == NULL)
+         return 0;
+-    ret = EVP_PKEY_print_private(bp, pk, off, NULL);
++    ret = EVP_PKEY_set1_DSA(pk, (DSA *)x);
++    if (ret)
++        ret = EVP_PKEY_print_private(bp, pk, off, NULL);
+     EVP_PKEY_free(pk);
+     return ret;
+ }
+@@ -61,9 +63,11 @@ int DSAparams_print(BIO *bp, const DSA *x)
+     EVP_PKEY *pk;
+     int ret;
+     pk = EVP_PKEY_new();
+-    if (pk == NULL || !EVP_PKEY_set1_DSA(pk, (DSA *)x))
++    if (pk == NULL)
+         return 0;
+-    ret = EVP_PKEY_print_params(bp, pk, 4, NULL);
++    ret = EVP_PKEY_set1_DSA(pk, (DSA *)x);
++    if (ret)
++        ret = EVP_PKEY_print_params(bp, pk, 4, NULL);
+     EVP_PKEY_free(pk);
+     return ret;
+ }
+diff --git a/crypto/rsa/rsa_prn.c b/crypto/rsa/rsa_prn.c
+index b5f4bce2a3e65..0d97e57eb1568 100644
+--- a/crypto/rsa/rsa_prn.c
++++ b/crypto/rsa/rsa_prn.c
+@@ -34,9 +34,11 @@ int RSA_print(BIO *bp, const RSA *x, int off)
+     EVP_PKEY *pk;
+     int ret;
+     pk = EVP_PKEY_new();
+-    if (pk == NULL || !EVP_PKEY_set1_RSA(pk, (RSA *)x))
++    if (pk == NULL)
+         return 0;
+-    ret = EVP_PKEY_print_private(bp, pk, off, NULL);
++    ret = EVP_PKEY_set1_RSA(pk, (RSA *)x);
++    if (ret)
++        ret = EVP_PKEY_print_private(bp, pk, off, NULL);
+     EVP_PKEY_free(pk);
+     return ret;
+ }

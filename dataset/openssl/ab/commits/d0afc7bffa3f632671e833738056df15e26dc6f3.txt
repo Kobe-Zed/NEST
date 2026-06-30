@@ -1,0 +1,36 @@
+From d0afc7bffa3f632671e833738056df15e26dc6f3 Mon Sep 17 00:00:00 2001
+From: Michael Richardson <mcr@sandelman.ca>
+Date: Thu, 27 Dec 2018 13:25:07 -0500
+Subject: [PATCH] fixed grammar typo
+
+Reviewed-by: Tim Hudson <tjh@openssl.org>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/7959)
+
+(cherry picked from commit fff1470cda05dedd98d2e8e18c3bc320635365d4)
+---
+ doc/man3/CMS_get0_type.pod | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/doc/man3/CMS_get0_type.pod b/doc/man3/CMS_get0_type.pod
+index cad8d3f66280f..86526e0f1e0d2 100644
+--- a/doc/man3/CMS_get0_type.pod
++++ b/doc/man3/CMS_get0_type.pod
+@@ -16,7 +16,7 @@ CMS_get0_type, CMS_set1_eContentType, CMS_get0_eContentType, CMS_get0_content -
+ =head1 DESCRIPTION
+ 
+ CMS_get0_type() returns the content type of a CMS_ContentInfo structure as
+-and ASN1_OBJECT pointer. An application can then decide how to process the
++an ASN1_OBJECT pointer. An application can then decide how to process the
+ CMS_ContentInfo structure based on this value.
+ 
+ CMS_set1_eContentType() sets the embedded content type of a CMS_ContentInfo
+@@ -60,7 +60,7 @@ embedded content as it is normally set by higher level functions.
+ 
+ =head1 RETURN VALUES
+ 
+-CMS_get0_type() and CMS_get0_eContentType() return and ASN1_OBJECT structure.
++CMS_get0_type() and CMS_get0_eContentType() return an ASN1_OBJECT structure.
+ 
+ CMS_set1_eContentType() returns 1 for success or 0 if an error occurred.  The
+ error can be obtained from ERR_get_error(3).

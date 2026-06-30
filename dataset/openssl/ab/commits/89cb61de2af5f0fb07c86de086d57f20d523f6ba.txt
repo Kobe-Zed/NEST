@@ -1,0 +1,32 @@
+From 89cb61de2af5f0fb07c86de086d57f20d523f6ba Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Tue, 27 Nov 2018 07:51:44 +0000
+Subject: [PATCH] Don't test the collected system errors when configured to not
+ have them
+
+Config options 'no-err' and 'no-autoerrinit'
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Tim Hudson <tjh@openssl.org>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/7711)
+
+(cherry picked from commit f1d49ed94707f5f0799541aa8e528dce67712948)
+---
+ test/recipes/02-test_errstr.t | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/test/recipes/02-test_errstr.t b/test/recipes/02-test_errstr.t
+index 745c3c0e72f50..ef5e2fa357fee 100644
+--- a/test/recipes/02-test_errstr.t
++++ b/test/recipes/02-test_errstr.t
+@@ -31,6 +31,9 @@ setup('test_errstr');
+ plan skip_all => 'This is unsupported for cross compiled configurations'
+     if config('CROSS_COMPILE');
+ 
++plan skip_all => 'OpenSSL is configured "no-autoerrinit" or "no-err"'
++    if disabled('autoerrinit') || disabled('err');
++
+ # These are POSIX error names, which Errno implements as functions
+ # (this is documented)
+ my @posix_errors = @{$Errno::EXPORT_TAGS{POSIX}};

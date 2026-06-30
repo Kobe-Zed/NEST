@@ -1,0 +1,35 @@
+From 03c8a0987a55a8a92d0046ef4e4a56b4c041aa51 Mon Sep 17 00:00:00 2001
+From: Tobias Stoeckmann <tobias@stoeckmann.org>
+Date: Tue, 11 Dec 2018 20:34:21 +0100
+Subject: [PATCH] Fixed typo (vi leftover).
+
+There was a trailing :w at a line, which didn't make sense in context
+of the sentence/styling. Removed it, because I think it's a leftover
+vi command.
+
+CLA: trivial
+Signed-off-by: Tobias Stoeckmann <tobias@stoeckmann.org>
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7875)
+
+(cherry picked from commit 143b631639f95822e5e00768254fa35c787f6396)
+---
+ doc/man1/ca.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man1/ca.pod b/doc/man1/ca.pod
+index e998eabf83585..1b5f657318786 100644
+--- a/doc/man1/ca.pod
++++ b/doc/man1/ca.pod
+@@ -230,7 +230,7 @@ The section of the configuration file containing certificate extensions
+ to be added when a certificate is issued (defaults to B<x509_extensions>
+ unless the B<-extfile> option is used). If no extension section is
+ present then, a V1 certificate is created. If the extension section
+-is present (even if it is empty), then a V3 certificate is created. See the:w
++is present (even if it is empty), then a V3 certificate is created. See the
+ L<x509v3_config(5)> manual page for details of the
+ extension section format.
+ 

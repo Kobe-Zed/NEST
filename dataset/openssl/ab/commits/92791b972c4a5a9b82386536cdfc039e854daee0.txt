@@ -1,0 +1,59 @@
+From 92791b972c4a5a9b82386536cdfc039e854daee0 Mon Sep 17 00:00:00 2001
+From: Shreya Bhandare <shreya.bhandare@shorelineiot.com>
+Date: Thu, 13 Dec 2018 22:59:10 +0530
+Subject: [PATCH] EVP_PKEY_size declared to take a const parameter
+
+CLA: trivial
+Function EVP_PKEY_size has been modified to take a const parameter
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+Reviewed-by: Kurt Roeckx <kurt@roeckx.be>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/7892)
+
+(cherry picked from commit 47ec2367ebf6082abb103e66e609feb5c128d358)
+---
+ crypto/evp/p_lib.c        | 2 +-
+ doc/man3/EVP_SignInit.pod | 2 +-
+ include/openssl/evp.h     | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/crypto/evp/p_lib.c b/crypto/evp/p_lib.c
+index 9429be97e3f93..148df90f84b13 100644
+--- a/crypto/evp/p_lib.c
++++ b/crypto/evp/p_lib.c
+@@ -42,7 +42,7 @@ int EVP_PKEY_security_bits(const EVP_PKEY *pkey)
+     return pkey->ameth->pkey_security_bits(pkey);
+ }
+ 
+-int EVP_PKEY_size(EVP_PKEY *pkey)
++int EVP_PKEY_size(const EVP_PKEY *pkey)
+ {
+     if (pkey && pkey->ameth && pkey->ameth->pkey_size)
+         return pkey->ameth->pkey_size(pkey);
+diff --git a/doc/man3/EVP_SignInit.pod b/doc/man3/EVP_SignInit.pod
+index 12e67f8cbf867..86fec82fb007d 100644
+--- a/doc/man3/EVP_SignInit.pod
++++ b/doc/man3/EVP_SignInit.pod
+@@ -17,7 +17,7 @@ functions
+ 
+  void EVP_SignInit(EVP_MD_CTX *ctx, const EVP_MD *type);
+ 
+- int EVP_PKEY_size(EVP_PKEY *pkey);
++ int EVP_PKEY_size(const EVP_PKEY *pkey);
+  int EVP_PKEY_security_bits(const EVP_PKEY *pkey);
+ 
+ =head1 DESCRIPTION
+diff --git a/include/openssl/evp.h b/include/openssl/evp.h
+index 8c8051993ffe1..cfc33f6a8cfd5 100644
+--- a/include/openssl/evp.h
++++ b/include/openssl/evp.h
+@@ -994,7 +994,7 @@ int EVP_PKEY_id(const EVP_PKEY *pkey);
+ int EVP_PKEY_base_id(const EVP_PKEY *pkey);
+ int EVP_PKEY_bits(const EVP_PKEY *pkey);
+ int EVP_PKEY_security_bits(const EVP_PKEY *pkey);
+-int EVP_PKEY_size(EVP_PKEY *pkey);
++int EVP_PKEY_size(const EVP_PKEY *pkey);
+ int EVP_PKEY_set_type(EVP_PKEY *pkey, int type);
+ int EVP_PKEY_set_type_str(EVP_PKEY *pkey, const char *str, int len);
+ int EVP_PKEY_set_alias_type(EVP_PKEY *pkey, int type);

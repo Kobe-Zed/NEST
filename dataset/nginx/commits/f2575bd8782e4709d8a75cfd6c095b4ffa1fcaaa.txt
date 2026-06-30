@@ -1,0 +1,24 @@
+From f2575bd8782e4709d8a75cfd6c095b4ffa1fcaaa Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Tue, 30 Aug 2011 12:28:01 +0000
+Subject: [PATCH] Style fix.
+
+---
+ src/http/modules/ngx_http_range_filter_module.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/http/modules/ngx_http_range_filter_module.c b/src/http/modules/ngx_http_range_filter_module.c
+index a0c70b87c3..05d64a0d57 100644
+--- a/src/http/modules/ngx_http_range_filter_module.c
++++ b/src/http/modules/ngx_http_range_filter_module.c
+@@ -306,8 +306,8 @@ ngx_http_range_parse(ngx_http_request_t *r, ngx_http_range_filter_ctx_t *ctx)
+         }
+ 
+         if (suffix) {
+-           start = r->headers_out.content_length_n - end;
+-           end = r->headers_out.content_length_n - 1;
++            start = r->headers_out.content_length_n - end;
++            end = r->headers_out.content_length_n - 1;
+         }
+ 
+         if (start > end) {

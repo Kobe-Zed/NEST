@@ -1,0 +1,26 @@
+From 76eb12aa278cb30a495bcee3fdc176d0a6c35052 Mon Sep 17 00:00:00 2001
+From: Dmitry Belyavskiy <beldmit@gmail.com>
+Date: Mon, 29 Nov 2021 16:37:32 +0100
+Subject: [PATCH] No EtM for GOST ciphers
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17158)
+---
+ ssl/statem/extensions_clnt.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/ssl/statem/extensions_clnt.c b/ssl/statem/extensions_clnt.c
+index 621fcfa561d5c..9d38ac23b5f06 100644
+--- a/ssl/statem/extensions_clnt.c
++++ b/ssl/statem/extensions_clnt.c
+@@ -1741,7 +1741,9 @@ int tls_parse_stoc_etm(SSL *s, PACKET *pkt, unsigned int context, X509 *x,
+     /* Ignore if inappropriate ciphersuite */
+     if (!(s->options & SSL_OP_NO_ENCRYPT_THEN_MAC)
+             && s->s3->tmp.new_cipher->algorithm_mac != SSL_AEAD
+-            && s->s3->tmp.new_cipher->algorithm_enc != SSL_RC4)
++            && s->s3->tmp.new_cipher->algorithm_enc != SSL_RC4
++            && s->s3->tmp.new_cipher->algorithm_enc != SSL_eGOST2814789CNT
++            && s->s3->tmp.new_cipher->algorithm_enc != SSL_eGOST2814789CNT12)
+         s->ext.use_etm = 1;
+ 
+     return 1;

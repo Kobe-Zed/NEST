@@ -1,0 +1,46 @@
+From 18870058fe00eb08e02d5f0156423c87f519816c Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Thu, 8 Sep 2011 13:26:37 +0000
+Subject: [PATCH] Regenerate after previous commit.
+
+---
+ docs/xslt/content.xslt | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/docs/xslt/content.xslt b/docs/xslt/content.xslt
+index 7817700c1b..0245ae7255 100644
+--- a/docs/xslt/content.xslt
++++ b/docs/xslt/content.xslt
+@@ -101,12 +101,32 @@
+       <xsl:text>)</xsl:text>
+    </xsl:template>
+ 
++   <xsl:template match="link[@url]"> 
++      <a href="{@url}">
++         <xsl:apply-templates/>
++      </a>
++   </xsl:template>
++
+    <xsl:template match="link[@id and not(@doc)]"> 
+       <a href="#{@id}">
+          <xsl:apply-templates/>
+       </a>
+    </xsl:template>
+ 
++   <xsl:template match="link[@doc and not(@id)]">
++
++      <a href="{substring-before(@doc, '.xml')}.html">
++         <xsl:apply-templates/>
++      </a>
++   </xsl:template>
++
++   <xsl:template match="link[@id and @doc]">
++
++      <a href="{substring-before(@doc, '.xml')}.html#{@id}">
++         <xsl:apply-templates/>
++      </a>
++   </xsl:template>
++
+    <xsl:template match="link"> 
+       <u>
+          <xsl:apply-templates/>

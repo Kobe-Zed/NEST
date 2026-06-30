@@ -1,0 +1,31 @@
+From 5865bc0f835cb7e571d9da06794d00a966bbdfe0 Mon Sep 17 00:00:00 2001
+From: "Dr. Matthias St. Pierre" <Matthias.St.Pierre@ncp-e.com>
+Date: Fri, 25 Jan 2019 08:40:46 +0100
+Subject: [PATCH] X509_STORE: fix two misspelled compatibility macros
+
+Fixes #8084
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8086)
+
+(cherry picked from commit 2c75f03b39de2fa7d006bc0f0d7c58235a54d9bb)
+---
+ include/openssl/x509_vfy.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/include/openssl/x509_vfy.h b/include/openssl/x509_vfy.h
+index 2adb1559700ff..800c529fbce11 100644
+--- a/include/openssl/x509_vfy.h
++++ b/include/openssl/x509_vfy.h
+@@ -362,7 +362,11 @@ X509_STORE_CTX_cleanup_fn X509_STORE_CTX_get_cleanup(X509_STORE_CTX *ctx);
+ # define X509_STORE_CTX_set_chain X509_STORE_CTX_set0_untrusted
+ # define X509_STORE_CTX_trusted_stack X509_STORE_CTX_set0_trusted_stack
+ # define X509_STORE_get_by_subject X509_STORE_CTX_get_by_subject
++# define X509_STORE_get1_certs X509_STORE_CTX_get1_certs
++# define X509_STORE_get1_crls X509_STORE_CTX_get1_crls
++/* the following macro is misspelled; use X509_STORE_get1_certs instead */
+ # define X509_STORE_get1_cert X509_STORE_CTX_get1_certs
++/* the following macro is misspelled; use X509_STORE_get1_crls instead */
+ # define X509_STORE_get1_crl X509_STORE_CTX_get1_crls
+ #endif
+ 

@@ -1,0 +1,22 @@
+From aa64c39b20c2e4d77392d9de4abf79a4c242a579 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Fri, 5 Aug 2011 13:42:37 +0000
+Subject: [PATCH] using sed instead of perl
+
+---
+ docs/GNUmakefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/docs/GNUmakefile b/docs/GNUmakefile
+index 2d9d4182b4..7d1eeba7d8 100644
+--- a/docs/GNUmakefile
++++ b/docs/GNUmakefile
+@@ -10,7 +10,7 @@ define  XSLScript
+ 		com.pault.StyleSheet					\
+ 		-x com.pault.XX -y com.pault.XX				\
+ 		$(1) docs/xsls/dump.xsls				\
+-	| perl -e 'undef $$/; $$_ = <>; s/(\n\n)+/\n/gs; print' > $(2)
++	| sed 's/ *$$//;/^ *$$/N;/\n *$$/D' > $(2)
+ 
+ 	if [ ! -s $(2) ]; then rm $(2); fi; test -s $(2)
+ endef

@@ -1,0 +1,45 @@
+From 294beba4ebfbc0b5e7d86e6b11d9f1c37ad26867 Mon Sep 17 00:00:00 2001
+From: mettacrawler <metta.crawler@gmail.com>
+Date: Thu, 21 May 2020 09:21:12 -0400
+Subject: [PATCH] There is no -signreq option in CA.pl
+
+CLA: trivial
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Tomas Mraz <tmraz@fedoraproject.org>
+(Merged from https://github.com/openssl/openssl/pull/11897)
+---
+ doc/man1/CA.pl.pod | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/doc/man1/CA.pl.pod b/doc/man1/CA.pl.pod
+index 6949ec6228ac3..0176f2017895a 100644
+--- a/doc/man1/CA.pl.pod
++++ b/doc/man1/CA.pl.pod
+@@ -91,7 +91,7 @@ to standard output. Leverages B<openssl ca> command.
+ 
+ =item B<-signCA>
+ 
+-This option is the same as the B<-signreq> option except it uses the
++This option is the same as the B<-sign> option except it uses the
+ configuration file section B<v3_ca> and so makes the signed request a
+ valid CA certificate. This is useful when creating intermediate CA from
+ a root CA.  Extra params are passed on to B<openssl ca> command.
+@@ -143,7 +143,7 @@ the request and finally create a PKCS#12 file containing it.
+ 
+  CA.pl -newca
+  CA.pl -newreq
+- CA.pl -signreq
++ CA.pl -sign
+  CA.pl -pkcs12 "My Test Certificate"
+ 
+ =head1 DSA CERTIFICATES
+@@ -173,7 +173,7 @@ can optionally be created first):
+ 
+ Sign the request:
+ 
+- CA.pl -signreq
++ CA.pl -sign
+ 
+ =head1 NOTES
+ 

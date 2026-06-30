@@ -1,0 +1,30 @@
+From 35eecd173ea2baefdfa53e00e60cd0ba170250fe Mon Sep 17 00:00:00 2001
+From: Bernd Edlinger <bernd.edlinger@hotmail.de>
+Date: Thu, 7 Mar 2019 08:19:28 +0100
+Subject: [PATCH] Limit DEVRANDOM_WAIT to linux
+
+Fixes #8416
+
+Reviewed-by: Kurt Roeckx <kurt@roeckx.be>
+(Merged from https://github.com/openssl/openssl/pull/8428)
+
+(cherry picked from commit 596521f48826892ddd62322726f6f2a2a52db652)
+---
+ e_os.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/e_os.h b/e_os.h
+index 556688f64c5d0..7d94b8245d555 100644
+--- a/e_os.h
++++ b/e_os.h
+@@ -28,7 +28,9 @@
+  * default, we will try to read at least one of these files
+  */
+ #  define DEVRANDOM "/dev/urandom", "/dev/random", "/dev/hwrng", "/dev/srandom"
+-#  define DEVRANDOM_WAIT "/dev/random"
++#  ifdef __linux
++#   define DEVRANDOM_WAIT "/dev/random"
++#  endif
+ # endif
+ # if !defined(OPENSSL_NO_EGD) && !defined(DEVRANDOM_EGD)
+ /*

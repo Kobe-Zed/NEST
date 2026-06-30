@@ -1,0 +1,75 @@
+From 5a52d67a0899031bfb4d93fbee76e3d0c6c32558 Mon Sep 17 00:00:00 2001
+From: Maxim Dounin <mdounin@mdounin.ru>
+Date: Fri, 19 Aug 2011 20:11:39 +0000
+Subject: [PATCH] Fix ignored headers handling in fastcgi/scgi/uwsgi.
+
+The bug had appeared in r3561 (fastcgi), r3638 (scgi), r3567 (uwsgi).
+---
+ src/http/modules/ngx_http_fastcgi_module.c | 10 +++++++++-
+ src/http/modules/ngx_http_scgi_module.c    | 10 +++++++++-
+ src/http/modules/ngx_http_uwsgi_module.c   | 10 +++++++++-
+ 3 files changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/src/http/modules/ngx_http_fastcgi_module.c b/src/http/modules/ngx_http_fastcgi_module.c
+index 71194fd200..0bc95f8da4 100644
+--- a/src/http/modules/ngx_http_fastcgi_module.c
++++ b/src/http/modules/ngx_http_fastcgi_module.c
+@@ -737,7 +737,15 @@ ngx_http_fastcgi_create_request(ngx_http_request_t *r)
+         lowcase_key = NULL;
+ 
+         if (flcf->header_params) {
+-            ignored = ngx_palloc(r->pool, flcf->header_params * sizeof(void *));
++            n = 0;
++            part = &r->headers_in.headers.part;
++
++            while (part) {
++                n += part->nelts;
++                part = part->next;
++            }
++
++            ignored = ngx_palloc(r->pool, n * sizeof(void *));
+             if (ignored == NULL) {
+                 return NGX_ERROR;
+             }
+diff --git a/src/http/modules/ngx_http_scgi_module.c b/src/http/modules/ngx_http_scgi_module.c
+index c83d77044a..a4230a956d 100644
+--- a/src/http/modules/ngx_http_scgi_module.c
++++ b/src/http/modules/ngx_http_scgi_module.c
+@@ -561,7 +561,15 @@ ngx_http_scgi_create_request(ngx_http_request_t *r)
+         lowcase_key = NULL;
+ 
+         if (scf->header_params) {
+-            ignored = ngx_palloc(r->pool, scf->header_params * sizeof(void *));
++            n = 0;
++            part = &r->headers_in.headers.part;
++
++            while (part) {
++                n += part->nelts;
++                part = part->next;
++            }
++
++            ignored = ngx_palloc(r->pool, n * sizeof(void *));
+             if (ignored == NULL) {
+                 return NGX_ERROR;
+             }
+diff --git a/src/http/modules/ngx_http_uwsgi_module.c b/src/http/modules/ngx_http_uwsgi_module.c
+index a907e53b8b..37b763292f 100644
+--- a/src/http/modules/ngx_http_uwsgi_module.c
++++ b/src/http/modules/ngx_http_uwsgi_module.c
+@@ -589,7 +589,15 @@ ngx_http_uwsgi_create_request(ngx_http_request_t *r)
+         lowcase_key = NULL;
+ 
+         if (uwcf->header_params) {
+-            ignored = ngx_palloc(r->pool, uwcf->header_params * sizeof(void *));
++            n = 0;
++            part = &r->headers_in.headers.part;
++
++            while (part) {
++                n += part->nelts;
++                part = part->next;
++            }
++
++            ignored = ngx_palloc(r->pool, n * sizeof(void *));
+             if (ignored == NULL) {
+                 return NGX_ERROR;
+             }

@@ -1,0 +1,34 @@
+From 2423b5f07f01a7318fb48a277c1c4f372958d664 Mon Sep 17 00:00:00 2001
+From: Tomas Mraz <tmraz@fedoraproject.org>
+Date: Thu, 21 Mar 2019 13:17:29 +0100
+Subject: [PATCH] Use AI_ADDRCONFIG hint with getaddrinfo if available.
+
+This prevents failure of openssl s_server socket binding to wildcard
+address on hosts with disabled IPv6.
+
+Reviewed-by: Kurt Roeckx <kurt@roeckx.be>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8550)
+
+(cherry picked from commit b8472b4e67ec7ad49254821f2da578ce588df4e6)
+---
+ crypto/bio/b_addr.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/crypto/bio/b_addr.c b/crypto/bio/b_addr.c
+index 4395ab7a0683e..f295b766fa734 100644
+--- a/crypto/bio/b_addr.c
++++ b/crypto/bio/b_addr.c
+@@ -683,6 +683,12 @@ int BIO_lookup_ex(const char *host, const char *service, int lookup_type,
+         hints.ai_family = family;
+         hints.ai_socktype = socktype;
+         hints.ai_protocol = protocol;
++#ifdef AI_ADDRCONFIG
++#ifdef AF_UNSPEC
++        if (family == AF_UNSPEC)
++#endif
++            hints.ai_flags |= AI_ADDRCONFIG;
++#endif
+ 
+         if (lookup_type == BIO_LOOKUP_SERVER)
+             hints.ai_flags |= AI_PASSIVE;

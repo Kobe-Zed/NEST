@@ -1,0 +1,27 @@
+From a6d6d64570fe6bf3078c5bc4a35c1d509ef1ee15 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 29 Jan 2019 11:41:32 +0000
+Subject: [PATCH] Fix no-dso builds
+
+Reviewed-by: Tim Hudson <tjh@openssl.org>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8111)
+
+(cherry picked from commit 522b11e969cbdc82eca369512275f227080a86fa)
+---
+ test/recipes/90-test_shlibload.t | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/test/recipes/90-test_shlibload.t b/test/recipes/90-test_shlibload.t
+index f4bca8b73b57b..3420017105553 100644
+--- a/test/recipes/90-test_shlibload.t
++++ b/test/recipes/90-test_shlibload.t
+@@ -20,6 +20,7 @@ use configdata;
+ 
+ plan skip_all => "Test only supported in a shared build" if disabled("shared");
+ plan skip_all => "Test is disabled on AIX" if config('target') =~ m|^aix|;
++plan skip_all => "Test only supported in a dso build" if disabled("dso");
+ 
+ plan tests => 10;
+ 

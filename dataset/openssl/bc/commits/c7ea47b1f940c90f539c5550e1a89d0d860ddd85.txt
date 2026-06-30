@@ -1,0 +1,30 @@
+From c7ea47b1f940c90f539c5550e1a89d0d860ddd85 Mon Sep 17 00:00:00 2001
+From: Paul Monson <paulmon@microsoft.com>
+Date: Tue, 26 Mar 2019 15:25:19 -0700
+Subject: [PATCH] conn_is_closed should return 1 if get_last_sys_error is
+ WSAECONNRESET CLA: trivial
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8590)
+
+(cherry picked from commit 0b885f72c2b18c57173e134a03ed013cd1ac361e)
+---
+ ssl/statem/statem_srvr.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/ssl/statem/statem_srvr.c b/ssl/statem/statem_srvr.c
+index 6b8aae62ccd83..d454326a9971f 100644
+--- a/ssl/statem/statem_srvr.c
++++ b/ssl/statem/statem_srvr.c
+@@ -774,6 +774,10 @@ static ossl_inline int conn_is_closed(void)
+ #if defined(ECONNRESET)
+     case ECONNRESET:
+         return 1;
++#endif
++#if defined(WSAECONNRESET)
++    case WSAECONNRESET:
++        return 1;
+ #endif
+     default:
+         return 0;

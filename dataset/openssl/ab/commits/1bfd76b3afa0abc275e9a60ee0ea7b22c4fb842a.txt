@@ -1,0 +1,86 @@
+From 1bfd76b3afa0abc275e9a60ee0ea7b22c4fb842a Mon Sep 17 00:00:00 2001
+From: Viktor Dukhovni <openssl-users@dukhovni.org>
+Date: Tue, 1 Jan 2019 19:19:43 -0500
+Subject: [PATCH] Update generator copyright year.
+
+Some Travis builds appear to fail because generated objects get
+2019 copyrights now, and the diff complains.
+
+Reviewed-by: Bernd Edlinger <bernd.edlinger@hotmail.de>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7969)
+---
+ crypto/asn1/charmap.pl    | 2 +-
+ crypto/bn/bn_prime.pl     | 2 +-
+ crypto/conf/keysets.pl    | 2 +-
+ crypto/objects/obj_dat.pl | 2 +-
+ crypto/objects/objects.pl | 2 +-
+ crypto/objects/objxref.pl | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/crypto/asn1/charmap.pl b/crypto/asn1/charmap.pl
+index fbab1f3b0ad7e..dadd8df7749df 100644
+--- a/crypto/asn1/charmap.pl
++++ b/crypto/asn1/charmap.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/bn/bn_prime.pl b/crypto/bn/bn_prime.pl
+index eeca475b9366b..b0b16087429b2 100644
+--- a/crypto/bn/bn_prime.pl
++++ b/crypto/bn/bn_prime.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 1998-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 1998-2019 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/conf/keysets.pl b/crypto/conf/keysets.pl
+index cfa230ec3a1af..27a7214cc5192 100644
+--- a/crypto/conf/keysets.pl
++++ b/crypto/conf/keysets.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/objects/obj_dat.pl b/crypto/objects/obj_dat.pl
+index e80900d09d268..e5d38147eccf0 100644
+--- a/crypto/objects/obj_dat.pl
++++ b/crypto/objects/obj_dat.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/objects/objects.pl b/crypto/objects/objects.pl
+index 8f9b67f95991a..d7d1962c9999f 100644
+--- a/crypto/objects/objects.pl
++++ b/crypto/objects/objects.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy
+diff --git a/crypto/objects/objxref.pl b/crypto/objects/objxref.pl
+index 0ec63f067e3cf..ce76cadae31c8 100644
+--- a/crypto/objects/objxref.pl
++++ b/crypto/objects/objxref.pl
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env perl
+-# Copyright 1998-2018 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 1998-2019 The OpenSSL Project Authors. All Rights Reserved.
+ #
+ # Licensed under the OpenSSL license (the "License").  You may not use
+ # this file except in compliance with the License.  You can obtain a copy

@@ -1,0 +1,28 @@
+From a9b9d2654b974f7b2732b9a08e975b1a396efb31 Mon Sep 17 00:00:00 2001
+From: Jan Macku <jamacku@redhat.com>
+Date: Wed, 30 Jan 2019 16:09:50 +0100
+Subject: [PATCH] Fixed typo
+
+CLA: trivial
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+GH: #8121
+(cherry picked from commit 70680262329004c934497040bfc6940072043f48)
+---
+ doc/man3/RIPEMD160_Init.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/RIPEMD160_Init.pod b/doc/man3/RIPEMD160_Init.pod
+index 77ac4fbc122f0..1364aa0e92426 100644
+--- a/doc/man3/RIPEMD160_Init.pod
++++ b/doc/man3/RIPEMD160_Init.pod
+@@ -13,7 +13,7 @@ RIPEMD-160 hash function
+                           unsigned char *md);
+ 
+  int RIPEMD160_Init(RIPEMD160_CTX *c);
+- int RIPEMD160_Update(RIPEMD_CTX *c, const void *data, unsigned long len);
++ int RIPEMD160_Update(RIPEMD160_CTX *c, const void *data, unsigned long len);
+  int RIPEMD160_Final(unsigned char *md, RIPEMD160_CTX *c);
+ 
+ =head1 DESCRIPTION

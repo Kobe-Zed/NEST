@@ -1,0 +1,27 @@
+From 86f1d6ca3a7705de923cbcc942b4b74902f47053 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 26 Feb 2019 10:28:32 +0000
+Subject: [PATCH] Update NEWS for new release
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8344)
+---
+ NEWS | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/NEWS b/NEWS
+index 6d2b97dcbaa9c..33ab03e8eafae 100644
+--- a/NEWS
++++ b/NEWS
+@@ -7,7 +7,10 @@
+ 
+   Major changes between OpenSSL 1.1.1a and OpenSSL 1.1.1b [under development]
+ 
+-      o
++      o Change the info callback signals for the start and end of a post-handshake
++        message exchange in TLSv1.3.
++      o Fix a bug in DTLS over SCTP. This breaks interoperability with older versions
++        of OpenSSL like OpenSSL 1.1.0 and OpenSSL 1.0.2.
+ 
+   Major changes between OpenSSL 1.1.1 and OpenSSL 1.1.1a [20 Nov 2018]
+ 

@@ -1,0 +1,31 @@
+From 5a87dd1d34e6f7dd9c4cef45b88f12d84e050215 Mon Sep 17 00:00:00 2001
+From: "Dr. Matthias St. Pierre" <Matthias.St.Pierre@ncp-e.com>
+Date: Tue, 2 Apr 2019 12:35:46 +0200
+Subject: [PATCH] rand_win.c: loosen version requirements for BCryptGenRandom
+
+BCryptGenRandom() is available for Windows Vista and newer versions, see
+https://docs.microsoft.com/en-us/windows/desktop/api/bcrypt/nf-bcrypt-bcryptgenrandom
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8639)
+
+(cherry picked from commit 2621e6405d7f4765bc57c86ec441129e7d367f14)
+---
+ crypto/rand/rand_win.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/rand/rand_win.c b/crypto/rand/rand_win.c
+index 581a2f1216b8e..f21c894daad5f 100644
+--- a/crypto/rand/rand_win.c
++++ b/crypto/rand/rand_win.c
+@@ -19,8 +19,8 @@
+ # endif
+ 
+ # include <windows.h>
+-/* On Windows 7 or higher use BCrypt instead of the legacy CryptoAPI */
+-# if defined(_MSC_VER) && defined(_WIN32_WINNT) && _WIN32_WINNT >= 0x0601
++/* On Windows Vista or higher use BCrypt instead of the legacy CryptoAPI */
++# if defined(_MSC_VER) && defined(_WIN32_WINNT) && _WIN32_WINNT >= 0x0600
+ #  define USE_BCRYPTGENRANDOM
+ # endif
+ 

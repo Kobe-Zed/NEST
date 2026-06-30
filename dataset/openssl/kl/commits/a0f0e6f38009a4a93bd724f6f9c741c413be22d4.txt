@@ -1,0 +1,24 @@
+From a0f0e6f38009a4a93bd724f6f9c741c413be22d4 Mon Sep 17 00:00:00 2001
+From: Shane Lontis <shane.lontis@oracle.com>
+Date: Fri, 18 Sep 2020 12:45:14 +1000
+Subject: [PATCH] s_client.pod: Fix grammar in NOTES section.
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/12907)
+---
+ doc/man1/s_client.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man1/s_client.pod b/doc/man1/s_client.pod
+index 743b2db2ba434..f1a2c4abdf535 100644
+--- a/doc/man1/s_client.pod
++++ b/doc/man1/s_client.pod
+@@ -797,7 +797,7 @@ server.
+ 
+ The B<s_client> utility is a test tool and is designed to continue the
+ handshake after any certificate verification errors. As a result it will
+-accept any certificate chain (trusted or not) sent by the peer. None test
++accept any certificate chain (trusted or not) sent by the peer. Non-test
+ applications should B<not> do this as it makes them vulnerable to a MITM
+ attack. This behaviour can be changed by with the B<-verify_return_error>
+ option: any verify errors are then returned aborting the handshake.

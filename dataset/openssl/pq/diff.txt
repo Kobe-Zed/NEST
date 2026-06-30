@@ -1,0 +1,307 @@
+diff --git a/CHANGES b/CHANGES
+index 18c320f85c..c18a1f5149 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -9,0 +10,13 @@
++ Changes between 1.1.1p and 1.1.1q [5 Jul 2022]
++
++  *) AES OCB mode for 32-bit x86 platforms using the AES-NI assembly optimised
++     implementation would not encrypt the entirety of the data under some
++     circumstances.  This could reveal sixteen bytes of data that was
++     preexisting in the memory that wasn't written.  In the special case of
++     "in place" encryption, sixteen bytes of the plaintext would be revealed.
++
++     Since OpenSSL does not support OCB based cipher suites for TLS and DTLS,
++     they are both unaffected.
++     (CVE-2022-2097)
++     [Alex Chernyakhovsky, David Benjamin, Alejandro Sedeño]
++
+diff --git a/NEWS b/NEWS
+index f5f5759c0f..75e9ba062d 100644
+--- a/NEWS
++++ b/NEWS
+@@ -7,0 +8,5 @@
++  Major changes between OpenSSL 1.1.1p and OpenSSL 1.1.1q [5 Jul 2022]
++
++      o Fixed AES OCB failure to encrypt some bytes on 32-bit x86 platforms
++        (CVE-2022-2097)
++
+diff --git a/README b/README
+index 97a0042b86..79f9c611a9 100644
+--- a/README
++++ b/README
+@@ -2 +2 @@
+- OpenSSL 1.1.1p 21 Jun 2022
++ OpenSSL 1.1.1q 5 Jul 2022
+diff --git a/crypto/aes/asm/aesni-x86.pl b/crypto/aes/asm/aesni-x86.pl
+index fe2b26542a..3502940d52 100644
+--- a/crypto/aes/asm/aesni-x86.pl
++++ b/crypto/aes/asm/aesni-x86.pl
+@@ -2 +2 @@
+-# Copyright 2009-2020 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2009-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -2030 +2030 @@ my ($l_,$block,$i1,$i3,$i5) = ($rounds_,$key_,$rounds,$len,$out);
+-	&jb		(&label("grandloop"));
++	&jbe		(&label("grandloop"));
+@@ -2456 +2456 @@ my ($l_,$block,$i1,$i3,$i5) = ($rounds_,$key_,$rounds,$len,$out);
+-	&jb		(&label("grandloop"));
++	&jbe		(&label("grandloop"));
+diff --git a/crypto/bn/bn_gcd.c b/crypto/bn/bn_gcd.c
+index 0941f7b97f..6190bf1edd 100644
+--- a/crypto/bn/bn_gcd.c
++++ b/crypto/bn/bn_gcd.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -50 +50,2 @@ BIGNUM *bn_mod_inverse_no_branch(BIGNUM *in,
+-    BN_one(X);
++    if (!BN_one(X))
++        goto err;
+@@ -238 +239,2 @@ BIGNUM *int_bn_mod_inverse(BIGNUM *in,
+-    BN_one(X);
++    if (!BN_one(X))
++        goto err;
+diff --git a/crypto/ec/ec_asn1.c b/crypto/ec/ec_asn1.c
+index 34de7b2aab..1acbbde3d3 100644
+--- a/crypto/ec/ec_asn1.c
++++ b/crypto/ec/ec_asn1.c
+@@ -797 +797 @@ EC_GROUP *EC_GROUP_new_from_ecparameters(const ECPARAMETERS *params)
+-    if ((a = ASN1_INTEGER_to_BN(params->order, a)) == NULL) {
++    if (ASN1_INTEGER_to_BN(params->order, a) == NULL) {
+@@ -814 +814 @@ EC_GROUP *EC_GROUP_new_from_ecparameters(const ECPARAMETERS *params)
+-    } else if ((b = ASN1_INTEGER_to_BN(params->cofactor, b)) == NULL) {
++    } else if (ASN1_INTEGER_to_BN(params->cofactor, b) == NULL) {
+diff --git a/crypto/x509v3/v3_addr.c b/crypto/x509v3/v3_addr.c
+index 4258dbc40c..ccce34ef2e 100644
+--- a/crypto/x509v3/v3_addr.c
++++ b/crypto/x509v3/v3_addr.c
+@@ -2 +2 @@
+- * Copyright 2006-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -15,0 +16,2 @@
++#include <assert.h>
++#include <string.h>
+@@ -345,2 +347,7 @@ static int range_should_be_prefix(const unsigned char *min,
+-    if (memcmp(min, max, length) <= 0)
+-        return -1;
++    /*
++     * It is the responsibility of the caller to confirm min <= max. We don't
++     * use ossl_assert() here since we have no way of signalling an error from
++     * this function - so we just use a plain assert instead.
++     */
++    assert(memcmp(min, max, length) <= 0);
++
+@@ -428,0 +436,3 @@ static int make_addressRange(IPAddressOrRange **result,
++    if (memcmp(min, max, length) > 0)
++        return 0;
++
+diff --git a/crypto/x509v3/v3_sxnet.c b/crypto/x509v3/v3_sxnet.c
+index 144e8bee84..3c5508f941 100644
+--- a/crypto/x509v3/v3_sxnet.c
++++ b/crypto/x509v3/v3_sxnet.c
+@@ -80,0 +81,2 @@ static int sxnet_i2r(X509V3_EXT_METHOD *method, SXNET *sx, BIO *out,
++        if (tmp == NULL)
++            return 0;
+diff --git a/doc/man3/SSL_get_current_cipher.pod b/doc/man3/SSL_get_current_cipher.pod
+index 64ca819b0e..4ed555aa49 100644
+--- a/doc/man3/SSL_get_current_cipher.pod
++++ b/doc/man3/SSL_get_current_cipher.pod
+@@ -13,2 +13,2 @@ SSL_get_pending_cipher - get SSL_CIPHER of a connection
+- SSL_CIPHER *SSL_get_current_cipher(const SSL *ssl);
+- SSL_CIPHER *SSL_get_pending_cipher(const SSL *ssl);
++ const SSL_CIPHER *SSL_get_current_cipher(const SSL *ssl);
++ const SSL_CIPHER *SSL_get_pending_cipher(const SSL *ssl);
+@@ -64 +64 @@ L<ssl(7)>, L<SSL_CIPHER_get_name(3)>
+-Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++Copyright 2000-2022 The OpenSSL Project Authors. All Rights Reserved.
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 7fb1b21f7a..fec5f57962 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -42,2 +42,2 @@ extern "C" {
+-# define OPENSSL_VERSION_NUMBER  0x1010110fL
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1p  21 Jun 2022"
++# define OPENSSL_VERSION_NUMBER  0x1010111fL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1q  5 Jul 2022"
+diff --git a/test/recipes/30-test_evp_data/evpciph.txt b/test/recipes/30-test_evp_data/evpciph.txt
+index 1c02ea1e9c..8480ddee0b 100644
+--- a/test/recipes/30-test_evp_data/evpciph.txt
++++ b/test/recipes/30-test_evp_data/evpciph.txt
+@@ -2 +2 @@
+-# Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++# Copyright 2001-2022 The OpenSSL Project Authors. All Rights Reserved.
+@@ -1190,0 +1191,50 @@ Result = CIPHERFINAL_ERROR
++#Test vectors generated to validate aesni_ocb_encrypt on x86
++Cipher = aes-128-ocb
++Key = 000102030405060708090A0B0C0D0E0F
++IV = 000000000001020304050607
++Tag = C14DFF7D62A13C4A3422456207453190
++Plaintext = 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F
++Ciphertext = F5186C9CC3506386919B6FD9443956E05B203313F8AB35E916AB36932EBDDCD2945901BABE7CF29404929F322F954C916065FABF8F1E52F4BD7C538C0F96899519DBC6BC504D837D8EBD1436B45D33F528CB642FA2EB2C403FE604C12B819333
++
++Cipher = aes-128-ocb
++Key = 000102030405060708090A0B0C0D0E0F
++IV = 000000000001020304050607
++Tag = D47D84F6FF912C79B6A4223AB9BE2DB8
++Plaintext = 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F
++Ciphertext = F5186C9CC3506386919B6FD9443956E05B203313F8AB35E916AB36932EBDDCD2945901BABE7CF29404929F322F954C916065FABF8F1E52F4BD7C538C0F96899519DBC6BC504D837D8EBD1436B45D33F528CB642FA2EB2C403FE604C12B8193332374120A78A1171D23ED9E9CB1ADC204
++
++Cipher = aes-128-ocb
++Key = 000102030405060708090A0B0C0D0E0F
++IV = 000000000001020304050607
++Tag = 41970D13737B7BD1B5FBF49ED4412CA5
++Plaintext = 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F7071000102030405060708090A0B0C0D
++Ciphertext = F5186C9CC3506386919B6FD9443956E05B203313F8AB35E916AB36932EBDDCD2945901BABE7CF29404929F322F954C916065FABF8F1E52F4BD7C538C0F96899519DBC6BC504D837D8EBD1436B45D33F528CB642FA2EB2C403FE604C12B8193332374120A78A1171D23ED9E9CB1ADC20412C017AD0CA498827C768DDD99B26E91
++
++Cipher = aes-128-ocb
++Key = 000102030405060708090A0B0C0D0E0F
++IV = 000000000001020304050607
++Tag = BE0228651ED4E48A11BDED68D953F3A0
++Plaintext = 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F7071000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D
++Ciphertext = F5186C9CC3506386919B6FD9443956E05B203313F8AB35E916AB36932EBDDCD2945901BABE7CF29404929F322F954C916065FABF8F1E52F4BD7C538C0F96899519DBC6BC504D837D8EBD1436B45D33F528CB642FA2EB2C403FE604C12B8193332374120A78A1171D23ED9E9CB1ADC20412C017AD0CA498827C768DDD99B26E91EDB8681700FF30366F07AEDE8CEACC1F
++
++Cipher = aes-128-ocb
++Key = 000102030405060708090A0B0C0D0E0F
++IV = 000000000001020304050607
++Tag = 17BC6E10B16E5FDC52836E7D589518C7
++Plaintext = 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F7071000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D
++Ciphertext = F5186C9CC3506386919B6FD9443956E05B203313F8AB35E916AB36932EBDDCD2945901BABE7CF29404929F322F954C916065FABF8F1E52F4BD7C538C0F96899519DBC6BC504D837D8EBD1436B45D33F528CB642FA2EB2C403FE604C12B8193332374120A78A1171D23ED9E9CB1ADC20412C017AD0CA498827C768DDD99B26E91EDB8681700FF30366F07AEDE8CEACC1F39BE69B91BC808FA7A193F7EEA43137B
++
++Cipher = aes-128-ocb
++Key = 000102030405060708090A0B0C0D0E0F
++IV = 000000000001020304050607
++Tag = E84AAC18666116990A3A37B3A5FC55BD
++Plaintext = 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F7071000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D
++Ciphertext = F5186C9CC3506386919B6FD9443956E05B203313F8AB35E916AB36932EBDDCD2945901BABE7CF29404929F322F954C916065FABF8F1E52F4BD7C538C0F96899519DBC6BC504D837D8EBD1436B45D33F528CB642FA2EB2C403FE604C12B8193332374120A78A1171D23ED9E9CB1ADC20412C017AD0CA498827C768DDD99B26E91EDB8681700FF30366F07AEDE8CEACC1F39BE69B91BC808FA7A193F7EEA43137B11CF99263D693AEBDF8ADE1A1D838DED
++
++Cipher = aes-128-ocb
++Key = 000102030405060708090A0B0C0D0E0F
++IV = 000000000001020304050607
++Tag = 3E5EA7EE064FE83B313E28D411E91EAD
++Plaintext = 000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F7071000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D
++Ciphertext = F5186C9CC3506386919B6FD9443956E05B203313F8AB35E916AB36932EBDDCD2945901BABE7CF29404929F322F954C916065FABF8F1E52F4BD7C538C0F96899519DBC6BC504D837D8EBD1436B45D33F528CB642FA2EB2C403FE604C12B8193332374120A78A1171D23ED9E9CB1ADC20412C017AD0CA498827C768DDD99B26E91EDB8681700FF30366F07AEDE8CEACC1F39BE69B91BC808FA7A193F7EEA43137B11CF99263D693AEBDF8ADE1A1D838DED48D9E09F452F8E6FBEB76A3DED47611C
++
+diff --git a/test/v3ext.c b/test/v3ext.c
+index ac4a3e5402..386135fed8 100644
+--- a/test/v3ext.c
++++ b/test/v3ext.c
+@@ -14,0 +15 @@
++#include "internal/nelem.h"
+@@ -39,0 +41 @@ end:
++#ifndef OPENSSL_NO_RFC3779
+@@ -116,0 +119,110 @@ static int test_asid(void)
++static struct ip_ranges_st {
++    const unsigned int afi;
++    const char *ip1;
++    const char *ip2;
++    int rorp;
++} ranges[] = {
++    { IANA_AFI_IPV4, "192.168.0.0", "192.168.0.1", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV4, "192.168.0.0", "192.168.0.2", IPAddressOrRange_addressRange},
++    { IANA_AFI_IPV4, "192.168.0.0", "192.168.0.3", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV4, "192.168.0.0", "192.168.0.254", IPAddressOrRange_addressRange},
++    { IANA_AFI_IPV4, "192.168.0.0", "192.168.0.255", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV4, "192.168.0.1", "192.168.0.255", IPAddressOrRange_addressRange},
++    { IANA_AFI_IPV4, "192.168.0.1", "192.168.0.1", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV4, "192.168.0.0", "192.168.255.255", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV4, "192.168.1.0", "192.168.255.255", IPAddressOrRange_addressRange},
++    { IANA_AFI_IPV6, "2001:0db8::0", "2001:0db8::1", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV6, "2001:0db8::0", "2001:0db8::2", IPAddressOrRange_addressRange},
++    { IANA_AFI_IPV6, "2001:0db8::0", "2001:0db8::3", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV6, "2001:0db8::0", "2001:0db8::fffe", IPAddressOrRange_addressRange},
++    { IANA_AFI_IPV6, "2001:0db8::0", "2001:0db8::ffff", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV6, "2001:0db8::1", "2001:0db8::ffff", IPAddressOrRange_addressRange},
++    { IANA_AFI_IPV6, "2001:0db8::1", "2001:0db8::1", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV6, "2001:0db8::0:0", "2001:0db8::ffff:ffff", IPAddressOrRange_addressPrefix},
++    { IANA_AFI_IPV6, "2001:0db8::1:0", "2001:0db8::ffff:ffff", IPAddressOrRange_addressRange}
++};
++
++static int check_addr(IPAddrBlocks *addr, int type)
++{
++    IPAddressFamily *fam;
++    IPAddressOrRange *aorr;
++
++    if (!TEST_int_eq(sk_IPAddressFamily_num(addr), 1))
++        return 0;
++
++    fam = sk_IPAddressFamily_value(addr, 0);
++    if (!TEST_ptr(fam))
++        return 0;
++
++    if (!TEST_int_eq(fam->ipAddressChoice->type, IPAddressChoice_addressesOrRanges))
++        return 0;
++
++    if (!TEST_int_eq(sk_IPAddressOrRange_num(fam->ipAddressChoice->u.addressesOrRanges), 1))
++        return 0;
++
++    aorr = sk_IPAddressOrRange_value(fam->ipAddressChoice->u.addressesOrRanges, 0);
++    if (!TEST_ptr(aorr))
++        return 0;
++
++    if (!TEST_int_eq(aorr->type, type))
++        return 0;
++
++    return 1;
++}
++
++static int test_addr_ranges(void)
++{
++    IPAddrBlocks *addr = NULL;
++    ASN1_OCTET_STRING *ip1 = NULL, *ip2 = NULL;
++    size_t i;
++    int testresult = 0;
++
++    for (i = 0; i < OSSL_NELEM(ranges); i++) {
++        addr = sk_IPAddressFamily_new_null();
++        if (!TEST_ptr(addr))
++            goto end;
++        /*
++         * Has the side effect of installing the comparison function onto the
++         * stack.
++         */
++        if (!TEST_true(X509v3_addr_canonize(addr)))
++            goto end;
++
++        ip1 = a2i_IPADDRESS(ranges[i].ip1);
++        if (!TEST_ptr(ip1))
++            goto end;
++        if (!TEST_true(ip1->length == 4 || ip1->length == 16))
++            goto end;
++        ip2 = a2i_IPADDRESS(ranges[i].ip2);
++        if (!TEST_ptr(ip2))
++            goto end;
++        if (!TEST_int_eq(ip2->length, ip1->length))
++            goto end;
++        if (!TEST_true(memcmp(ip1->data, ip2->data, ip1->length) <= 0))
++            goto end;
++
++        if (!TEST_true(X509v3_addr_add_range(addr, ranges[i].afi, NULL, ip1->data, ip2->data)))
++            goto end;
++
++        if (!TEST_true(X509v3_addr_is_canonical(addr)))
++            goto end;
++
++        if (!check_addr(addr, ranges[i].rorp))
++            goto end;
++
++        sk_IPAddressFamily_pop_free(addr, IPAddressFamily_free);
++        addr = NULL;
++        ASN1_OCTET_STRING_free(ip1);
++        ASN1_OCTET_STRING_free(ip2);
++        ip1 = ip2 = NULL;
++    }
++
++    testresult = 1;
++ end:
++    sk_IPAddressFamily_pop_free(addr, IPAddressFamily_free);
++    ASN1_OCTET_STRING_free(ip1);
++    ASN1_OCTET_STRING_free(ip2);
++    return testresult;
++}
++#endif /* OPENSSL_NO_RFC3779 */
++
+@@ -122,0 +235 @@ int setup_tests(void)
++#ifndef OPENSSL_NO_RFC3779
+@@ -123,0 +237,2 @@ int setup_tests(void)
++    ADD_TEST(test_addr_ranges);
++#endif /* OPENSSL_NO_RFC3779 */

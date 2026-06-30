@@ -1,0 +1,2736 @@
+diff --git a/apps/crl2p7.c b/apps/crl2p7.c
+index 88fabcb22c..3f619bf527 100644
+--- a/apps/crl2p7.c
++++ b/apps/crl2p7.c
+@@ -2 +2 @@
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -123,3 +123 @@ int crl2pkcs7_main(int argc, char **argv)
+-    if ((crl_stack = sk_X509_CRL_new_null()) == NULL)
+-        goto end;
+-    p7s->crl = crl_stack;
++
+@@ -126,0 +125,3 @@ int crl2pkcs7_main(int argc, char **argv)
++        if ((crl_stack = sk_X509_CRL_new_null()) == NULL)
++            goto end;
++        p7s->crl = crl_stack;
+@@ -131,3 +132,4 @@ int crl2pkcs7_main(int argc, char **argv)
+-    if ((cert_stack = sk_X509_new_null()) == NULL)
+-        goto end;
+-    p7s->cert = cert_stack;
++    if (certflst != NULL) {
++        if ((cert_stack = sk_X509_new_null()) == NULL)
++            goto end;
++        p7s->cert = cert_stack;
+@@ -135 +136,0 @@ int crl2pkcs7_main(int argc, char **argv)
+-    if (certflst != NULL)
+@@ -143,0 +145 @@ int crl2pkcs7_main(int argc, char **argv)
++    }
+diff --git a/apps/enc.c b/apps/enc.c
+index ddf51e0dba..65710771a0 100644
+--- a/apps/enc.c
++++ b/apps/enc.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -84 +84 @@ const OPTIONS enc_options[] = {
+-    {"z", OPT_Z, '-', "Use zlib as the 'encryption'"},
++    {"z", OPT_Z, '-', "Compress or decompress encrypted data using zlib"},
+diff --git a/apps/s_server.c b/apps/s_server.c
+index 0ba75999fd..938e244222 100644
+--- a/apps/s_server.c
++++ b/apps/s_server.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -135,0 +136,11 @@ static unsigned int psk_server_cb(SSL *ssl, const char *identity,
++
++    if (SSL_version(ssl) >= TLS1_3_VERSION) {
++        /*
++         * This callback is designed for use in TLSv1.2. It is possible to use
++         * a single callback for all protocol versions - but it is preferred to
++         * use a dedicated callback for TLSv1.3. For TLSv1.3 we have
++         * psk_find_session_cb.
++         */
++        return 0;
++    }
++
+diff --git a/apps/s_socket.c b/apps/s_socket.c
+index 76f9289002..aee366d5f4 100644
+--- a/apps/s_socket.c
++++ b/apps/s_socket.c
+@@ -2 +2 @@
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -216,0 +217,2 @@ int do_server(int *accept_sock, const char *host, const char *port,
++    int sock_family_fallback = AF_UNSPEC;
++    const BIO_ADDR *sock_address_fallback = NULL;
+@@ -246,0 +249,4 @@ int do_server(int *accept_sock, const char *host, const char *port,
++            /* In case AF_INET6 is returned but not supported by the
++             * kernel, retry with the first detected address family */
++            sock_family_fallback = sock_family;
++            sock_address_fallback = sock_address;
+@@ -255,0 +262,4 @@ int do_server(int *accept_sock, const char *host, const char *port,
++    if (asock == INVALID_SOCKET && sock_family_fallback != AF_UNSPEC) {
++        asock = BIO_socket(sock_family_fallback, sock_type, sock_protocol, 0);
++        sock_address = sock_address_fallback;
++    }
+diff --git a/crypto/armcap.c b/crypto/armcap.c
+index 8bf96f1021..c5685bde58 100644
+--- a/crypto/armcap.c
++++ b/crypto/armcap.c
+@@ -70,0 +71,6 @@ void OPENSSL_cpuid_setup(void) __attribute__ ((constructor));
++# elif defined(__ANDROID_API__)
++/* see https://developer.android.google.cn/ndk/guides/cpu-features */
++#  if __ANDROID_API__ >= 18
++#   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
++#  endif
+@@ -89,0 +96,9 @@ static unsigned long getauxval(unsigned long key)
++/*
++ * Android: according to https://developer.android.com/ndk/guides/cpu-features,
++ * getauxval is supported starting with API level 18
++ */
++#  if defined(__ANDROID__) && defined(__ANDROID_API__) && __ANDROID_API__ >= 18
++#   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
++#  endif
++
+diff --git a/crypto/asn1/a_object.c b/crypto/asn1/a_object.c
+index d67a723c96..8ade9e50a7 100644
+--- a/crypto/asn1/a_object.c
++++ b/crypto/asn1/a_object.c
+@@ -2 +2 @@
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -289,4 +288,0 @@ ASN1_OBJECT *c2i_ASN1_OBJECT(ASN1_OBJECT **a, const unsigned char **pp,
+-    /*
+-     * only the ASN1_OBJECTs from the 'table' will have values for ->sn or
+-     * ->ln
+-     */
+@@ -297 +293 @@ ASN1_OBJECT *c2i_ASN1_OBJECT(ASN1_OBJECT **a, const unsigned char **pp,
+-    } else
++    } else {
+@@ -298,0 +295 @@ ASN1_OBJECT *c2i_ASN1_OBJECT(ASN1_OBJECT **a, const unsigned char **pp,
++    }
+@@ -315,0 +313,6 @@ ASN1_OBJECT *c2i_ASN1_OBJECT(ASN1_OBJECT **a, const unsigned char **pp,
++    /* If there are dynamic strings, free them here, and clear the flag */
++    if ((ret->flags & ASN1_OBJECT_FLAG_DYNAMIC_STRINGS) != 0) {
++        OPENSSL_free((char *)ret->sn);
++        OPENSSL_free((char *)ret->ln);
++        ret->flags &= ~ASN1_OBJECT_FLAG_DYNAMIC_STRINGS;
++    }
+diff --git a/crypto/asn1/a_strex.c b/crypto/asn1/a_strex.c
+index 4879b33785..284dde274c 100644
+--- a/crypto/asn1/a_strex.c
++++ b/crypto/asn1/a_strex.c
+@@ -2 +2 @@
+- * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2000-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -282,0 +283,2 @@ static int do_dump(unsigned long lflags, char_io *io_ch, void *arg,
++    if (der_len <= 0)
++        return -1;
+diff --git a/crypto/asn1/asn1_lib.c b/crypto/asn1/asn1_lib.c
+index 366afc5f6c..3d99d1383d 100644
+--- a/crypto/asn1/asn1_lib.c
++++ b/crypto/asn1/asn1_lib.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -294,0 +295,4 @@ int ASN1_STRING_set(ASN1_STRING *str, const void *_data, int len_in)
++#ifdef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
++        /* No NUL terminator in fuzzing builds */
++        str->data = OPENSSL_realloc(c, len);
++#else
+@@ -295,0 +300 @@ int ASN1_STRING_set(ASN1_STRING *str, const void *_data, int len_in)
++#endif
+@@ -305 +310,5 @@ int ASN1_STRING_set(ASN1_STRING *str, const void *_data, int len_in)
+-        /* an allowance for strings :-) */
++#ifndef FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
++        /*
++         * Add a NUL terminator. This should not be necessary - but we add it as
++         * a safety precaution
++         */
+@@ -306,0 +316 @@ int ASN1_STRING_set(ASN1_STRING *str, const void *_data, int len_in)
++#endif
+diff --git a/crypto/asn1/bio_asn1.c b/crypto/asn1/bio_asn1.c
+index 86ee566323..914d77c866 100644
+--- a/crypto/asn1/bio_asn1.c
++++ b/crypto/asn1/bio_asn1.c
+@@ -2 +2 @@
+- * Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -140,0 +141,5 @@ static int asn1_bio_free(BIO *b)
++    if (ctx->prefix_free != NULL)
++        ctx->prefix_free(b, &ctx->ex_buf, &ctx->ex_len, &ctx->ex_arg);
++    if (ctx->suffix_free != NULL)
++        ctx->suffix_free(b, &ctx->ex_buf, &ctx->ex_len, &ctx->ex_arg);
++
+diff --git a/crypto/asn1/bio_ndef.c b/crypto/asn1/bio_ndef.c
+index d7d7d80eea..760e4846a4 100644
+--- a/crypto/asn1/bio_ndef.c
++++ b/crypto/asn1/bio_ndef.c
+@@ -144,0 +145,3 @@ static int ndef_prefix_free(BIO *b, unsigned char **pbuf, int *plen,
++    if (ndef_aux == NULL)
++        return 0;
++
+diff --git a/crypto/asn1/d2i_pr.c b/crypto/asn1/d2i_pr.c
+index 7b127d2092..2094963036 100644
+--- a/crypto/asn1/d2i_pr.c
++++ b/crypto/asn1/d2i_pr.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -80,0 +81,21 @@ EVP_PKEY *d2i_PrivateKey(int type, EVP_PKEY **a, const unsigned char **pp,
++static EVP_PKEY *key_as_pkcs8(const unsigned char **pp, long length, int *carry_on)
++{
++    const unsigned char *p = *pp;
++    PKCS8_PRIV_KEY_INFO *p8 = d2i_PKCS8_PRIV_KEY_INFO(NULL, &p, length);
++    EVP_PKEY *ret;
++
++    if (p8 == NULL)
++        return NULL;
++
++    ret = EVP_PKCS82PKEY(p8);
++    if (ret == NULL)
++        *carry_on = 0;
++
++    PKCS8_PRIV_KEY_INFO_free(p8);
++
++    if (ret != NULL)
++        *pp = p;
++
++    return ret;
++}
++
+@@ -86,0 +108,18 @@ EVP_PKEY *d2i_AutoPrivateKey(EVP_PKEY **a, const unsigned char **pp,
++    EVP_PKEY *ret = NULL;
++    int carry_on = 1;
++
++    ERR_set_mark();
++    ret = key_as_pkcs8(pp, length, &carry_on);
++    if (ret != NULL) {
++        ERR_clear_last_mark();
++        if (a != NULL)
++            *a = ret;
++        return ret;
++    }
++
++    if (carry_on == 0) {
++        ERR_clear_last_mark();
++        ASN1err(ASN1_F_D2I_AUTOPRIVATEKEY,
++                ASN1_R_UNSUPPORTED_PUBLIC_KEY_TYPE);
++        return NULL;
++    }
+@@ -87,0 +127 @@ EVP_PKEY *d2i_AutoPrivateKey(EVP_PKEY **a, const unsigned char **pp,
++
+@@ -103,21 +143 @@ EVP_PKEY *d2i_AutoPrivateKey(EVP_PKEY **a, const unsigned char **pp,
+-    else if (sk_ASN1_TYPE_num(inkey) == 3) { /* This seems to be PKCS8, not
+-                                              * traditional format */
+-        PKCS8_PRIV_KEY_INFO *p8 = d2i_PKCS8_PRIV_KEY_INFO(NULL, &p, length);
+-        EVP_PKEY *ret;
+-
+-        sk_ASN1_TYPE_pop_free(inkey, ASN1_TYPE_free);
+-        if (!p8) {
+-            ASN1err(ASN1_F_D2I_AUTOPRIVATEKEY,
+-                    ASN1_R_UNSUPPORTED_PUBLIC_KEY_TYPE);
+-            return NULL;
+-        }
+-        ret = EVP_PKCS82PKEY(p8);
+-        PKCS8_PRIV_KEY_INFO_free(p8);
+-        if (ret == NULL)
+-            return NULL;
+-        *pp = p;
+-        if (a) {
+-            *a = ret;
+-        }
+-        return ret;
+-    } else
++    else
+@@ -126 +146,8 @@ EVP_PKEY *d2i_AutoPrivateKey(EVP_PKEY **a, const unsigned char **pp,
+-    return d2i_PrivateKey(keytype, a, pp, length);
++
++    ret = d2i_PrivateKey(keytype, a, pp, length);
++    if (ret != NULL)
++        ERR_pop_to_mark();
++    else
++        ERR_clear_last_mark();
++
++    return ret;
+diff --git a/crypto/asn1/t_spki.c b/crypto/asn1/t_spki.c
+index 51b56d0aa9..3d4aea8ad9 100644
+--- a/crypto/asn1/t_spki.c
++++ b/crypto/asn1/t_spki.c
+@@ -2 +2 @@
+- * Copyright 1999-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -41 +41 @@ int NETSCAPE_SPKI_print(BIO *out, NETSCAPE_SPKI *spki)
+-        BIO_printf(out, "  Challenge String: %s\n", chal->data);
++        BIO_printf(out, "  Challenge String: %.*s\n", chal->length, chal->data);
+diff --git a/crypto/bio/b_addr.c b/crypto/bio/b_addr.c
+index b023bbda40..8ea32bce40 100644
+--- a/crypto/bio/b_addr.c
++++ b/crypto/bio/b_addr.c
+@@ -2 +2 @@
+- * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -692 +692 @@ int BIO_lookup_ex(const char *host, const char *service, int lookup_type,
+-        if (family == AF_UNSPEC)
++        if (host != NULL && family == AF_UNSPEC)
+diff --git a/crypto/bio/b_sock2.c b/crypto/bio/b_sock2.c
+index 335dfabc61..104ff31b0d 100644
+--- a/crypto/bio/b_sock2.c
++++ b/crypto/bio/b_sock2.c
+@@ -2 +2 @@
+- * Copyright 2016-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -246 +246,2 @@ int BIO_listen(int sock, const BIO_ADDR *addr, int options)
+-# ifdef IPV6_V6ONLY
++  /* On OpenBSD it is always ipv6 only with ipv6 sockets thus read-only */
++# if defined(IPV6_V6ONLY) && !defined(__OpenBSD__)
+diff --git a/crypto/bn/bn_div.c b/crypto/bn/bn_div.c
+index 286d69c895..0da9f39b31 100644
+--- a/crypto/bn/bn_div.c
++++ b/crypto/bn/bn_div.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -271 +271 @@ int bn_div_fixed_top(BIGNUM *dv, BIGNUM *rm, const BIGNUM *num,
+-    int num_n, div_n;
++    int num_n, div_n, num_neg;
+@@ -329 +329,2 @@ int bn_div_fixed_top(BIGNUM *dv, BIGNUM *rm, const BIGNUM *num,
+-    res->neg = (num->neg ^ divisor->neg);
++    num_neg = num->neg;
++    res->neg = (num_neg ^ divisor->neg);
+@@ -445 +446 @@ int bn_div_fixed_top(BIGNUM *dv, BIGNUM *rm, const BIGNUM *num,
+-    snum->neg = num->neg;
++    snum->neg = num_neg;
+diff --git a/crypto/dsa/dsa_prn.c b/crypto/dsa/dsa_prn.c
+index a4a1fd5650..070b881e1f 100644
+--- a/crypto/dsa/dsa_prn.c
++++ b/crypto/dsa/dsa_prn.c
+@@ -2 +2 @@
+- * Copyright 2006-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -52 +52 @@ int DSA_print(BIO *bp, const DSA *x, int off)
+-    if (pk == NULL || !EVP_PKEY_set1_DSA(pk, (DSA *)x))
++    if (pk == NULL)
+@@ -54 +54,3 @@ int DSA_print(BIO *bp, const DSA *x, int off)
+-    ret = EVP_PKEY_print_private(bp, pk, off, NULL);
++    ret = EVP_PKEY_set1_DSA(pk, (DSA *)x);
++    if (ret)
++        ret = EVP_PKEY_print_private(bp, pk, off, NULL);
+@@ -64 +66 @@ int DSAparams_print(BIO *bp, const DSA *x)
+-    if (pk == NULL || !EVP_PKEY_set1_DSA(pk, (DSA *)x))
++    if (pk == NULL)
+@@ -66 +68,3 @@ int DSAparams_print(BIO *bp, const DSA *x)
+-    ret = EVP_PKEY_print_params(bp, pk, 4, NULL);
++    ret = EVP_PKEY_set1_DSA(pk, (DSA *)x);
++    if (ret)
++        ret = EVP_PKEY_print_params(bp, pk, 4, NULL);
+diff --git a/crypto/ec/ec2_oct.c b/crypto/ec/ec2_oct.c
+index 48543265ee..788e6501fb 100644
+--- a/crypto/ec/ec2_oct.c
++++ b/crypto/ec/ec2_oct.c
+@@ -2 +2 @@
+- * Copyright 2011-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2011-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -250,3 +250,15 @@ int ec_GF2m_simple_oct2point(const EC_GROUP *group, EC_POINT *point,
+-    form = buf[0];
+-    y_bit = form & 1;
+-    form = form & ~1U;
++
++    /*
++     * The first octet is the point converison octet PC, see X9.62, page 4
++     * and section 4.4.2.  It must be:
++     *     0x00          for the point at infinity
++     *     0x02 or 0x03  for compressed form
++     *     0x04          for uncompressed form
++     *     0x06 or 0x07  for hybrid form.
++     * For compressed or hybrid forms, we store the last bit of buf[0] as
++     * y_bit and clear it from buf[0] so as to obtain a POINT_CONVERSION_*.
++     * We error if buf[0] contains any but the above values.
++     */
++    y_bit = buf[0] & 1;
++    form = buf[0] & ~1U;
++
+@@ -263,0 +276 @@ int ec_GF2m_simple_oct2point(const EC_GROUP *group, EC_POINT *point,
++    /* The point at infinity is represented by a single zero octet. */
+@@ -315,5 +328,17 @@ int ec_GF2m_simple_oct2point(const EC_GROUP *group, EC_POINT *point,
+-            if (!group->meth->field_div(group, yxi, y, x, ctx))
+-                goto err;
+-            if (y_bit != BN_is_odd(yxi)) {
+-                ECerr(EC_F_EC_GF2M_SIMPLE_OCT2POINT, EC_R_INVALID_ENCODING);
+-                goto err;
++            /*
++             * Check that the form in the encoding was set correctly
++             * according to X9.62 4.4.2.a, 4(c), see also first paragraph
++             * of X9.62, 4.4.1.b.
++             */
++            if (BN_is_zero(x)) {
++                if (y_bit != 0) {
++                    ECerr(ERR_LIB_EC, EC_R_INVALID_ENCODING);
++                    goto err;
++                }
++            } else {
++                if (!group->meth->field_div(group, yxi, y, x, ctx))
++                    goto err;
++                if (y_bit != BN_is_odd(yxi)) {
++                    ECerr(ERR_LIB_EC, EC_R_INVALID_ENCODING);
++                    goto err;
++                }
+diff --git a/crypto/ec/ec_asn1.c b/crypto/ec/ec_asn1.c
+index 7b7c75ce84..c8ee1e6f17 100644
+--- a/crypto/ec/ec_asn1.c
++++ b/crypto/ec/ec_asn1.c
+@@ -2 +2 @@
+- * Copyright 2002-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2002-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -764 +764,4 @@ EC_GROUP *EC_GROUP_new_from_ecparameters(const ECPARAMETERS *params)
+-    if (!params->order || !params->base || !params->base->data) {
++    if (params->order == NULL
++            || params->base == NULL
++            || params->base->data == NULL
++            || params->base->length == 0) {
+diff --git a/crypto/evp/e_aes.c b/crypto/evp/e_aes.c
+index 405ddbf9bf..a1d3ab90fa 100644
+--- a/crypto/evp/e_aes.c
++++ b/crypto/evp/e_aes.c
+@@ -2 +2 @@
+- * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -614 +614 @@ void aes128_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
+-                           unsigned char *ivec);
++                           unsigned char *ivec, int /*unused*/);
+@@ -617 +617 @@ void aes128_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
+-                           unsigned char *ivec);
++                           unsigned char *ivec, int /*unused*/);
+@@ -620 +620 @@ void aes192_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
+-                           unsigned char *ivec);
++                           unsigned char *ivec, int /*unused*/);
+@@ -623 +623 @@ void aes192_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
+-                           unsigned char *ivec);
++                           unsigned char *ivec, int /*unused*/);
+@@ -626 +626 @@ void aes256_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
+-                           unsigned char *ivec);
++                           unsigned char *ivec, int /*unused*/);
+@@ -629 +629 @@ void aes256_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
+-                           unsigned char *ivec);
++                           unsigned char *ivec, int /*unused*/);
+@@ -1171,3 +1171,3 @@ static int s390x_aes_init_key(EVP_CIPHER_CTX *ctx, const unsigned char *key,
+-# define S390X_aes_128_cbc_CAPABLE	1	/* checked by callee */
+-# define S390X_aes_192_cbc_CAPABLE	1
+-# define S390X_aes_256_cbc_CAPABLE	1
++# define S390X_aes_128_cbc_CAPABLE	0	/* checked by callee */
++# define S390X_aes_192_cbc_CAPABLE	0
++# define S390X_aes_256_cbc_CAPABLE	0
+@@ -1193,3 +1193,4 @@ static int s390x_aes_ecb_init_key(EVP_CIPHER_CTX *ctx,
+-    cctx->fc = S390X_AES_FC(keylen);
+-    if (!enc)
+-        cctx->fc |= S390X_DECRYPT;
++    cctx->fc = S390X_AES_FC(keylen) | (enc ? 0 : S390X_DECRYPT);
++
++    if (key != NULL)
++        memcpy(cctx->km.param.k, key, keylen);
+@@ -1197 +1197,0 @@ static int s390x_aes_ecb_init_key(EVP_CIPHER_CTX *ctx,
+-    memcpy(cctx->km.param.k, key, keylen);
+@@ -1225 +1225 @@ static int s390x_aes_ofb_init_key(EVP_CIPHER_CTX *ctx,
+-    const unsigned char *iv = EVP_CIPHER_CTX_original_iv(ctx);
++    const unsigned char *oiv = EVP_CIPHER_CTX_original_iv(ctx);
+@@ -1229,2 +1228,0 @@ static int s390x_aes_ofb_init_key(EVP_CIPHER_CTX *ctx,
+-    memcpy(cctx->kmo.param.cv, iv, ivlen);
+-    memcpy(cctx->kmo.param.k, key, keylen);
+@@ -1231,0 +1230,4 @@ static int s390x_aes_ofb_init_key(EVP_CIPHER_CTX *ctx,
++
++    if (key != NULL)
++        memcpy(cctx->kmo.param.k, key, keylen);
++
+@@ -1232,0 +1235 @@ static int s390x_aes_ofb_init_key(EVP_CIPHER_CTX *ctx,
++    memcpy(cctx->kmo.param.cv, oiv, ivlen);
+@@ -1239,0 +1243,2 @@ static int s390x_aes_ofb_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    const int ivlen = EVP_CIPHER_CTX_iv_length(ctx);
++    unsigned char *iv = EVP_CIPHER_CTX_iv_noconst(ctx);
+@@ -1242,0 +1248 @@ static int s390x_aes_ofb_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    memcpy(cctx->kmo.param.cv, iv, ivlen);
+@@ -1270,0 +1277 @@ static int s390x_aes_ofb_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    memcpy(iv, cctx->kmo.param.cv, ivlen);
+@@ -1290 +1297 @@ static int s390x_aes_cfb_init_key(EVP_CIPHER_CTX *ctx,
+-    const unsigned char *iv = EVP_CIPHER_CTX_original_iv(ctx);
++    const unsigned char *oiv = EVP_CIPHER_CTX_original_iv(ctx);
+@@ -1294,4 +1301,5 @@ static int s390x_aes_cfb_init_key(EVP_CIPHER_CTX *ctx,
+-    cctx->fc = S390X_AES_FC(keylen);
+-    cctx->fc |= 16 << 24;   /* 16 bytes cipher feedback */
+-    if (!enc)
+-        cctx->fc |= S390X_DECRYPT;
++    cctx->fc = S390X_AES_FC(keylen) | (enc ? 0 : S390X_DECRYPT)
++               | (16 << 24); /* 16 bytes cipher feedback */
++
++    if (key != NULL)
++        memcpy(cctx->kmf.param.k, key, keylen);
+@@ -1300,2 +1308 @@ static int s390x_aes_cfb_init_key(EVP_CIPHER_CTX *ctx,
+-    memcpy(cctx->kmf.param.cv, iv, ivlen);
+-    memcpy(cctx->kmf.param.k, key, keylen);
++    memcpy(cctx->kmf.param.cv, oiv, ivlen);
+@@ -1310,0 +1318,2 @@ static int s390x_aes_cfb_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    const int ivlen = EVP_CIPHER_CTX_iv_length(ctx);
++    unsigned char *iv = EVP_CIPHER_CTX_iv_noconst(ctx);
+@@ -1314,0 +1324 @@ static int s390x_aes_cfb_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    memcpy(cctx->kmf.param.cv, iv, ivlen);
+@@ -1346,0 +1357 @@ static int s390x_aes_cfb_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    memcpy(iv, cctx->kmf.param.cv, ivlen);
+@@ -1363 +1374 @@ static int s390x_aes_cfb8_init_key(EVP_CIPHER_CTX *ctx,
+-    const unsigned char *iv = EVP_CIPHER_CTX_original_iv(ctx);
++    const unsigned char *oiv = EVP_CIPHER_CTX_original_iv(ctx);
+@@ -1367,4 +1378,2 @@ static int s390x_aes_cfb8_init_key(EVP_CIPHER_CTX *ctx,
+-    cctx->fc = S390X_AES_FC(keylen);
+-    cctx->fc |= 1 << 24;   /* 1 byte cipher feedback */
+-    if (!enc)
+-        cctx->fc |= S390X_DECRYPT;
++    cctx->fc = S390X_AES_FC(keylen) | (enc ? 0 : S390X_DECRYPT)
++               | (1 << 24); /* 1 byte cipher feedback flag */
+@@ -1372,2 +1381,5 @@ static int s390x_aes_cfb8_init_key(EVP_CIPHER_CTX *ctx,
+-    memcpy(cctx->kmf.param.cv, iv, ivlen);
+-    memcpy(cctx->kmf.param.k, key, keylen);
++    if (key != NULL)
++        memcpy(cctx->kmf.param.k, key, keylen);
++
++    cctx->res = 0;
++    memcpy(cctx->kmf.param.cv, oiv, ivlen);
+@@ -1380,0 +1393,2 @@ static int s390x_aes_cfb8_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    const int ivlen = EVP_CIPHER_CTX_iv_length(ctx);
++    unsigned char *iv = EVP_CIPHER_CTX_iv_noconst(ctx);
+@@ -1381,0 +1396 @@ static int s390x_aes_cfb8_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    memcpy(cctx->kmf.param.cv, iv, ivlen);
+@@ -1382,0 +1398 @@ static int s390x_aes_cfb8_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    memcpy(iv, cctx->kmf.param.cv, ivlen);
+@@ -1396,3 +1412,3 @@ static int s390x_aes_cfb1_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-# define S390X_aes_128_ctr_CAPABLE	1	/* checked by callee */
+-# define S390X_aes_192_ctr_CAPABLE	1
+-# define S390X_aes_256_ctr_CAPABLE	1
++# define S390X_aes_128_ctr_CAPABLE	0	/* checked by callee */
++# define S390X_aes_192_ctr_CAPABLE	0
++# define S390X_aes_256_ctr_CAPABLE	0
+@@ -1566,2 +1582 @@ static int s390x_aes_gcm(S390X_AES_GCM_CTX *ctx, const unsigned char *in,
+-static void s390x_aes_gcm_setiv(S390X_AES_GCM_CTX *ctx,
+-                                const unsigned char *iv)
++static void s390x_aes_gcm_setiv(S390X_AES_GCM_CTX *ctx)
+@@ -1578 +1593 @@ static void s390x_aes_gcm_setiv(S390X_AES_GCM_CTX *ctx,
+-        memcpy(&ctx->kma.param.j0, iv, ctx->ivlen);
++        memcpy(&ctx->kma.param.j0, ctx->iv, ctx->ivlen);
+@@ -1583 +1597,0 @@ static void s390x_aes_gcm_setiv(S390X_AES_GCM_CTX *ctx,
+-        memcpy(ctx->iv, iv, ctx->ivlen);
+@@ -1697 +1711 @@ static int s390x_aes_gcm_ctrl(EVP_CIPHER_CTX *c, int type, int arg, void *ptr)
+-        s390x_aes_gcm_setiv(gctx, gctx->iv);
++        s390x_aes_gcm_setiv(gctx);
+@@ -1717 +1731 @@ static int s390x_aes_gcm_ctrl(EVP_CIPHER_CTX *c, int type, int arg, void *ptr)
+-        s390x_aes_gcm_setiv(gctx, gctx->iv);
++        s390x_aes_gcm_setiv(gctx);
+@@ -1773 +1787 @@ static int s390x_aes_gcm_ctrl(EVP_CIPHER_CTX *c, int type, int arg, void *ptr)
+- * Set key and/or iv. Returns 1 on success. Otherwise 0 is returned.
++ * Set key or iv or enc/dec. Returns 1 on success. Otherwise 0 is returned.
+@@ -1780 +1794 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
+-    int keylen;
++    const int keylen = EVP_CIPHER_CTX_key_length(ctx);
+@@ -1782,2 +1796 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
+-    if (iv == NULL && key == NULL)
+-        return 1;
++    gctx->fc = S390X_AES_FC(keylen) | (enc ? 0 : S390X_DECRYPT);
+@@ -1786 +1799 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
+-        keylen = EVP_CIPHER_CTX_key_length(ctx);
++        gctx->fc &= ~S390X_KMA_HS;
+@@ -1788,12 +1800,0 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
+-
+-        gctx->fc = S390X_AES_FC(keylen);
+-        if (!enc)
+-            gctx->fc |= S390X_DECRYPT;
+-
+-        if (iv == NULL && gctx->iv_set)
+-            iv = gctx->iv;
+-
+-        if (iv != NULL) {
+-            s390x_aes_gcm_setiv(gctx, iv);
+-            gctx->iv_set = 1;
+-        }
+@@ -1801,5 +1802 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
+-    } else {
+-        if (gctx->key_set)
+-            s390x_aes_gcm_setiv(gctx, iv);
+-        else
+-            memcpy(gctx->iv, iv, gctx->ivlen);
++    }
+@@ -1807 +1804,2 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
+-        gctx->iv_set = 1;
++    if (iv != NULL) {
++        memcpy(gctx->iv, iv, gctx->ivlen);
+@@ -1808,0 +1807 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
++        gctx->iv_set = 1;
+@@ -1809,0 +1809,8 @@ static int s390x_aes_gcm_init_key(EVP_CIPHER_CTX *ctx,
++
++    if (gctx->key_set && gctx->iv_set)
++            s390x_aes_gcm_setiv(gctx);
++
++    gctx->fc &= ~(S390X_KMA_LPC | S390X_KMA_LAAD);
++    gctx->areslen = 0;
++    gctx->mreslen = 0;
++    gctx->kreslen = 0;
+@@ -1898 +1904,0 @@ static int s390x_aes_gcm_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-        gctx->iv_set = 0;
+@@ -1932,2 +1938,2 @@ static int s390x_aes_gcm_cleanup(EVP_CIPHER_CTX *c)
+-# define S390X_aes_128_xts_CAPABLE	1	/* checked by callee */
+-# define S390X_aes_256_xts_CAPABLE	1
++# define S390X_aes_128_xts_CAPABLE	0	/* checked by callee */
++# define S390X_aes_256_xts_CAPABLE	0
+@@ -2137 +2143 @@ static int s390x_aes_ccm_tls_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-    unsigned char *ivec = EVP_CIPHER_CTX_iv_noconst(ctx);
++    const unsigned char *ivec = EVP_CIPHER_CTX_iv(ctx);
+@@ -2139,0 +2146 @@ static int s390x_aes_ccm_tls_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    unsigned char iv[EVP_MAX_IV_LENGTH];
+@@ -2155,2 +2162,3 @@ static int s390x_aes_ccm_tls_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-    memcpy(ivec + EVP_CCM_TLS_FIXED_IV_LEN, in, EVP_CCM_TLS_EXPLICIT_IV_LEN);
+-    s390x_aes_ccm_setiv(cctx, ivec, len);
++    memcpy(iv, ivec, sizeof(iv));
++    memcpy(iv + EVP_CCM_TLS_FIXED_IV_LEN, in, EVP_CCM_TLS_EXPLICIT_IV_LEN);
++    s390x_aes_ccm_setiv(cctx, iv, len);
+@@ -2183,2 +2191,2 @@ static int s390x_aes_ccm_tls_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+- * Set key and flag field and/or iv. Returns 1 if successful. Otherwise 0 is
+- * returned.
++ * Set key or iv or enc/dec. Returns 1 if successful.
++ * Otherwise 0 is returned.
+@@ -2191,2 +2199,2 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
+-    unsigned char *ivec;
+-    int keylen;
++    const int keylen  = EVP_CIPHER_CTX_key_length(ctx);
++    unsigned char *ivec = EVP_CIPHER_CTX_iv_noconst(ctx);
+@@ -2194,2 +2202 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
+-    if (iv == NULL && key == NULL)
+-        return 1;
++    cctx->aes.ccm.fc = S390X_AES_FC(keylen);
+@@ -2198,2 +2204,0 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
+-        keylen = EVP_CIPHER_CTX_key_length(ctx);
+-        cctx->aes.ccm.fc = S390X_AES_FC(keylen);
+@@ -2201,8 +2205,0 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
+-
+-        /* Store encoded m and l. */
+-        cctx->aes.ccm.nonce.b[0] = ((cctx->aes.ccm.l - 1) & 0x7)
+-                                 | (((cctx->aes.ccm.m - 2) >> 1) & 0x7) << 3;
+-        memset(cctx->aes.ccm.nonce.b + 1, 0,
+-               sizeof(cctx->aes.ccm.nonce.b));
+-        cctx->aes.ccm.blocks = 0;
+-
+@@ -2211 +2207,0 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
+-
+@@ -2213 +2208,0 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
+-        ivec = EVP_CIPHER_CTX_iv_noconst(ctx);
+@@ -2215 +2209,0 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
+-
+@@ -2218,0 +2213,7 @@ static int s390x_aes_ccm_init_key(EVP_CIPHER_CTX *ctx,
++    /* Store encoded m and l. */
++    cctx->aes.ccm.nonce.b[0] = ((cctx->aes.ccm.l - 1) & 0x7)
++                             | (((cctx->aes.ccm.m - 2) >> 1) & 0x7) << 3;
++    memset(cctx->aes.ccm.nonce.b + 1, 0, sizeof(cctx->aes.ccm.nonce.b) - 1);
++
++    cctx->aes.ccm.blocks = 0;
++    cctx->aes.ccm.len_set = 0;
+@@ -2232,0 +2234,2 @@ static int s390x_aes_ccm_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
++    const unsigned char *ivec = EVP_CIPHER_CTX_iv(ctx);
++    unsigned char *buf;
+@@ -2234 +2236,0 @@ static int s390x_aes_ccm_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-    unsigned char *buf, *ivec;
+@@ -2256 +2257,0 @@ static int s390x_aes_ccm_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-            ivec = EVP_CIPHER_CTX_iv_noconst(ctx);
+@@ -2282 +2282,0 @@ static int s390x_aes_ccm_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-        ivec = EVP_CIPHER_CTX_iv_noconst(ctx);
+@@ -2307,3 +2306,0 @@ static int s390x_aes_ccm_cipher(EVP_CIPHER_CTX *ctx, unsigned char *out,
+-        cctx->aes.ccm.iv_set = 0;
+-        cctx->aes.ccm.tag_set = 0;
+-        cctx->aes.ccm.len_set = 0;
+@@ -2417,3 +2413,0 @@ static int s390x_aes_ccm_ctrl(EVP_CIPHER_CTX *c, int type, int arg, void *ptr)
+-        cctx->aes.ccm.tag_set = 0;
+-        cctx->aes.ccm.iv_set = 0;
+-        cctx->aes.ccm.len_set = 0;
+@@ -2456 +2450 @@ static const EVP_CIPHER s390x_aes_##keylen##_##mode = {			\
+-    flags | EVP_CIPH_##MODE##_MODE,					\
++    flags | EVP_CIPH_ALWAYS_CALL_INIT | EVP_CIPH_##MODE##_MODE,		\
+@@ -2493 +2487 @@ static const EVP_CIPHER s390x_aes_##keylen##_##mode = {			\
+-    flags | EVP_CIPH_##MODE##_MODE,					\
++    flags | EVP_CIPH_ALWAYS_CALL_INIT | EVP_CIPH_##MODE##_MODE,		\
+diff --git a/crypto/evp/e_camellia.c b/crypto/evp/e_camellia.c
+index 502d6936cc..f8c0198012 100644
+--- a/crypto/evp/e_camellia.c
++++ b/crypto/evp/e_camellia.c
+@@ -2 +2 @@
+- * Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -58 +58 @@ void cmll128_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
+-                            unsigned char *ivec);
++                            unsigned char *ivec, int /*unused*/);
+@@ -61 +61 @@ void cmll128_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
+-                            unsigned char *ivec);
++                            unsigned char *ivec, int /*unused*/);
+@@ -64 +64 @@ void cmll256_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
+-                            unsigned char *ivec);
++                            unsigned char *ivec, int /*unused*/);
+@@ -67 +67 @@ void cmll256_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
+-                            unsigned char *ivec);
++                            unsigned char *ivec, int /*unused*/);
+diff --git a/crypto/hmac/hm_ameth.c b/crypto/hmac/hm_ameth.c
+index 638f61b586..f871e4fe71 100644
+--- a/crypto/hmac/hm_ameth.c
++++ b/crypto/hmac/hm_ameth.c
+@@ -2 +2 @@
+- * Copyright 2007-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2007-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -50 +50,2 @@ static int hmac_pkey_public_cmp(const EVP_PKEY *a, const EVP_PKEY *b)
+-    return ASN1_OCTET_STRING_cmp(EVP_PKEY_get0(a), EVP_PKEY_get0(b));
++    /* the ameth pub_cmp must return 1 on match, 0 on mismatch */
++    return ASN1_OCTET_STRING_cmp(EVP_PKEY_get0(a), EVP_PKEY_get0(b)) == 0;
+diff --git a/crypto/pkcs12/p12_key.c b/crypto/pkcs12/p12_key.c
+index ab31a61295..03eda26642 100644
+--- a/crypto/pkcs12/p12_key.c
++++ b/crypto/pkcs12/p12_key.c
+@@ -2 +2 @@
+- * Copyright 1999-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -104 +104 @@ int PKCS12_key_gen_uni(unsigned char *pass, int passlen, unsigned char *salt,
+-    if (u < 0 || v <= 0)
++    if (u <= 0 || v <= 0)
+diff --git a/crypto/poly1305/poly1305_ameth.c b/crypto/poly1305/poly1305_ameth.c
+index 0c8a91dc79..0dddf79626 100644
+--- a/crypto/poly1305/poly1305_ameth.c
++++ b/crypto/poly1305/poly1305_ameth.c
+@@ -2 +2 @@
+- * Copyright 2007-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2007-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -46 +46 @@ static int poly1305_pkey_public_cmp(const EVP_PKEY *a, const EVP_PKEY *b)
+-    return ASN1_OCTET_STRING_cmp(EVP_PKEY_get0(a), EVP_PKEY_get0(b));
++    return ASN1_OCTET_STRING_cmp(EVP_PKEY_get0(a), EVP_PKEY_get0(b)) == 0;
+diff --git a/crypto/ppccap.c b/crypto/ppccap.c
+index e51156468a..eeaa47cc6b 100644
+--- a/crypto/ppccap.c
++++ b/crypto/ppccap.c
+@@ -213,0 +214,6 @@ size_t OPENSSL_instrument_bus2(unsigned int *out, size_t cnt, size_t max)
++# elif defined(__ANDROID_API__)
++/* see https://developer.android.google.cn/ndk/guides/cpu-features */
++#  if __ANDROID_API__ >= 18
++#   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
++#  endif
+diff --git a/crypto/rand/rand_unix.c b/crypto/rand/rand_unix.c
+index ec6be791b3..43f1069d15 100644
+--- a/crypto/rand/rand_unix.c
++++ b/crypto/rand/rand_unix.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -36,0 +37,3 @@
++#if defined(__APPLE__)
++# include <CommonCrypto/CommonRandom.h>
++#endif
+@@ -380,0 +384,5 @@ static ssize_t syscall_random(void *buf, size_t buflen)
++#  elif defined(__APPLE__)
++    if (CCRandomGenerateBytes(buf, buflen) == kCCSuccess)
++	    return (ssize_t)buflen;
++
++    return -1;
+diff --git a/crypto/rsa/rsa_prn.c b/crypto/rsa/rsa_prn.c
+index b5f4bce2a3..23df448a52 100644
+--- a/crypto/rsa/rsa_prn.c
++++ b/crypto/rsa/rsa_prn.c
+@@ -2 +2 @@
+- * Copyright 2006-2017 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -37 +37 @@ int RSA_print(BIO *bp, const RSA *x, int off)
+-    if (pk == NULL || !EVP_PKEY_set1_RSA(pk, (RSA *)x))
++    if (pk == NULL)
+@@ -39 +39,3 @@ int RSA_print(BIO *bp, const RSA *x, int off)
+-    ret = EVP_PKEY_print_private(bp, pk, off, NULL);
++    ret = EVP_PKEY_set1_RSA(pk, (RSA *)x);
++    if (ret)
++        ret = EVP_PKEY_print_private(bp, pk, off, NULL);
+diff --git a/crypto/siphash/siphash_ameth.c b/crypto/siphash/siphash_ameth.c
+index 2da6dfec80..7fce76390e 100644
+--- a/crypto/siphash/siphash_ameth.c
++++ b/crypto/siphash/siphash_ameth.c
+@@ -2 +2 @@
+- * Copyright 2007-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2007-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -47 +47 @@ static int siphash_pkey_public_cmp(const EVP_PKEY *a, const EVP_PKEY *b)
+-    return ASN1_OCTET_STRING_cmp(EVP_PKEY_get0(a), EVP_PKEY_get0(b));
++    return ASN1_OCTET_STRING_cmp(EVP_PKEY_get0(a), EVP_PKEY_get0(b)) == 0;
+diff --git a/crypto/sm2/sm2_crypt.c b/crypto/sm2/sm2_crypt.c
+index ef505f6441..83b97f4edc 100644
+--- a/crypto/sm2/sm2_crypt.c
++++ b/crypto/sm2/sm2_crypt.c
+@@ -2 +2 @@
+- * Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -64,2 +64 @@ static size_t ec_field_size(const EC_GROUP *group)
+-int sm2_plaintext_size(const EC_KEY *key, const EVP_MD *digest, size_t msg_len,
+-                       size_t *pt_size)
++int sm2_plaintext_size(const unsigned char *ct, size_t ct_size, size_t *pt_size)
+@@ -67,3 +66 @@ int sm2_plaintext_size(const EC_KEY *key, const EVP_MD *digest, size_t msg_len,
+-    const size_t field_size = ec_field_size(EC_KEY_get0_group(key));
+-    const int md_size = EVP_MD_size(digest);
+-    size_t overhead;
++    struct SM2_Ciphertext_st *sm2_ctext = NULL;
+@@ -71,8 +68 @@ int sm2_plaintext_size(const EC_KEY *key, const EVP_MD *digest, size_t msg_len,
+-    if (md_size < 0) {
+-        SM2err(SM2_F_SM2_PLAINTEXT_SIZE, SM2_R_INVALID_DIGEST);
+-        return 0;
+-    }
+-    if (field_size == 0) {
+-        SM2err(SM2_F_SM2_PLAINTEXT_SIZE, SM2_R_INVALID_FIELD);
+-        return 0;
+-    }
++    sm2_ctext = d2i_SM2_Ciphertext(NULL, &ct, ct_size);
+@@ -80,2 +70 @@ int sm2_plaintext_size(const EC_KEY *key, const EVP_MD *digest, size_t msg_len,
+-    overhead = 10 + 2 * field_size + (size_t)md_size;
+-    if (msg_len <= overhead) {
++    if (sm2_ctext == NULL) {
+@@ -86 +75,3 @@ int sm2_plaintext_size(const EC_KEY *key, const EVP_MD *digest, size_t msg_len,
+-    *pt_size = msg_len - overhead;
++    *pt_size = sm2_ctext->C2->length;
++    SM2_Ciphertext_free(sm2_ctext);
++
+@@ -305,0 +297,4 @@ int sm2_decrypt(const EC_KEY *key,
++    if (*ptext_len < (size_t)msg_len) {
++        SM2err(SM2_F_SM2_DECRYPT, SM2_R_BUFFER_TOO_SMALL);
++        goto done;
++    }
+diff --git a/crypto/sm2/sm2_pmeth.c b/crypto/sm2/sm2_pmeth.c
+index b42a14c32f..0e722b910b 100644
+--- a/crypto/sm2/sm2_pmeth.c
++++ b/crypto/sm2/sm2_pmeth.c
+@@ -2 +2 @@
+- * Copyright 2006-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -154 +154 @@ static int pkey_sm2_decrypt(EVP_PKEY_CTX *ctx,
+-        if (!sm2_plaintext_size(ec, md, inlen, outlen))
++        if (!sm2_plaintext_size(in, inlen, outlen))
+diff --git a/crypto/sparcv9cap.c b/crypto/sparcv9cap.c
+index ff1a983ac9..b3cb3d4be9 100644
+--- a/crypto/sparcv9cap.c
++++ b/crypto/sparcv9cap.c
+@@ -2 +2 @@
+- * Copyright 2005-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2005-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -18,0 +19 @@
++#include "bn/bn_local.h"    /* for definition of bn_mul_mont */
+diff --git a/crypto/srp/srp_vfy.c b/crypto/srp/srp_vfy.c
+index 3dd2ab0507..394e1180df 100644
+--- a/crypto/srp/srp_vfy.c
++++ b/crypto/srp/srp_vfy.c
+@@ -2 +2 @@
+- * Copyright 2004-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2004-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -687 +687 @@ int SRP_create_verifier_BN(const char *user, const char *pass, BIGNUM **salt,
+-    BIGNUM *salttmp = NULL;
++    BIGNUM *salttmp = NULL, *verif;
+@@ -710,2 +710,2 @@ int SRP_create_verifier_BN(const char *user, const char *pass, BIGNUM **salt,
+-    *verifier = BN_new();
+-    if (*verifier == NULL)
++    verif = BN_new();
++    if (verif == NULL)
+@@ -714,2 +714,2 @@ int SRP_create_verifier_BN(const char *user, const char *pass, BIGNUM **salt,
+-    if (!BN_mod_exp(*verifier, g, x, N, bn_ctx)) {
+-        BN_clear_free(*verifier);
++    if (!BN_mod_exp(verif, g, x, N, bn_ctx)) {
++        BN_clear_free(verif);
+@@ -720,0 +721 @@ int SRP_create_verifier_BN(const char *user, const char *pass, BIGNUM **salt,
++    *verifier = verif;
+diff --git a/crypto/store/loader_file.c b/crypto/store/loader_file.c
+index 9c9e3bd085..32e7b9f65a 100644
+--- a/crypto/store/loader_file.c
++++ b/crypto/store/loader_file.c
+@@ -2 +2 @@
+- * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -372,0 +373 @@ static OSSL_STORE_INFO *try_decode_PKCS8Encrypted(const char *pem_name,
++    p8 = NULL;
+diff --git a/crypto/ts/ts_rsp_verify.c b/crypto/ts/ts_rsp_verify.c
+index c2e7abd67f..7fe3d27e74 100644
+--- a/crypto/ts/ts_rsp_verify.c
++++ b/crypto/ts/ts_rsp_verify.c
+@@ -2 +2 @@
+- * Copyright 2006-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -614,0 +615 @@ static int ts_compute_imprint(BIO *data, TS_TST_INFO *tst_info,
++    *md_alg = NULL;
+diff --git a/crypto/ts/ts_verify_ctx.c b/crypto/ts/ts_verify_ctx.c
+index 1e80e0d370..32cd2f542b 100644
+--- a/crypto/ts/ts_verify_ctx.c
++++ b/crypto/ts/ts_verify_ctx.c
+@@ -2 +2 @@
+- * Copyright 2006-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2006-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -128,0 +129,2 @@ TS_VERIFY_CTX *TS_REQ_to_TS_VERIFY_CTX(TS_REQ *req, TS_VERIFY_CTX *ctx)
++    if (ret->imprint_len <= 0)
++        goto err;
+diff --git a/crypto/uid.c b/crypto/uid.c
+index 65b1171039..5e3315eeb2 100644
+--- a/crypto/uid.c
++++ b/crypto/uid.c
+@@ -2 +2 @@
+- * Copyright 2001-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -38,0 +39,6 @@ int OPENSSL_issetugid(void)
++# elif defined(__ANDROID_API__)
++/* see https://developer.android.google.cn/ndk/guides/cpu-features */
++#  if __ANDROID_API__ >= 18
++#   include <sys/auxv.h>
++#   define OSSL_IMPLEMENT_GETAUXVAL
++#  endif
+diff --git a/crypto/x509/t_x509.c b/crypto/x509/t_x509.c
+index 12d807f705..ece987a6bd 100644
+--- a/crypto/x509/t_x509.c
++++ b/crypto/x509/t_x509.c
+@@ -2 +2 @@
+- * Copyright 1995-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -368 +368 @@ int X509_aux_print(BIO *out, X509 *x, int indent)
+-    alias = X509_alias_get0(x, NULL);
++    alias = X509_alias_get0(x, &i);
+@@ -370 +370 @@ int X509_aux_print(BIO *out, X509 *x, int indent)
+-        BIO_printf(out, "%*sAlias: %s\n", indent, "", alias);
++        BIO_printf(out, "%*sAlias: %.*s\n", indent, "", i, alias);
+diff --git a/crypto/x509/x509_vpm.c b/crypto/x509/x509_vpm.c
+index 68b681d5ee..535f169a29 100644
+--- a/crypto/x509/x509_vpm.c
++++ b/crypto/x509/x509_vpm.c
+@@ -2 +2 @@
+- * Copyright 2004-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2004-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -202 +202,2 @@ int X509_VERIFY_PARAM_inherit(X509_VERIFY_PARAM *dest,
+-    /* Copy the host flags if and only if we're copying the host list */
++    x509_verify_param_copy(hostflags, 0);
++
+@@ -211 +211,0 @@ int X509_VERIFY_PARAM_inherit(X509_VERIFY_PARAM *dest,
+-            dest->hostflags = src->hostflags;
+diff --git a/crypto/x509v3/v3_akey.c b/crypto/x509v3/v3_akey.c
+index d9f770433c..33b1933d72 100644
+--- a/crypto/x509v3/v3_akey.c
++++ b/crypto/x509v3/v3_akey.c
+@@ -2 +2 @@
+- * Copyright 1999-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -42 +42,3 @@ static STACK_OF(CONF_VALUE) *i2v_AUTHORITY_KEYID(X509V3_EXT_METHOD *method,
+-    char *tmp;
++    char *tmp = NULL;
++    STACK_OF(CONF_VALUE) *origextlist = extlist, *tmpextlist;
++
+@@ -45 +47,9 @@ static STACK_OF(CONF_VALUE) *i2v_AUTHORITY_KEYID(X509V3_EXT_METHOD *method,
+-        X509V3_add_value("keyid", tmp, &extlist);
++        if (tmp == NULL) {
++            X509V3err(X509V3_F_I2V_AUTHORITY_KEYID, ERR_R_MALLOC_FAILURE);
++            return NULL;
++        }
++        if (!X509V3_add_value("keyid", tmp, &extlist)) {
++            OPENSSL_free(tmp);
++            X509V3err(X509V3_F_I2V_AUTHORITY_KEYID, ERR_R_X509_LIB);
++            goto err;
++        }
+@@ -48,2 +58,8 @@ static STACK_OF(CONF_VALUE) *i2v_AUTHORITY_KEYID(X509V3_EXT_METHOD *method,
+-    if (akeyid->issuer)
+-        extlist = i2v_GENERAL_NAMES(NULL, akeyid->issuer, extlist);
++    if (akeyid->issuer) {
++        tmpextlist = i2v_GENERAL_NAMES(NULL, akeyid->issuer, extlist);
++        if (tmpextlist == NULL) {
++            X509V3err(X509V3_F_I2V_AUTHORITY_KEYID, ERR_R_X509_LIB);
++            goto err;
++        }
++        extlist = tmpextlist;
++    }
+@@ -52 +68,9 @@ static STACK_OF(CONF_VALUE) *i2v_AUTHORITY_KEYID(X509V3_EXT_METHOD *method,
+-        X509V3_add_value("serial", tmp, &extlist);
++        if (tmp == NULL) {
++            X509V3err(X509V3_F_I2V_AUTHORITY_KEYID, ERR_R_MALLOC_FAILURE);
++            goto err;
++        }
++        if (!X509V3_add_value("serial", tmp, &extlist)) {
++            OPENSSL_free(tmp);
++            X509V3err(X509V3_F_I2V_AUTHORITY_KEYID, ERR_R_X509_LIB);
++            goto err;
++        }
+@@ -55,0 +80,4 @@ static STACK_OF(CONF_VALUE) *i2v_AUTHORITY_KEYID(X509V3_EXT_METHOD *method,
++ err:
++    if (origextlist == NULL)
++        sk_CONF_VALUE_pop_free(extlist, X509V3_conf_free);
++    return NULL;
+diff --git a/crypto/x509v3/v3_alt.c b/crypto/x509v3/v3_alt.c
+index 4dce004101..7c32d4031d 100644
+--- a/crypto/x509v3/v3_alt.c
++++ b/crypto/x509v3/v3_alt.c
+@@ -2 +2 @@
+- * Copyright 1999-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -11,0 +12 @@
++#include "crypto/x509.h"
+@@ -102 +103,2 @@ STACK_OF(CONF_VALUE) *i2v_GENERAL_NAME(X509V3_EXT_METHOD *method,
+-        if (!X509V3_add_value_uchar("email", gen->d.ia5->data, &ret))
++        if (!x509v3_add_len_value_uchar("email", gen->d.ia5->data,
++                                        gen->d.ia5->length, &ret))
+@@ -107 +109,2 @@ STACK_OF(CONF_VALUE) *i2v_GENERAL_NAME(X509V3_EXT_METHOD *method,
+-        if (!X509V3_add_value_uchar("DNS", gen->d.ia5->data, &ret))
++        if (!x509v3_add_len_value_uchar("DNS", gen->d.ia5->data,
++                                        gen->d.ia5->length, &ret))
+@@ -112 +115,2 @@ STACK_OF(CONF_VALUE) *i2v_GENERAL_NAME(X509V3_EXT_METHOD *method,
+-        if (!X509V3_add_value_uchar("URI", gen->d.ia5->data, &ret))
++        if (!x509v3_add_len_value_uchar("URI", gen->d.ia5->data,
++                                        gen->d.ia5->length, &ret))
+diff --git a/crypto/x509v3/v3_cpols.c b/crypto/x509v3/v3_cpols.c
+index 1d12c89912..09804b5848 100644
+--- a/crypto/x509v3/v3_cpols.c
++++ b/crypto/x509v3/v3_cpols.c
+@@ -2 +2 @@
+- * Copyright 1999-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -425 +425,2 @@ static void print_qualifiers(BIO *out, STACK_OF(POLICYQUALINFO) *quals,
+-            BIO_printf(out, "%*sCPS: %s\n", indent, "",
++            BIO_printf(out, "%*sCPS: %.*s\n", indent, "",
++                       qualinfo->d.cpsuri->length,
+@@ -450 +451,2 @@ static void print_notice(BIO *out, USERNOTICE *notice, int indent)
+-        BIO_printf(out, "%*sOrganization: %s\n", indent, "",
++        BIO_printf(out, "%*sOrganization: %.*s\n", indent, "",
++                   ref->organization->length,
+@@ -473 +475,2 @@ static void print_notice(BIO *out, USERNOTICE *notice, int indent)
+-        BIO_printf(out, "%*sExplicit Text: %s\n", indent, "",
++        BIO_printf(out, "%*sExplicit Text: %.*s\n", indent, "",
++                   notice->exptext->length,
+diff --git a/crypto/x509v3/v3_ncons.c b/crypto/x509v3/v3_ncons.c
+index 2a7b4f0992..d985aa91da 100644
+--- a/crypto/x509v3/v3_ncons.c
++++ b/crypto/x509v3/v3_ncons.c
+@@ -2 +2 @@
+- * Copyright 2003-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2003-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -65,0 +66,22 @@ IMPLEMENT_ASN1_ALLOC_FUNCTIONS(NAME_CONSTRAINTS)
++
++#define IA5_OFFSET_LEN(ia5base, offset) \
++    ((ia5base)->length - ((unsigned char *)(offset) - (ia5base)->data))
++
++/* Like memchr but for ASN1_IA5STRING. Additionally you can specify the
++ * starting point to search from
++ */
++# define ia5memchr(str, start, c) memchr(start, c, IA5_OFFSET_LEN(str, start))
++
++/* Like memrrchr but for ASN1_IA5STRING */
++static char *ia5memrchr(ASN1_IA5STRING *str, int c)
++{
++    int i;
++
++    for (i = str->length; i > 0 && str->data[i - 1] != c; i--);
++
++    if (i == 0)
++        return NULL;
++
++    return (char *)&str->data[i - 1];
++}
++
+@@ -67 +89,2 @@ IMPLEMENT_ASN1_ALLOC_FUNCTIONS(NAME_CONSTRAINTS)
+- * We cannot use strncasecmp here because that applies locale specific rules.
++ * We cannot use strncasecmp here because that applies locale specific rules. It
++ * also doesn't work with ASN1_STRINGs that may have embedded NUL characters.
+@@ -92,3 +114,0 @@ static int ia5ncasecmp(const char *s1, const char *s2, size_t n)
+-        } else if (*s1 == 0) {
+-            /* If we get here we know that *s2 == 0 too */
+-            return 0;
+@@ -101,5 +120,0 @@ static int ia5ncasecmp(const char *s1, const char *s2, size_t n)
+-static int ia5casecmp(const char *s1, const char *s2)
+-{
+-    return ia5ncasecmp(s1, s2, SIZE_MAX);
+-}
+-
+@@ -340 +355 @@ static int cn2dnsid(ASN1_STRING *cn, unsigned char **dnsid, size_t *idlen)
+-    if ((size_t)utf8_length != strlen((char *)utf8_value)) {
++    if (memchr(utf8_value, 0, utf8_length) != NULL) {
+@@ -538,0 +554 @@ static int nc_dns(ASN1_IA5STRING *dns, ASN1_IA5STRING *base)
++
+@@ -540 +556 @@ static int nc_dns(ASN1_IA5STRING *dns, ASN1_IA5STRING *base)
+-    if (!*baseptr)
++    if (base->length == 0)
+@@ -541,0 +558,4 @@ static int nc_dns(ASN1_IA5STRING *dns, ASN1_IA5STRING *base)
++
++    if (dns->length < base->length)
++        return X509_V_ERR_PERMITTED_VIOLATION;
++
+@@ -552 +572 @@ static int nc_dns(ASN1_IA5STRING *dns, ASN1_IA5STRING *base)
+-    if (ia5casecmp(baseptr, dnsptr))
++    if (ia5ncasecmp(baseptr, dnsptr, base->length))
+@@ -562,0 +583,3 @@ static int nc_email(ASN1_IA5STRING *eml, ASN1_IA5STRING *base)
++    const char *baseat = ia5memrchr(base, '@');
++    const char *emlat = ia5memrchr(eml, '@');
++    size_t basehostlen, emlhostlen;
+@@ -564,2 +586,0 @@ static int nc_email(ASN1_IA5STRING *eml, ASN1_IA5STRING *base)
+-    const char *baseat = strchr(baseptr, '@');
+-    const char *emlat = strchr(emlptr, '@');
+@@ -569 +590 @@ static int nc_email(ASN1_IA5STRING *eml, ASN1_IA5STRING *base)
+-    if (!baseat && (*baseptr == '.')) {
++    if (!baseat && base->length > 0 && (*baseptr == '.')) {
+@@ -572 +593 @@ static int nc_email(ASN1_IA5STRING *eml, ASN1_IA5STRING *base)
+-            if (ia5casecmp(baseptr, emlptr) == 0)
++            if (ia5ncasecmp(baseptr, emlptr, base->length) == 0)
+@@ -591,0 +613,2 @@ static int nc_email(ASN1_IA5STRING *eml, ASN1_IA5STRING *base)
++    basehostlen = IA5_OFFSET_LEN(base, baseptr);
++    emlhostlen = IA5_OFFSET_LEN(eml, emlptr);
+@@ -593 +616 @@ static int nc_email(ASN1_IA5STRING *eml, ASN1_IA5STRING *base)
+-    if (ia5casecmp(baseptr, emlptr))
++    if (basehostlen != emlhostlen || ia5ncasecmp(baseptr, emlptr, emlhostlen))
+@@ -604 +627 @@ static int nc_uri(ASN1_IA5STRING *uri, ASN1_IA5STRING *base)
+-    const char *p = strchr(hostptr, ':');
++    const char *p = ia5memchr(uri, (char *)uri->data, ':');
+@@ -605,0 +629 @@ static int nc_uri(ASN1_IA5STRING *uri, ASN1_IA5STRING *base)
++
+@@ -607 +631,4 @@ static int nc_uri(ASN1_IA5STRING *uri, ASN1_IA5STRING *base)
+-    if (!p || (p[1] != '/') || (p[2] != '/'))
++    if (p == NULL
++            || IA5_OFFSET_LEN(uri, p) < 3
++            || p[1] != '/'
++            || p[2] != '/')
+@@ -615 +642 @@ static int nc_uri(ASN1_IA5STRING *uri, ASN1_IA5STRING *base)
+-    p = strchr(hostptr, ':');
++    p = ia5memchr(uri, hostptr, ':');
+@@ -617,2 +644,2 @@ static int nc_uri(ASN1_IA5STRING *uri, ASN1_IA5STRING *base)
+-    if (!p)
+-        p = strchr(hostptr, '/');
++    if (p == NULL)
++        p = ia5memchr(uri, hostptr, '/');
+@@ -620,2 +647,2 @@ static int nc_uri(ASN1_IA5STRING *uri, ASN1_IA5STRING *base)
+-    if (!p)
+-        hostlen = strlen(hostptr);
++    if (p == NULL)
++        hostlen = IA5_OFFSET_LEN(uri, hostptr);
+@@ -629 +656 @@ static int nc_uri(ASN1_IA5STRING *uri, ASN1_IA5STRING *base)
+-    if (*baseptr == '.') {
++    if (base->length > 0 && *baseptr == '.') {
+diff --git a/crypto/x509v3/v3_pci.c b/crypto/x509v3/v3_pci.c
+index 3d124fa6d9..532d4e192f 100644
+--- a/crypto/x509v3/v3_pci.c
++++ b/crypto/x509v3/v3_pci.c
+@@ -2 +2 @@
+- * Copyright 2004-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2004-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -80 +80,2 @@ static int i2r_pci(X509V3_EXT_METHOD *method, PROXY_CERT_INFO_EXTENSION *pci,
+-        BIO_printf(out, "%*sPolicy Text: %s\n", indent, "",
++        BIO_printf(out, "%*sPolicy Text: %.*s\n", indent, "",
++                   pci->proxyPolicy->policy->length,
+diff --git a/crypto/x509v3/v3_utl.c b/crypto/x509v3/v3_utl.c
+index 7281a7b917..f41c699b5a 100644
+--- a/crypto/x509v3/v3_utl.c
++++ b/crypto/x509v3/v3_utl.c
+@@ -2 +2 @@
+- * Copyright 1999-2017 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1999-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -14,0 +15 @@
++#include <string.h>
+@@ -37,2 +38,2 @@ static int ipv6_hex(unsigned char *out, const char *in, int inlen);
+-int X509V3_add_value(const char *name, const char *value,
+-                     STACK_OF(CONF_VALUE) **extlist)
++static int x509v3_add_len_value(const char *name, const char *value,
++                                size_t vallen, STACK_OF(CONF_VALUE) **extlist)
+@@ -44,3 +45 @@ int X509V3_add_value(const char *name, const char *value,
+-    if (name && (tname = OPENSSL_strdup(name)) == NULL)
+-        goto err;
+-    if (value && (tvalue = OPENSSL_strdup(value)) == NULL)
++    if (name != NULL && (tname = OPENSSL_strdup(name)) == NULL)
+@@ -47,0 +47,11 @@ int X509V3_add_value(const char *name, const char *value,
++    if (value != NULL && vallen > 0) {
++        /*
++         * We tolerate a single trailing NUL character, but otherwise no
++         * embedded NULs
++         */
++        if (memchr(value, 0, vallen - 1) != NULL)
++            goto err;
++        tvalue = OPENSSL_strndup(value, vallen);
++        if (tvalue == NULL)
++            goto err;
++    }
+@@ -59 +69 @@ int X509V3_add_value(const char *name, const char *value,
+-    X509V3err(X509V3_F_X509V3_ADD_VALUE, ERR_R_MALLOC_FAILURE);
++    X509V3err(X509V3_F_X509V3_ADD_LEN_VALUE, ERR_R_MALLOC_FAILURE);
+@@ -69,0 +80,8 @@ int X509V3_add_value(const char *name, const char *value,
++int X509V3_add_value(const char *name, const char *value,
++                     STACK_OF(CONF_VALUE) **extlist)
++{
++    return x509v3_add_len_value(name, value,
++                                value != NULL ? strlen((const char *)value) : 0,
++                                extlist);
++}
++
+@@ -73 +91,9 @@ int X509V3_add_value_uchar(const char *name, const unsigned char *value,
+-    return X509V3_add_value(name, (const char *)value, extlist);
++    return x509v3_add_len_value(name, (const char *)value,
++                                value != NULL ? strlen((const char *)value) : 0,
++                                extlist);
++}
++
++int x509v3_add_len_value_uchar(const char *name, const unsigned char *value,
++                               size_t vallen, STACK_OF(CONF_VALUE) **extlist)
++{
++    return x509v3_add_len_value(name, (const char *)value, vallen, extlist);
+@@ -505 +531,3 @@ static int append_ia5(STACK_OF(OPENSSL_STRING) **sk, const ASN1_IA5STRING *email
+-    if (!email->data || !email->length)
++    if (email->data == NULL || email->length == 0)
++        return 1;
++    if (memchr(email->data, 0, email->length) != NULL)
+@@ -510,0 +539,5 @@ static int append_ia5(STACK_OF(OPENSSL_STRING) **sk, const ASN1_IA5STRING *email
++
++    emtmp = OPENSSL_strndup((char *)email->data, email->length);
++    if (emtmp == NULL)
++        return 0;
++
+@@ -512 +545,2 @@ static int append_ia5(STACK_OF(OPENSSL_STRING) **sk, const ASN1_IA5STRING *email
+-    if (sk_OPENSSL_STRING_find(*sk, (char *)email->data) != -1)
++    if (sk_OPENSSL_STRING_find(*sk, emtmp) != -1) {
++        OPENSSL_free(emtmp);
+@@ -514,3 +548,3 @@ static int append_ia5(STACK_OF(OPENSSL_STRING) **sk, const ASN1_IA5STRING *email
+-    emtmp = OPENSSL_strdup((char *)email->data);
+-    if (emtmp == NULL || !sk_OPENSSL_STRING_push(*sk, emtmp)) {
+-        OPENSSL_free(emtmp);    /* free on push failure */
++    }
++    if (!sk_OPENSSL_STRING_push(*sk, emtmp)) {
++        OPENSSL_free(emtmp); /* free on push failure */
+diff --git a/crypto/x509v3/v3err.c b/crypto/x509v3/v3err.c
+index 4f2ea52a4a..8b2918a64f 100644
+--- a/crypto/x509v3/v3err.c
++++ b/crypto/x509v3/v3err.c
+@@ -3 +3 @@
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -41,0 +42,2 @@ static const ERR_STRING_DATA X509V3_str_functs[] = {
++    {ERR_PACK(ERR_LIB_X509V3, X509V3_F_I2V_AUTHORITY_KEYID, 0),
++     "i2v_AUTHORITY_KEYID"},
+@@ -106,0 +109,2 @@ static const ERR_STRING_DATA X509V3_str_functs[] = {
++    {ERR_PACK(ERR_LIB_X509V3, X509V3_F_X509V3_ADD_LEN_VALUE, 0),
++     "x509v3_add_len_value"},
+diff --git a/demos/bio/client-arg.c b/demos/bio/client-arg.c
+index e8d5e46ab5..d51c43c457 100644
+--- a/demos/bio/client-arg.c
++++ b/demos/bio/client-arg.c
+@@ -2 +2 @@
+- * Copyright 2013-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2013-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -97,6 +96,0 @@ int main(int argc, char **argv)
+-    if (BIO_do_handshake(sbio) <= 0) {
+-        fprintf(stderr, "Error establishing SSL connection\n");
+-        ERR_print_errors_fp(stderr);
+-        goto end;
+-    }
+-
+diff --git a/demos/bio/client-conf.c b/demos/bio/client-conf.c
+index e819030eec..cb5c729ee6 100644
+--- a/demos/bio/client-conf.c
++++ b/demos/bio/client-conf.c
+@@ -2 +2 @@
+- * Copyright 2013-2016 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2013-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -105,6 +104,0 @@ int main(int argc, char **argv)
+-    if (BIO_do_handshake(sbio) <= 0) {
+-        fprintf(stderr, "Error establishing SSL connection\n");
+-        ERR_print_errors_fp(stderr);
+-        goto end;
+-    }
+-
+diff --git a/include/crypto/sm2.h b/include/crypto/sm2.h
+index 76ee80baff..a7f5548c08 100644
+--- a/include/crypto/sm2.h
++++ b/include/crypto/sm2.h
+@@ -2 +2 @@
+- * Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -63,2 +63 @@ int sm2_ciphertext_size(const EC_KEY *key, const EVP_MD *digest, size_t msg_len,
+-int sm2_plaintext_size(const EC_KEY *key, const EVP_MD *digest, size_t msg_len,
+-                       size_t *pt_size);
++int sm2_plaintext_size(const unsigned char *ct, size_t ct_size, size_t *pt_size);
+diff --git a/include/crypto/x509.h b/include/crypto/x509.h
+index b53c2b03c3..243ea74f6f 100644
+--- a/include/crypto/x509.h
++++ b/include/crypto/x509.h
+@@ -2 +2 @@
+- * Copyright 2015-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2015-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -10,0 +11,2 @@
++#include <openssl/x509.h>
++#include <openssl/conf.h>
+@@ -286,0 +289,3 @@ void x509_init_sig_info(X509 *x);
++
++int x509v3_add_len_value_uchar(const char *name, const unsigned char *value,
++                               size_t vallen, STACK_OF(CONF_VALUE) **extlist);
+diff --git a/include/openssl/e_os2.h b/include/openssl/e_os2.h
+index cf308eee2c..5c88e51949 100644
+--- a/include/openssl/e_os2.h
++++ b/include/openssl/e_os2.h
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -282 +282,2 @@ typedef unsigned __int64 uint64_t;
+-# if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
++# if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L && \
++     !defined(__cplusplus) 
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index 0cd6b2f948..cbbfab12b3 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -42,2 +42,2 @@ extern "C" {
+-# define OPENSSL_VERSION_NUMBER  0x101010bfL
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1k  25 Mar 2021"
++# define OPENSSL_VERSION_NUMBER  0x101010cfL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1l  24 Aug 2021"
+diff --git a/include/openssl/sslerr.h b/include/openssl/sslerr.h
+index 82983d3c1e..701d61c6e9 100644
+--- a/include/openssl/sslerr.h
++++ b/include/openssl/sslerr.h
+@@ -3 +3 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -72,0 +73 @@ int ERR_load_SSL_strings(void);
++# define SSL_F_FINAL_PSK                                  639
+@@ -594,0 +596 @@ int ERR_load_SSL_strings(void);
++# define SSL_R_MISSING_PSK_KEX_MODES_EXTENSION            310
+@@ -635,0 +638 @@ int ERR_load_SSL_strings(void);
++# define SSL_R_OCSP_CALLBACK_FAILURE                      294
+diff --git a/include/openssl/x509v3err.h b/include/openssl/x509v3err.h
+index 5f25442f12..3b9f7139d8 100644
+--- a/include/openssl/x509v3err.h
++++ b/include/openssl/x509v3err.h
+@@ -3 +3 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -40,0 +41 @@ int ERR_load_X509V3_strings(void);
++# define X509V3_F_I2V_AUTHORITY_KEYID                     173
+@@ -80,0 +82 @@ int ERR_load_X509V3_strings(void);
++# define X509V3_F_X509V3_ADD_LEN_VALUE                    174
+diff --git a/ssl/bio_ssl.c b/ssl/bio_ssl.c
+index 53129bfb88..c4239345b6 100644
+--- a/ssl/bio_ssl.c
++++ b/ssl/bio_ssl.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -453,0 +454 @@ BIO *BIO_new_ssl_connect(SSL_CTX *ctx)
++    BIO_free(ssl);
+diff --git a/ssl/d1_lib.c b/ssl/d1_lib.c
+index afbf015216..05b85c1078 100644
+--- a/ssl/d1_lib.c
++++ b/ssl/d1_lib.c
+@@ -345 +345 @@ int dtls1_is_timer_expired(SSL *s)
+-void dtls1_double_timeout(SSL *s)
++static void dtls1_double_timeout(SSL *s)
+@@ -350 +349,0 @@ void dtls1_double_timeout(SSL *s)
+-    dtls1_start_timer(s);
+diff --git a/ssl/record/rec_layer_s3.c b/ssl/record/rec_layer_s3.c
+index b2a7a47eb0..8249b4ace9 100644
+--- a/ssl/record/rec_layer_s3.c
++++ b/ssl/record/rec_layer_s3.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -175,3 +175,3 @@ int ssl3_read_n(SSL *s, size_t n, size_t max, int extend, int clearold,
+-     * s->s3->rbuf.buf specified by s->packet and s->packet_length. (If
+-     * s->rlayer.read_ahead is set, 'max' bytes may be stored in rbuf [plus
+-     * s->packet_length bytes if extend == 1].)
++     * s->rlayer.rbuf.buf specified by s->rlayer.packet and
++     * s->rlayer.packet_length. (If s->rlayer.read_ahead is set, 'max' bytes may
++     * be stored in rbuf [plus s->rlayer.packet_length bytes if extend == 1].)
+diff --git a/ssl/record/ssl3_buffer.c b/ssl/record/ssl3_buffer.c
+index 9b2a6964c6..b9ba25e0c3 100644
+--- a/ssl/record/ssl3_buffer.c
++++ b/ssl/record/ssl3_buffer.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -77 +76,0 @@ int ssl3_setup_read_buffer(SSL *s)
+-    RECORD_LAYER_set_packet(&s->rlayer, &(b->buf[0]));
+diff --git a/ssl/record/ssl3_record.c b/ssl/record/ssl3_record.c
+index ab5d22aa10..e6a8bbd710 100644
+--- a/ssl/record/ssl3_record.c
++++ b/ssl/record/ssl3_record.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -408 +408 @@ int ssl3_get_record(SSL *s)
+-            /* now s->packet_length == SSL3_RT_HEADER_LENGTH */
++            /* now s->rlayer.packet_length == SSL3_RT_HEADER_LENGTH */
+@@ -419,3 +419,3 @@ int ssl3_get_record(SSL *s)
+-         * At this point, s->packet_length == SSL3_RT_HEADER_LENGTH
+-         * + thisrr->length, or s->packet_length == SSL2_RT_HEADER_LENGTH
+-         * + thisrr->length and we have that many bytes in s->packet
++         * At this point, s->rlayer.packet_length == SSL3_RT_HEADER_LENGTH
++         * + thisrr->length, or s->rlayer.packet_length == SSL2_RT_HEADER_LENGTH
++         * + thisrr->length and we have that many bytes in s->rlayer.packet
+@@ -432,5 +432,5 @@ int ssl3_get_record(SSL *s)
+-         * ok, we can now read from 's->packet' data into 'thisrr' thisrr->input
+-         * points at thisrr->length bytes, which need to be copied into
+-         * thisrr->data by either the decryption or by the decompression When
+-         * the data is 'copied' into the thisrr->data buffer, thisrr->input will
+-         * be pointed at the new buffer
++         * ok, we can now read from 's->rlayer.packet' data into 'thisrr'.
++         * thisrr->input points at thisrr->length bytes, which need to be copied
++         * into thisrr->data by either the decryption or by the decompression.
++         * When the data is 'copied' into the thisrr->data buffer,
++         * thisrr->input will be updated to point at the new buffer
+@@ -1619,2 +1619,2 @@ int dtls1_process_record(SSL *s, DTLS1_BITMAP *bitmap)
+-     * At this point, s->packet_length == SSL3_RT_HEADER_LNGTH + rr->length,
+-     * and we have that many bytes in s->packet
++     * At this point, s->rlayer.packet_length == SSL3_RT_HEADER_LNGTH + rr->length,
++     * and we have that many bytes in s->rlayer.packet
+@@ -1625,4 +1625,4 @@ int dtls1_process_record(SSL *s, DTLS1_BITMAP *bitmap)
+-     * ok, we can now read from 's->packet' data into 'rr' rr->input points
+-     * at rr->length bytes, which need to be copied into rr->data by either
+-     * the decryption or by the decompression When the data is 'copied' into
+-     * the rr->data buffer, rr->input will be pointed at the new buffer
++     * ok, we can now read from 's->rlayer.packet' data into 'rr'. rr->input
++     * points at rr->length bytes, which need to be copied into rr->data by
++     * either the decryption or by the decompression. When the data is 'copied'
++     * into the rr->data buffer, rr->input will be pointed at the new buffer
+@@ -1950 +1950 @@ int dtls1_get_record(SSL *s)
+-        /* now s->packet_length == DTLS1_RT_HEADER_LENGTH */
++        /* now s->rlayer.packet_length == DTLS1_RT_HEADER_LENGTH */
+@@ -1966 +1966 @@ int dtls1_get_record(SSL *s)
+-         * now n == rr->length, and s->packet_length ==
++         * now n == rr->length, and s->rlayer.packet_length ==
+diff --git a/ssl/s3_msg.c b/ssl/s3_msg.c
+index 339fb2774a..707e962d73 100644
+--- a/ssl/s3_msg.c
++++ b/ssl/s3_msg.c
+@@ -2 +2 @@
+- * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -50,0 +51,2 @@ int ssl3_send_alert(SSL *s, int level, int desc)
++    if (s->shutdown & SSL_SENT_SHUTDOWN && desc != SSL_AD_CLOSE_NOTIFY)
++        return -1;
+diff --git a/ssl/ssl_cert.c b/ssl/ssl_cert.c
+index 5d3e83f328..e7feda81d0 100644
+--- a/ssl/ssl_cert.c
++++ b/ssl/ssl_cert.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -878,0 +879,21 @@ int ssl_cert_set_cert_store(CERT *c, X509_STORE *store, int chain, int ref)
++int ssl_get_security_level_bits(const SSL *s, const SSL_CTX *ctx, int *levelp)
++{
++    int level;
++    static const int minbits_table[5 + 1] = { 0, 80, 112, 128, 192, 256 };
++
++    if (ctx != NULL)
++        level = SSL_CTX_get_security_level(ctx);
++    else
++        level = SSL_get_security_level(s);
++
++    if (level > 5)
++        level = 5;
++    else if (level < 0)
++        level = 0;
++
++    if (levelp != NULL)
++        *levelp = level;
++
++    return minbits_table[level];
++}
++
+@@ -884,5 +904,0 @@ static int ssl_security_default_callback(const SSL *s, const SSL_CTX *ctx,
+-    static const int minbits_table[5] = { 80, 112, 128, 192, 256 };
+-    if (ctx)
+-        level = SSL_CTX_get_security_level(ctx);
+-    else
+-        level = SSL_get_security_level(s);
+@@ -890 +906,3 @@ static int ssl_security_default_callback(const SSL *s, const SSL_CTX *ctx,
+-    if (level <= 0) {
++    minbits = ssl_get_security_level_bits(s, ctx, &level);
++
++    if (level == 0) {
+@@ -899,3 +916,0 @@ static int ssl_security_default_callback(const SSL *s, const SSL_CTX *ctx,
+-    if (level > 5)
+-        level = 5;
+-    minbits = minbits_table[level - 1];
+diff --git a/ssl/ssl_err.c b/ssl/ssl_err.c
+index 4b12ed1485..324f2ccbb0 100644
+--- a/ssl/ssl_err.c
++++ b/ssl/ssl_err.c
+@@ -3 +3 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -87,0 +88 @@ static const ERR_STRING_DATA SSL_str_functs[] = {
++    {ERR_PACK(ERR_LIB_SSL, SSL_F_FINAL_PSK, 0), "final_psk"},
+@@ -950,0 +952,2 @@ static const ERR_STRING_DATA SSL_str_reasons[] = {
++    {ERR_PACK(ERR_LIB_SSL, 0, SSL_R_MISSING_PSK_KEX_MODES_EXTENSION),
++    "missing psk kex modes extension"},
+@@ -1020,0 +1024,2 @@ static const ERR_STRING_DATA SSL_str_reasons[] = {
++    {ERR_PACK(ERR_LIB_SSL, 0, SSL_R_OCSP_CALLBACK_FAILURE),
++    "ocsp callback failure"},
+diff --git a/ssl/ssl_lib.c b/ssl/ssl_lib.c
+index 58f8f3c14c..ffd0a0bc6d 100644
+--- a/ssl/ssl_lib.c
++++ b/ssl/ssl_lib.c
+@@ -2121,0 +2122,5 @@ int SSL_key_update(SSL *s, int updatetype)
++    if (RECORD_LAYER_write_pending(&s->rlayer)) {
++        SSLerr(SSL_F_SSL_KEY_UPDATE, SSL_R_BAD_WRITE_RETRY);
++        return 0;
++    }
++
+@@ -2831,0 +2837,13 @@ void SSL_CTX_set_npn_select_cb(SSL_CTX *ctx,
++static int alpn_value_ok(const unsigned char *protos, unsigned int protos_len)
++{
++    unsigned int idx;
++
++    if (protos_len < 2 || protos == NULL)
++        return 0;
++
++    for (idx = 0; idx < protos_len; idx += protos[idx] + 1) {
++        if (protos[idx] == 0)
++            return 0;
++    }
++    return idx == protos_len;
++}
+@@ -2840,3 +2858,5 @@ int SSL_CTX_set_alpn_protos(SSL_CTX *ctx, const unsigned char *protos,
+-    OPENSSL_free(ctx->ext.alpn);
+-    ctx->ext.alpn = OPENSSL_memdup(protos, protos_len);
+-    if (ctx->ext.alpn == NULL) {
++    unsigned char *alpn;
++
++    if (protos_len == 0 || protos == NULL) {
++        OPENSSL_free(ctx->ext.alpn);
++        ctx->ext.alpn = NULL;
+@@ -2843,0 +2864,8 @@ int SSL_CTX_set_alpn_protos(SSL_CTX *ctx, const unsigned char *protos,
++        return 0;
++    }
++    /* Not valid per RFC */
++    if (!alpn_value_ok(protos, protos_len))
++        return 1;
++
++    alpn = OPENSSL_memdup(protos, protos_len);
++    if (alpn == NULL) {
+@@ -2846,0 +2875,2 @@ int SSL_CTX_set_alpn_protos(SSL_CTX *ctx, const unsigned char *protos,
++    OPENSSL_free(ctx->ext.alpn);
++    ctx->ext.alpn = alpn;
+@@ -2860,3 +2890,5 @@ int SSL_set_alpn_protos(SSL *ssl, const unsigned char *protos,
+-    OPENSSL_free(ssl->ext.alpn);
+-    ssl->ext.alpn = OPENSSL_memdup(protos, protos_len);
+-    if (ssl->ext.alpn == NULL) {
++    unsigned char *alpn;
++
++    if (protos_len == 0 || protos == NULL) {
++        OPENSSL_free(ssl->ext.alpn);
++        ssl->ext.alpn = NULL;
+@@ -2863,0 +2896,8 @@ int SSL_set_alpn_protos(SSL *ssl, const unsigned char *protos,
++        return 0;
++    }
++    /* Not valid per RFC */
++    if (!alpn_value_ok(protos, protos_len))
++        return 1;
++
++    alpn = OPENSSL_memdup(protos, protos_len);
++    if (alpn == NULL) {
+@@ -2866,0 +2907,2 @@ int SSL_set_alpn_protos(SSL *ssl, const unsigned char *protos,
++    OPENSSL_free(ssl->ext.alpn);
++    ssl->ext.alpn = alpn;
+@@ -4523 +4565,3 @@ int ssl_handshake_hash(SSL *s, unsigned char *out, size_t outlen,
+-    if (ctx == NULL)
++    if (ctx == NULL) {
++        SSLfatal(s, SSL_AD_INTERNAL_ERROR, SSL_F_SSL_HANDSHAKE_HASH,
++                 ERR_R_INTERNAL_ERROR);
+@@ -4524,0 +4569 @@ int ssl_handshake_hash(SSL *s, unsigned char *out, size_t outlen,
++    }
+diff --git a/ssl/ssl_local.h b/ssl/ssl_local.h
+index 8c3542a542..f92472117a 100644
+--- a/ssl/ssl_local.h
++++ b/ssl/ssl_local.h
+@@ -2307,0 +2308 @@ __owur int ssl_ctx_security(const SSL_CTX *ctx, int op, int bits, int nid,
++int ssl_get_security_level_bits(const SSL *s, const SSL_CTX *ctx, int *levelp);
+@@ -2429 +2429,0 @@ __owur int dtls1_is_timer_expired(SSL *s);
+-void dtls1_double_timeout(SSL *s);
+diff --git a/ssl/statem/extensions.c b/ssl/statem/extensions.c
+index e1a3b1db67..0f39275baa 100644
+--- a/ssl/statem/extensions.c
++++ b/ssl/statem/extensions.c
+@@ -20,0 +21 @@ static int final_server_name(SSL *s, unsigned int context, int sent);
++static int init_ec_point_formats(SSL *s, unsigned int context);
+@@ -58,0 +60 @@ static int init_post_handshake_auth(SSL *s, unsigned int context);
++static int final_psk(SSL *s, unsigned int context, int sent);
+@@ -161 +163 @@ static const EXTENSION_DEFINITION ext_defs[] = {
+-        NULL, tls_parse_ctos_ec_pt_formats, tls_parse_stoc_ec_pt_formats,
++        init_ec_point_formats, tls_parse_ctos_ec_pt_formats, tls_parse_stoc_ec_pt_formats,
+@@ -392 +394 @@ static const EXTENSION_DEFINITION ext_defs[] = {
+-        tls_construct_ctos_psk, NULL
++        tls_construct_ctos_psk, final_psk
+@@ -1028,0 +1031,9 @@ static int final_server_name(SSL *s, unsigned int context, int sent)
++static int init_ec_point_formats(SSL *s, unsigned int context)
++{
++    OPENSSL_free(s->ext.peer_ecpointformats);
++    s->ext.peer_ecpointformats = NULL;
++    s->ext.peer_ecpointformats_len = 0;
++
++    return 1;
++}
++
+@@ -1720,0 +1732,16 @@ static int init_post_handshake_auth(SSL *s, unsigned int context)
++
++/*
++ * If clients offer "pre_shared_key" without a "psk_key_exchange_modes"
++ * extension, servers MUST abort the handshake.
++ */
++static int final_psk(SSL *s, unsigned int context, int sent)
++{
++    if (s->server && sent && s->clienthello != NULL
++            && !s->clienthello->pre_proc_exts[TLSEXT_IDX_psk_kex_modes].present) {
++        SSLfatal(s, TLS13_AD_MISSING_EXTENSION, SSL_F_FINAL_PSK,
++                 SSL_R_MISSING_PSK_KEX_MODES_EXTENSION);
++        return 0;
++    }
++
++    return 1;
++}
+diff --git a/ssl/statem/extensions_srvr.c b/ssl/statem/extensions_srvr.c
+index 3c7395c0eb..04f64f8106 100644
+--- a/ssl/statem/extensions_srvr.c
++++ b/ssl/statem/extensions_srvr.c
+@@ -2 +2 @@
+- * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -1716,0 +1717,7 @@ EXT_RETURN tls_construct_stoc_key_share(SSL *s, WPACKET *pkt,
++    if (s->hit && (s->ext.psk_kex_mode & TLSEXT_KEX_MODE_FLAG_KE_DHE) == 0) {
++        /*
++         * PSK ('hit') and explicitly not doing DHE (if the client sent the
++         * DHE option we always take it); don't send key share.
++         */
++        return EXT_RETURN_NOT_SENT;
++    }
+diff --git a/ssl/statem/statem_clnt.c b/ssl/statem/statem_clnt.c
+index de58f1a4b7..d1a3969812 100644
+--- a/ssl/statem/statem_clnt.c
++++ b/ssl/statem/statem_clnt.c
+@@ -1004 +1004,2 @@ size_t ossl_statem_client_max_message_size(SSL *s)
+-        return SSL3_RT_MAX_PLAIN_LENGTH;
++        return (SSL_IS_TLS13(s)) ? SESSION_TICKET_MAX_LENGTH_TLS13
++                                 : SESSION_TICKET_MAX_LENGTH_TLS12;
+@@ -2836 +2837 @@ int tls_process_initial_server_flight(SSL *s)
+-                     ERR_R_MALLOC_FAILURE);
++                     SSL_R_OCSP_CALLBACK_FAILURE);
+diff --git a/ssl/statem/statem_local.h b/ssl/statem/statem_local.h
+index e27c0c13a2..eae88053dc 100644
+--- a/ssl/statem/statem_local.h
++++ b/ssl/statem/statem_local.h
+@@ -2 +2 @@
+- * Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2015-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -24,0 +25,2 @@
++#define SESSION_TICKET_MAX_LENGTH_TLS13 131338
++#define SESSION_TICKET_MAX_LENGTH_TLS12 65541
+diff --git a/ssl/statem/statem_srvr.c b/ssl/statem/statem_srvr.c
+index fec12f6130..d701c46b43 100644
+--- a/ssl/statem/statem_srvr.c
++++ b/ssl/statem/statem_srvr.c
+@@ -3755,0 +3756 @@ MSG_PROCESS_RETURN tls_process_client_certificate(SSL *s, PACKET *pkt)
++    sk = NULL;
+@@ -3770 +3770,0 @@ MSG_PROCESS_RETURN tls_process_client_certificate(SSL *s, PACKET *pkt)
+-    sk = NULL;
+@@ -4142 +4142,4 @@ int tls_construct_new_session_ticket(SSL *s, WPACKET *pkt)
+-        tctx->generate_ticket_cb(s, tctx->ticket_cb_data) == 0)
++        tctx->generate_ticket_cb(s, tctx->ticket_cb_data) == 0) {
++        SSLfatal(s, SSL_AD_INTERNAL_ERROR,
++                 SSL_F_TLS_CONSTRUCT_NEW_SESSION_TICKET,
++                 ERR_R_INTERNAL_ERROR);
+@@ -4144 +4147 @@ int tls_construct_new_session_ticket(SSL *s, WPACKET *pkt)
+-
++    }
+diff --git a/ssl/t1_lib.c b/ssl/t1_lib.c
+index 48d46f8a48..b1d3add187 100644
+--- a/ssl/t1_lib.c
++++ b/ssl/t1_lib.c
+@@ -2 +2 @@
+- * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -2444 +2444,2 @@ DH *ssl_get_auto_dh(SSL *s)
+-    int dh_secbits = 80;
++    int dh_secbits = 80, sec_level_bits;
++
+@@ -2466,0 +2468,6 @@ DH *ssl_get_auto_dh(SSL *s)
++
++    /* Do not pick a prime that is too weak for the current security level */
++    sec_level_bits = ssl_get_security_level_bits(s, NULL, NULL);
++    if (dh_secbits < sec_level_bits)
++        dh_secbits = sec_level_bits;
++
+diff --git a/test/asn1_decode_test.c b/test/asn1_decode_test.c
+index 18f0ca12e9..de4dff6363 100644
+--- a/test/asn1_decode_test.c
++++ b/test/asn1_decode_test.c
+@@ -2 +2 @@
+- * Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -14,0 +15 @@
++#include <openssl/obj_mac.h>
+@@ -197,0 +199,24 @@ static int test_invalid_template(void)
++static int test_reuse_asn1_object(void)
++{
++    static unsigned char cn_der[] = { 0x06, 0x03, 0x55, 0x04, 0x06 };
++    static unsigned char oid_der[] = {
++        0x06, 0x06, 0x2a, 0x03, 0x04, 0x05, 0x06, 0x07
++    };
++    int ret = 0;
++    ASN1_OBJECT *obj;
++    unsigned char const *p = oid_der;
++
++    /* Create an object that owns dynamically allocated 'sn' and 'ln' fields */
++
++    if (!TEST_ptr(obj = ASN1_OBJECT_create(NID_undef, cn_der, sizeof(cn_der),
++                                           "C", "countryName")))
++        goto err;
++    /* reuse obj - this should not leak sn and ln */
++    if (!TEST_ptr(d2i_ASN1_OBJECT(&obj, &p, sizeof(oid_der))))
++        goto err;
++    ret = 1;
++err:
++    ASN1_OBJECT_free(obj);
++    return ret;
++}
++
+@@ -207,0 +233 @@ int setup_tests(void)
++    ADD_TEST(test_reuse_asn1_object);
+diff --git a/test/bio_memleak_test.c b/test/bio_memleak_test.c
+index 383c82d156..610f8febc7 100644
+--- a/test/bio_memleak_test.c
++++ b/test/bio_memleak_test.c
+@@ -2 +2 @@
+- * Copyright 2018-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2018-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -12,0 +13,2 @@
++#include <openssl/pkcs7.h>
++#include <openssl/obj_mac.h>
+@@ -38 +40 @@ static int test_bio_memleak(void)
+-finish:
++ finish:
+@@ -65 +67 @@ static int test_bio_get_mem(void)
+-finish:
++ finish:
+@@ -101 +103 @@ static int test_bio_new_mem_buf(void)
+-finish:
++ finish:
+@@ -142 +144 @@ static int test_bio_rdonly_mem_buf(void)
+-finish:
++ finish:
+@@ -179 +181 @@ static int test_bio_rdwr_rdonly(void)
+-finish:
++ finish:
+@@ -219 +221 @@ static int test_bio_nonclear_rst(void)
+-finish:
++ finish:
+@@ -223,0 +226,61 @@ finish:
++static int error_callback_fired;
++static long BIO_error_callback(BIO *bio, int cmd, const char *argp,
++                               size_t len, int argi,
++                               long argl, int ret, size_t *processed)
++{
++    if ((cmd & (BIO_CB_READ | BIO_CB_RETURN)) != 0) {
++        error_callback_fired = 1;
++        ret = 0;  /* fail for read operations to simulate error in input BIO */
++    }
++    return ret;
++}
++
++/* Checks i2d_ASN1_bio_stream() is freeing all memory when input BIO ends unexpectedly. */
++static int test_bio_i2d_ASN1_mime(void)
++{
++    int ok = 0;
++    BIO *bio = NULL, *out = NULL;
++    BUF_MEM bufmem;
++    static const char str[] = "BIO mime test\n";
++    PKCS7 *p7 = NULL;
++
++    if (!TEST_ptr(bio = BIO_new(BIO_s_mem())))
++        goto finish;
++
++    bufmem.length = sizeof(str);
++    bufmem.data = (char *) str;
++    bufmem.max = bufmem.length;
++    BIO_set_mem_buf(bio, &bufmem, BIO_NOCLOSE);
++    BIO_set_flags(bio, BIO_FLAGS_MEM_RDONLY);
++    BIO_set_callback_ex(bio, BIO_error_callback);
++
++    if (!TEST_ptr(out = BIO_new(BIO_s_mem())))
++        goto finish;
++    if (!TEST_ptr(p7 = PKCS7_new()))
++        goto finish;
++    if (!TEST_true(PKCS7_set_type(p7, NID_pkcs7_data)))
++        goto finish;
++
++    error_callback_fired = 0;
++
++    /*
++     * The call succeeds even if the input stream ends unexpectedly as
++     * there is no handling for this case in SMIME_crlf_copy().
++     */
++    if (!TEST_true(i2d_ASN1_bio_stream(out, (ASN1_VALUE*) p7, bio,
++                                       SMIME_STREAM | SMIME_BINARY,
++                                       ASN1_ITEM_rptr(PKCS7))))
++        goto finish;
++
++    if (!TEST_int_eq(error_callback_fired, 1))
++        goto finish;
++
++    ok = 1;
++
++ finish:
++    BIO_free(bio);
++    BIO_free(out);
++    PKCS7_free(p7);
++    return ok;
++}
++
+@@ -238,0 +302 @@ int setup_tests(void)
++    ADD_TEST(test_bio_i2d_ASN1_mime);
+diff --git a/test/bntest.c b/test/bntest.c
+index 97d08ac0be..236501e679 100644
+--- a/test/bntest.c
++++ b/test/bntest.c
+@@ -2 +2 @@
+- * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -307,0 +308,69 @@ static int test_div_recip(void)
++static struct {
++    int n, divisor, result, remainder;
++} signed_mod_tests[] = {
++    {  10,   3,   3,   1 },
++    { -10,   3,  -3,  -1 },
++    {  10,  -3,  -3,   1 },
++    { -10,  -3,   3,  -1 },
++};
++
++static BIGNUM *set_signed_bn(int value)
++{
++    BIGNUM *bn = BN_new();
++
++    if (bn == NULL)
++        return NULL;
++    if (!BN_set_word(bn, value < 0 ? -value : value)) {
++        BN_free(bn);
++        return NULL;
++    }
++    BN_set_negative(bn, value < 0);
++    return bn;
++}
++
++static int test_signed_mod_replace_ab(int n)
++{
++    BIGNUM *a = NULL, *b = NULL, *c = NULL, *d = NULL;
++    int st = 0;
++
++    if (!TEST_ptr(a = set_signed_bn(signed_mod_tests[n].n))
++            || !TEST_ptr(b = set_signed_bn(signed_mod_tests[n].divisor))
++            || !TEST_ptr(c = set_signed_bn(signed_mod_tests[n].result))
++            || !TEST_ptr(d = set_signed_bn(signed_mod_tests[n].remainder)))
++        goto err;
++
++    if (TEST_true(BN_div(a, b, a, b, ctx))
++            && TEST_BN_eq(a, c)
++            && TEST_BN_eq(b, d))
++        st = 1;
++ err:
++    BN_free(a);
++    BN_free(b);
++    BN_free(c);
++    BN_free(d);
++    return st;
++}
++
++static int test_signed_mod_replace_ba(int n)
++{
++    BIGNUM *a = NULL, *b = NULL, *c = NULL, *d = NULL;
++    int st = 0;
++
++    if (!TEST_ptr(a = set_signed_bn(signed_mod_tests[n].n))
++            || !TEST_ptr(b = set_signed_bn(signed_mod_tests[n].divisor))
++            || !TEST_ptr(c = set_signed_bn(signed_mod_tests[n].result))
++            || !TEST_ptr(d = set_signed_bn(signed_mod_tests[n].remainder)))
++        goto err;
++
++    if (TEST_true(BN_div(b, a, a, b, ctx))
++            && TEST_BN_eq(b, c)
++            && TEST_BN_eq(a, d))
++        st = 1;
++ err:
++    BN_free(a);
++    BN_free(b);
++    BN_free(c);
++    BN_free(d);
++    return st;
++}
++
+@@ -329,2 +398,4 @@ static int test_mod(void)
+-                && TEST_true(BN_sub(e, e, c))
+-                && TEST_BN_eq_zero(e)))
++                && TEST_BN_eq(e, c)
++                && TEST_true(BN_mul(c, d, b, ctx))
++                && TEST_true(BN_add(d, c, e))
++                && TEST_BN_eq(d, a)))
+@@ -2761,0 +2833,2 @@ int setup_tests(void)
++        ADD_ALL_TESTS(test_signed_mod_replace_ab, OSSL_NELEM(signed_mod_tests));
++        ADD_ALL_TESTS(test_signed_mod_replace_ba, OSSL_NELEM(signed_mod_tests));
+diff --git a/test/clienthellotest.c b/test/clienthellotest.c
+index 8ae1e4d9c6..ee32b5e2c5 100644
+--- a/test/clienthellotest.c
++++ b/test/clienthellotest.c
+@@ -2 +2 @@
+- * Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2015-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -47,0 +48,2 @@ static const char *sessionfile = NULL;
++/* ASCII 'O' = 79 = 0x4F = EBCDIC '|'*/
++#ifdef CHARSET_EBCDIC
+@@ -49,3 +51,7 @@ static const char alpn_prots[] =
+-    "0123456789012345678901234567890123456789012345678901234567890123456789"
+-    "0123456789012345678901234567890123456789012345678901234567890123456789"
+-    "01234567890123456789";
++    "|1234567890123456789012345678901234567890123456789012345678901234567890123456789"
++    "|1234567890123456789012345678901234567890123456789012345678901234567890123456789";
++#else
++static const char alpn_prots[] =
++    "O1234567890123456789012345678901234567890123456789012345678901234567890123456789"
++    "O1234567890123456789012345678901234567890123456789012345678901234567890123456789";
++#endif
+diff --git a/test/ectest.c b/test/ectest.c
+index 9bdbf70afb..bd3c4d8cad 100644
+--- a/test/ectest.c
++++ b/test/ectest.c
+@@ -2 +2 @@
+- * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2001-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -1127 +1127,50 @@ err:
+-# endif
++
++static int hybrid_point_encoding_test(void)
++{
++    BIGNUM *x = NULL, *y = NULL;
++    EC_GROUP *group = NULL;
++    EC_POINT *point = NULL;
++    unsigned char *buf = NULL;
++    size_t len;
++    int r = 0;
++
++    if (!TEST_true(BN_dec2bn(&x, "0"))
++        || !TEST_true(BN_dec2bn(&y, "1"))
++        || !TEST_ptr(group = EC_GROUP_new_by_curve_name(NID_sect571k1))
++        || !TEST_ptr(point = EC_POINT_new(group))
++        || !TEST_true(EC_POINT_set_affine_coordinates(group, point, x, y, NULL))
++        || !TEST_size_t_ne(0, (len = EC_POINT_point2oct(group,
++                                                        point,
++                                                        POINT_CONVERSION_HYBRID,
++                                                        NULL,
++                                                        0,
++                                                        NULL)))
++        || !TEST_ptr(buf = OPENSSL_malloc(len))
++        || !TEST_size_t_eq(len, EC_POINT_point2oct(group,
++                                                   point,
++                                                   POINT_CONVERSION_HYBRID,
++                                                   buf,
++                                                   len,
++                                                   NULL)))
++        goto err;
++
++    r = 1;
++
++    /* buf contains a valid hybrid point, check that we can decode it. */
++    if (!TEST_true(EC_POINT_oct2point(group, point, buf, len, NULL)))
++        r = 0;
++
++    /* Flip the y_bit and verify that the invalid encoding is rejected. */
++    buf[0] ^= 1;
++    if (!TEST_false(EC_POINT_oct2point(group, point, buf, len, NULL)))
++        r = 0;
++
++err:
++    BN_free(x);
++    BN_free(y);
++    EC_GROUP_free(group);
++    EC_POINT_free(point);
++    OPENSSL_free(buf);
++    return r;
++}
++#endif
+@@ -2197,0 +2247 @@ int setup_tests(void)
++    ADD_TEST(hybrid_point_encoding_test);
+diff --git a/test/evp_extra_test.c b/test/evp_extra_test.c
+index a74f6332ac..3eea4b0fba 100644
+--- a/test/evp_extra_test.c
++++ b/test/evp_extra_test.c
+@@ -2 +2 @@
+- * Copyright 2015-2019 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2015-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -322,0 +323,90 @@ static const unsigned char pExampleECParamDER[] = {
++static const unsigned char kCFBDefaultKey[] = {
++    0x2B, 0x7E, 0x15, 0x16, 0x28, 0xAE, 0xD2, 0xA6, 0xAB, 0xF7, 0x15, 0x88,
++    0x09, 0xCF, 0x4F, 0x3C
++};
++
++static const unsigned char kGCMDefaultKey[32] = { 0 };
++
++static const unsigned char kGCMResetKey[] = {
++    0xfe, 0xff, 0xe9, 0x92, 0x86, 0x65, 0x73, 0x1c, 0x6d, 0x6a, 0x8f, 0x94,
++    0x67, 0x30, 0x83, 0x08, 0xfe, 0xff, 0xe9, 0x92, 0x86, 0x65, 0x73, 0x1c,
++    0x6d, 0x6a, 0x8f, 0x94, 0x67, 0x30, 0x83, 0x08
++};
++
++static const unsigned char iCFBIV[] = {
++    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B,
++    0x0C, 0x0D, 0x0E, 0x0F
++};
++
++static const unsigned char iGCMDefaultIV[12] = { 0 };
++
++static const unsigned char iGCMResetIV1[] = {
++    0xca, 0xfe, 0xba, 0xbe, 0xfa, 0xce, 0xdb, 0xad
++};
++
++static const unsigned char iGCMResetIV2[] = {
++    0xca, 0xfe, 0xba, 0xbe, 0xfa, 0xce, 0xdb, 0xad, 0xde, 0xca, 0xf8, 0x88
++};
++
++static const unsigned char cfbPlaintext[] = {
++    0x6B, 0xC1, 0xBE, 0xE2, 0x2E, 0x40, 0x9F, 0x96, 0xE9, 0x3D, 0x7E, 0x11,
++    0x73, 0x93, 0x17, 0x2A
++};
++
++static const unsigned char gcmDefaultPlaintext[16] = { 0 };
++
++static const unsigned char gcmResetPlaintext[] = {
++    0xd9, 0x31, 0x32, 0x25, 0xf8, 0x84, 0x06, 0xe5, 0xa5, 0x59, 0x09, 0xc5,
++    0xaf, 0xf5, 0x26, 0x9a, 0x86, 0xa7, 0xa9, 0x53, 0x15, 0x34, 0xf7, 0xda,
++    0x2e, 0x4c, 0x30, 0x3d, 0x8a, 0x31, 0x8a, 0x72, 0x1c, 0x3c, 0x0c, 0x95,
++    0x95, 0x68, 0x09, 0x53, 0x2f, 0xcf, 0x0e, 0x24, 0x49, 0xa6, 0xb5, 0x25,
++    0xb1, 0x6a, 0xed, 0xf5, 0xaa, 0x0d, 0xe6, 0x57, 0xba, 0x63, 0x7b, 0x39
++};
++
++static const unsigned char cfbCiphertext[] = {
++    0x3B, 0x3F, 0xD9, 0x2E, 0xB7, 0x2D, 0xAD, 0x20, 0x33, 0x34, 0x49, 0xF8,
++    0xE8, 0x3C, 0xFB, 0x4A
++};
++
++static const unsigned char gcmDefaultCiphertext[] = {
++    0xce, 0xa7, 0x40, 0x3d, 0x4d, 0x60, 0x6b, 0x6e, 0x07, 0x4e, 0xc5, 0xd3,
++    0xba, 0xf3, 0x9d, 0x18
++};
++
++static const unsigned char gcmResetCiphertext1[] = {
++    0xc3, 0x76, 0x2d, 0xf1, 0xca, 0x78, 0x7d, 0x32, 0xae, 0x47, 0xc1, 0x3b,
++    0xf1, 0x98, 0x44, 0xcb, 0xaf, 0x1a, 0xe1, 0x4d, 0x0b, 0x97, 0x6a, 0xfa,
++    0xc5, 0x2f, 0xf7, 0xd7, 0x9b, 0xba, 0x9d, 0xe0, 0xfe, 0xb5, 0x82, 0xd3,
++    0x39, 0x34, 0xa4, 0xf0, 0x95, 0x4c, 0xc2, 0x36, 0x3b, 0xc7, 0x3f, 0x78,
++    0x62, 0xac, 0x43, 0x0e, 0x64, 0xab, 0xe4, 0x99, 0xf4, 0x7c, 0x9b, 0x1f
++};
++
++static const unsigned char gcmResetCiphertext2[] = {
++    0x52, 0x2d, 0xc1, 0xf0, 0x99, 0x56, 0x7d, 0x07, 0xf4, 0x7f, 0x37, 0xa3,
++    0x2a, 0x84, 0x42, 0x7d, 0x64, 0x3a, 0x8c, 0xdc, 0xbf, 0xe5, 0xc0, 0xc9,
++    0x75, 0x98, 0xa2, 0xbd, 0x25, 0x55, 0xd1, 0xaa, 0x8c, 0xb0, 0x8e, 0x48,
++    0x59, 0x0d, 0xbb, 0x3d, 0xa7, 0xb0, 0x8b, 0x10, 0x56, 0x82, 0x88, 0x38,
++    0xc5, 0xf6, 0x1e, 0x63, 0x93, 0xba, 0x7a, 0x0a, 0xbc, 0xc9, 0xf6, 0x62
++};
++
++static const unsigned char gcmAAD[] = {
++    0xfe, 0xed, 0xfa, 0xce, 0xde, 0xad, 0xbe, 0xef, 0xfe, 0xed, 0xfa, 0xce,
++    0xde, 0xad, 0xbe, 0xef, 0xab, 0xad, 0xda, 0xd2
++};
++
++static const unsigned char gcmDefaultTag[] = {
++    0xd0, 0xd1, 0xc8, 0xa7, 0x99, 0x99, 0x6b, 0xf0, 0x26, 0x5b, 0x98, 0xb5,
++    0xd4, 0x8a, 0xb9, 0x19
++};
++
++static const unsigned char gcmResetTag1[] = {
++    0x3a, 0x33, 0x7d, 0xbf, 0x46, 0xa7, 0x92, 0xc4, 0x5e, 0x45, 0x49, 0x13,
++    0xfe, 0x2e, 0xa8, 0xf2
++};
++
++static const unsigned char gcmResetTag2[] = {
++    0x76, 0xfc, 0x6e, 0xce, 0x0f, 0x4e, 0x17, 0x68, 0xcd, 0xdf, 0x88, 0x53,
++    0xbb, 0x2d, 0x55, 0x1b
++};
++
++
+@@ -332,0 +423,488 @@ typedef struct APK_DATA_st {
++typedef struct {
++    const char *cipher;
++    const unsigned char *key;
++    const unsigned char *iv;
++    const unsigned char *input;
++    const unsigned char *expected;
++    const unsigned char *tag;
++    size_t ivlen; /* 0 if we do not need to set a specific IV len */
++    size_t inlen;
++    size_t expectedlen;
++    size_t taglen;
++    int keyfirst;
++    int initenc;
++    int finalenc;
++} EVP_INIT_TEST_st;
++
++static const EVP_INIT_TEST_st evp_init_tests[] = {
++    {
++        "aes-128-cfb", kCFBDefaultKey, iCFBIV, cfbPlaintext,
++        cfbCiphertext, NULL, 0, sizeof(cfbPlaintext), sizeof(cfbCiphertext),
++        0, 1, 0, 1
++    },
++    {
++        "aes-256-gcm", kGCMDefaultKey, iGCMDefaultIV, gcmDefaultPlaintext,
++        gcmDefaultCiphertext, gcmDefaultTag, sizeof(iGCMDefaultIV),
++        sizeof(gcmDefaultPlaintext), sizeof(gcmDefaultCiphertext),
++        sizeof(gcmDefaultTag), 1, 0, 1
++    },
++    {
++        "aes-128-cfb", kCFBDefaultKey, iCFBIV, cfbPlaintext,
++        cfbCiphertext, NULL, 0, sizeof(cfbPlaintext), sizeof(cfbCiphertext),
++        0, 0, 0, 1
++    },
++    {
++        "aes-256-gcm", kGCMDefaultKey, iGCMDefaultIV, gcmDefaultPlaintext,
++        gcmDefaultCiphertext, gcmDefaultTag, sizeof(iGCMDefaultIV),
++        sizeof(gcmDefaultPlaintext), sizeof(gcmDefaultCiphertext),
++        sizeof(gcmDefaultTag), 0, 0, 1
++    },
++    {
++        "aes-128-cfb", kCFBDefaultKey, iCFBIV, cfbCiphertext,
++        cfbPlaintext, NULL, 0, sizeof(cfbCiphertext), sizeof(cfbPlaintext),
++        0, 1, 1, 0
++    },
++    {
++        "aes-256-gcm", kGCMDefaultKey, iGCMDefaultIV, gcmDefaultCiphertext,
++        gcmDefaultPlaintext, gcmDefaultTag, sizeof(iGCMDefaultIV),
++        sizeof(gcmDefaultCiphertext), sizeof(gcmDefaultPlaintext),
++        sizeof(gcmDefaultTag), 1, 1, 0
++    },
++    {
++        "aes-128-cfb", kCFBDefaultKey, iCFBIV, cfbCiphertext,
++        cfbPlaintext, NULL, 0, sizeof(cfbCiphertext), sizeof(cfbPlaintext),
++        0, 0, 1, 0
++    },
++    {
++        "aes-256-gcm", kGCMDefaultKey, iGCMDefaultIV, gcmDefaultCiphertext,
++        gcmDefaultPlaintext, gcmDefaultTag, sizeof(iGCMDefaultIV),
++        sizeof(gcmDefaultCiphertext), sizeof(gcmDefaultPlaintext),
++        sizeof(gcmDefaultTag), 0, 1, 0
++    }
++};
++
++static int evp_init_seq_set_iv(EVP_CIPHER_CTX *ctx, const EVP_INIT_TEST_st *t)
++{
++    int res = 0;
++
++    if (t->ivlen != 0) {
++        if (!TEST_true(EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, t->ivlen, NULL)))
++            goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, NULL, NULL, NULL, t->iv, -1)))
++        goto err;
++    res = 1;
++ err:
++    return res;
++}
++
++/*
++ * Test step-wise cipher initialization via EVP_CipherInit_ex where the
++ * arguments are given one at a time and a final adjustment to the enc
++ * parameter sets the correct operation.
++ */
++static int test_evp_init_seq(int idx)
++{
++    int outlen1, outlen2;
++    int testresult = 0;
++    unsigned char outbuf[1024];
++    unsigned char tag[16];
++    const EVP_INIT_TEST_st *t = &evp_init_tests[idx];
++    EVP_CIPHER_CTX *ctx = NULL;
++    const EVP_CIPHER *type = NULL;
++    size_t taglen = sizeof(tag);
++    char *errmsg = NULL;
++
++    ctx = EVP_CIPHER_CTX_new();
++    if (ctx == NULL) {
++        errmsg = "CTX_ALLOC";
++        goto err;
++    }
++    if (!TEST_ptr(type = EVP_get_cipherbyname(t->cipher))) {
++        errmsg = "GET_CIPHERBYNAME";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, type, NULL, NULL, NULL, t->initenc))) {
++        errmsg = "EMPTY_ENC_INIT";
++        goto err;
++    }
++    if (!TEST_true(EVP_CIPHER_CTX_set_padding(ctx, 0))) {
++        errmsg = "PADDING";
++        goto err;
++    }
++    if (t->keyfirst && !TEST_true(EVP_CipherInit_ex(ctx, NULL, NULL, t->key, NULL, -1))) {
++        errmsg = "KEY_INIT (before iv)";
++        goto err;
++    }
++    if (!evp_init_seq_set_iv(ctx, t)) {
++        errmsg = "IV_INIT";
++        goto err;
++    }
++    if (t->keyfirst == 0 &&  !TEST_true(EVP_CipherInit_ex(ctx, NULL, NULL, t->key, NULL, -1))) {
++        errmsg = "KEY_INIT (after iv)";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, NULL, NULL, NULL, NULL, t->finalenc))) {
++        errmsg = "FINAL_ENC_INIT";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherUpdate(ctx, outbuf, &outlen1, t->input, t->inlen))) {
++        errmsg = "CIPHER_UPDATE";
++        goto err;
++    }
++    if (t->finalenc == 0 && t->tag != NULL) {
++        /* Set expected tag */
++        if (!TEST_true(EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_SET_TAG,
++                                           t->taglen, (void *)t->tag))) {
++            errmsg = "SET_TAG";
++            goto err;
++        }
++    }
++    if (!TEST_true(EVP_CipherFinal_ex(ctx, outbuf + outlen1, &outlen2))) {
++        errmsg = "CIPHER_FINAL";
++        goto err;
++    }
++    if (!TEST_mem_eq(t->expected, t->expectedlen, outbuf, outlen1 + outlen2)) {
++        errmsg = "WRONG_RESULT";
++        goto err;
++    }
++    if (t->finalenc != 0 && t->tag != NULL) {
++        if (!TEST_true(EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, taglen, tag))) {
++            errmsg = "GET_TAG";
++            goto err;
++        }
++        if (!TEST_mem_eq(t->tag, t->taglen, tag, taglen)) {
++            errmsg = "TAG_ERROR";
++            goto err;
++        }
++    }
++    testresult = 1;
++ err:
++    if (errmsg != NULL)
++        TEST_info("evp_init_test %d: %s", idx, errmsg);
++    EVP_CIPHER_CTX_free(ctx);
++    return testresult;
++}
++
++typedef struct {
++    const unsigned char *input;
++    const unsigned char *expected;
++    size_t inlen;
++    size_t expectedlen;
++    int enc;
++} EVP_RESET_TEST_st;
++
++static const EVP_RESET_TEST_st evp_reset_tests[] = {
++    {
++        cfbPlaintext, cfbCiphertext,
++        sizeof(cfbPlaintext), sizeof(cfbCiphertext), 1
++    },
++    {
++        cfbCiphertext, cfbPlaintext,
++        sizeof(cfbCiphertext), sizeof(cfbPlaintext), 0
++    }
++};
++
++/*
++ * Test a reset of a cipher via EVP_CipherInit_ex after the cipher has already
++ * been used.
++ */
++static int test_evp_reset(int idx)
++{
++    const EVP_RESET_TEST_st *t = &evp_reset_tests[idx];
++    int outlen1, outlen2;
++    int testresult = 0;
++    unsigned char outbuf[1024];
++    EVP_CIPHER_CTX *ctx = NULL;
++    const EVP_CIPHER *type = NULL;
++    char *errmsg = NULL;
++
++    if (!TEST_ptr(ctx = EVP_CIPHER_CTX_new())) {
++        errmsg = "CTX_ALLOC";
++        goto err;
++    }
++    if (!TEST_ptr(type = EVP_get_cipherbyname("aes-128-cfb"))) {
++        errmsg = "GET_CIPHERBYNAME";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, type, NULL, kCFBDefaultKey, iCFBIV, t->enc))) {
++        errmsg = "CIPHER_INIT";
++        goto err;
++    }
++    if (!TEST_true(EVP_CIPHER_CTX_set_padding(ctx, 0))) {
++        errmsg = "PADDING";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherUpdate(ctx, outbuf, &outlen1, t->input, t->inlen))) {
++        errmsg = "CIPHER_UPDATE";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherFinal_ex(ctx, outbuf + outlen1, &outlen2))) {
++        errmsg = "CIPHER_FINAL";
++        goto err;
++    }
++    if (!TEST_mem_eq(t->expected, t->expectedlen, outbuf, outlen1 + outlen2)) {
++        errmsg = "WRONG_RESULT";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, NULL, NULL, NULL, NULL, -1))) {
++        errmsg = "CIPHER_REINIT";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherUpdate(ctx, outbuf, &outlen1, t->input, t->inlen))) {
++        errmsg = "CIPHER_UPDATE (reinit)";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherFinal_ex(ctx, outbuf + outlen1, &outlen2))) {
++        errmsg = "CIPHER_FINAL (reinit)";
++        goto err;
++    }
++    if (!TEST_mem_eq(t->expected, t->expectedlen, outbuf, outlen1 + outlen2)) {
++        errmsg = "WRONG_RESULT (reinit)";
++        goto err;
++    }
++    testresult = 1;
++ err:
++    if (errmsg != NULL)
++        TEST_info("test_evp_reset %d: %s", idx, errmsg);
++    EVP_CIPHER_CTX_free(ctx);
++    return testresult;
++}
++
++typedef struct {
++    const unsigned char *iv1;
++    const unsigned char *iv2;
++    const unsigned char *expected1;
++    const unsigned char *expected2;
++    const unsigned char *tag1;
++    const unsigned char *tag2;
++    size_t ivlen1;
++    size_t ivlen2;
++    size_t expectedlen1;
++    size_t expectedlen2;
++} TEST_GCM_IV_REINIT_st;
++
++static const TEST_GCM_IV_REINIT_st gcm_reinit_tests[] = {
++    {
++        iGCMResetIV1, iGCMResetIV2, gcmResetCiphertext1, gcmResetCiphertext2,
++        gcmResetTag1, gcmResetTag2, sizeof(iGCMResetIV1), sizeof(iGCMResetIV2),
++        sizeof(gcmResetCiphertext1), sizeof(gcmResetCiphertext2)
++    },
++    {
++        iGCMResetIV2, iGCMResetIV1, gcmResetCiphertext2, gcmResetCiphertext1,
++        gcmResetTag2, gcmResetTag1, sizeof(iGCMResetIV2), sizeof(iGCMResetIV1),
++        sizeof(gcmResetCiphertext2), sizeof(gcmResetCiphertext1)
++    }
++};
++
++static int test_gcm_reinit(int idx)
++{
++    int outlen1, outlen2, outlen3;
++    int testresult = 0;
++    unsigned char outbuf[1024];
++    unsigned char tag[16];
++    const TEST_GCM_IV_REINIT_st *t = &gcm_reinit_tests[idx];
++    EVP_CIPHER_CTX *ctx = NULL;
++    const EVP_CIPHER *type = NULL;
++    size_t taglen = sizeof(tag);
++    char *errmsg = NULL;
++
++    if (!TEST_ptr(ctx = EVP_CIPHER_CTX_new())) {
++        errmsg = "CTX_ALLOC";
++        goto err;
++    }
++    if (!TEST_ptr(type = EVP_get_cipherbyname("aes-256-gcm"))) {
++        errmsg = "GET_CIPHERBYNAME";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, type, NULL, NULL, NULL, 1))) {
++        errmsg = "ENC_INIT";
++        goto err;
++    }
++    if (!TEST_true(EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, t->ivlen1, NULL))) {
++        errmsg = "SET_IVLEN1";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, NULL, NULL, kGCMResetKey, t->iv1, 1))) {
++        errmsg = "SET_IV1";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherUpdate(ctx, NULL, &outlen3, gcmAAD, sizeof(gcmAAD)))) {
++        errmsg = "AAD1";
++        goto err;
++    }
++    EVP_CIPHER_CTX_set_padding(ctx, 0);
++    if (!TEST_true(EVP_CipherUpdate(ctx, outbuf, &outlen1, gcmResetPlaintext,
++                                    sizeof(gcmResetPlaintext)))) {
++        errmsg = "CIPHER_UPDATE1";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherFinal_ex(ctx, outbuf + outlen1, &outlen2))) {
++        errmsg = "CIPHER_FINAL1";
++        goto err;
++    }
++    if (!TEST_mem_eq(t->expected1, t->expectedlen1, outbuf, outlen1 + outlen2)) {
++        errmsg = "WRONG_RESULT1";
++        goto err;
++    }
++    if (!TEST_true(EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, taglen, tag))) {
++        errmsg = "GET_TAG1";
++        goto err;
++    }
++    if (!TEST_mem_eq(t->tag1, taglen, tag, taglen)) {
++        errmsg = "TAG_ERROR1";
++        goto err;
++    }
++    /* Now reinit */
++    if (!TEST_true(EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, t->ivlen2, NULL))) {
++        errmsg = "SET_IVLEN2";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, NULL, NULL, NULL, t->iv2, -1))) {
++        errmsg = "SET_IV2";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherUpdate(ctx, NULL, &outlen3, gcmAAD, sizeof(gcmAAD)))) {
++        errmsg = "AAD2";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherUpdate(ctx, outbuf, &outlen1, gcmResetPlaintext,
++                                    sizeof(gcmResetPlaintext)))) {
++        errmsg = "CIPHER_UPDATE2";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherFinal_ex(ctx, outbuf + outlen1, &outlen2))) {
++        errmsg = "CIPHER_FINAL2";
++        goto err;
++    }
++    if (!TEST_mem_eq(t->expected2, t->expectedlen2, outbuf, outlen1 + outlen2)) {
++        errmsg = "WRONG_RESULT2";
++        goto err;
++    }
++    if (!TEST_true(EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, taglen, tag))) {
++        errmsg = "GET_TAG2";
++        goto err;
++    }
++    if (!TEST_mem_eq(t->tag2, taglen, tag, taglen)) {
++        errmsg = "TAG_ERROR2";
++        goto err;
++    }
++    testresult = 1;
++ err:
++    if (errmsg != NULL)
++        TEST_info("evp_init_test %d: %s", idx, errmsg);
++    EVP_CIPHER_CTX_free(ctx);
++    return testresult;
++}
++
++typedef struct {
++    const char *cipher;
++    int enc;
++} EVP_UPDATED_IV_TEST_st;
++
++static const EVP_UPDATED_IV_TEST_st evp_updated_iv_tests[] = {
++    {
++        "aes-128-cfb", 1
++    },
++    {
++        "aes-128-cfb", 0
++    },
++    {
++        "aes-128-cfb1", 1
++    },
++    {
++        "aes-128-cfb1", 0
++    },
++    {
++        "aes-128-cfb128", 1
++    },
++    {
++        "aes-128-cfb128", 0
++    },
++    {
++        "aes-128-cfb8", 1
++    },
++    {
++        "aes-128-cfb8", 0
++    },
++    {
++        "aes-128-ofb", 1
++    },
++    {
++        "aes-128-ofb", 0
++    },
++    {
++        "aes-128-ctr", 1
++    },
++    {
++        "aes-128-ctr", 0
++    },
++    {
++        "aes-128-cbc", 1
++    },
++    {
++        "aes-128-cbc", 0
++    }
++};
++
++/*
++ * Test that the IV in the context is updated during a crypto operation for CFB
++ * and OFB.
++ */
++static int test_evp_updated_iv(int idx)
++{
++    const EVP_UPDATED_IV_TEST_st *t = &evp_updated_iv_tests[idx];
++    int outlen1, outlen2;
++    int testresult = 0;
++    unsigned char outbuf[1024];
++    EVP_CIPHER_CTX *ctx = NULL;
++    const EVP_CIPHER *type = NULL;
++    const unsigned char *updated_iv;
++    int iv_len;
++    char *errmsg = NULL;
++
++    if (!TEST_ptr(ctx = EVP_CIPHER_CTX_new())) {
++        errmsg = "CTX_ALLOC";
++        goto err;
++    }
++    if ((type = EVP_get_cipherbyname(t->cipher)) == NULL) {
++        TEST_info("cipher %s not supported, skipping", t->cipher);
++        goto ok;
++    }
++    if (!TEST_true(EVP_CipherInit_ex(ctx, type, NULL, kCFBDefaultKey, iCFBIV, t->enc))) {
++        errmsg = "CIPHER_INIT";
++        goto err;
++    }
++    if (!TEST_true(EVP_CIPHER_CTX_set_padding(ctx, 0))) {
++        errmsg = "PADDING";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherUpdate(ctx, outbuf, &outlen1, cfbPlaintext, sizeof(cfbPlaintext)))) {
++        errmsg = "CIPHER_UPDATE";
++        goto err;
++    }
++    if (!TEST_ptr(updated_iv = EVP_CIPHER_CTX_iv(ctx))) {
++        errmsg = "CIPHER_CTX_IV";
++        goto err;
++    }
++    if (!TEST_true(iv_len = EVP_CIPHER_CTX_iv_length(ctx))) {
++        errmsg = "CIPHER_CTX_IV_LEN";
++        goto err;
++    }
++    if (!TEST_mem_ne(iCFBIV, sizeof(iCFBIV), updated_iv, iv_len)) {
++        errmsg = "IV_NOT_UPDATED";
++        goto err;
++    }
++    if (!TEST_true(EVP_CipherFinal_ex(ctx, outbuf + outlen1, &outlen2))) {
++        errmsg = "CIPHER_FINAL";
++        goto err;
++    }
++ ok:
++    testresult = 1;
++ err:
++    if (errmsg != NULL)
++        TEST_info("test_evp_updated_iv %d: %s", idx, errmsg);
++    EVP_CIPHER_CTX_free(ctx);
++    return testresult;
++}
++
+@@ -820,0 +1399 @@ static struct keys_st {
++#ifndef OPENSSL_NO_POLY1305
+@@ -822,0 +1402,2 @@ static struct keys_st {
++#endif
++#ifndef OPENSSL_NO_SIPHASH
+@@ -824,0 +1406 @@ static struct keys_st {
++#endif
+@@ -854 +1436 @@ static int test_set_get_raw_keys_int(int tst, int pub)
+-    if (keys[tst].pub == NULL)
++    if (pub && keys[tst].pub == NULL)
+@@ -859,0 +1442 @@ static int test_set_get_raw_keys_int(int tst, int pub)
++#ifndef OPENSSL_NO_EC
+@@ -865,0 +1449,3 @@ static int test_set_get_raw_keys_int(int tst, int pub)
++#else
++        return 1;
++#endif
+@@ -875,0 +1462 @@ static int test_set_get_raw_keys_int(int tst, int pub)
++            || !TEST_int_eq(EVP_PKEY_cmp(pkey, pkey), 1)
+@@ -1211,0 +1799,5 @@ int setup_tests(void)
++    ADD_ALL_TESTS(test_evp_init_seq, OSSL_NELEM(evp_init_tests));
++    ADD_ALL_TESTS(test_evp_reset, OSSL_NELEM(evp_reset_tests));
++    ADD_ALL_TESTS(test_gcm_reinit, OSSL_NELEM(gcm_reinit_tests));
++    ADD_ALL_TESTS(test_evp_updated_iv, OSSL_NELEM(evp_updated_iv_tests));
++
+diff --git a/test/rsa_test.c b/test/rsa_test.c
+index be6db02941..15e8767a2e 100644
+--- a/test/rsa_test.c
++++ b/test/rsa_test.c
+@@ -309 +308,0 @@ static int test_rsa_oaep(int idx)
+-    unsigned char ctext[256];
+@@ -331,2 +330,2 @@ static int test_rsa_oaep(int idx)
+-        ctext[n] ^= 1;
+-        num = RSA_private_decrypt(clen, ctext, ptext, key,
++        ctext_ex[n] ^= 1;
++        num = RSA_private_decrypt(clen, ctext_ex, ptext, key,
+@@ -336 +335 @@ static int test_rsa_oaep(int idx)
+-        ctext[n] ^= 1;
++        ctext_ex[n] ^= 1;
+@@ -341 +340 @@ static int test_rsa_oaep(int idx)
+-        num = RSA_private_decrypt(n, ctext, ptext, key,
++        num = RSA_private_decrypt(n, ctext_ex, ptext, key,
+diff --git a/test/sm2_internal_test.c b/test/sm2_internal_test.c
+index 2bb73947ff..18b1407c97 100644
+--- a/test/sm2_internal_test.c
++++ b/test/sm2_internal_test.c
+@@ -2 +2 @@
+- * Copyright 2017-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -188 +188 @@ static int test_sm2_crypt(const EC_GROUP *group,
+-    if (!TEST_true(sm2_plaintext_size(key, digest, ctext_len, &ptext_len))
++    if (!TEST_true(sm2_plaintext_size(ctext, ctext_len, &ptext_len))
+diff --git a/test/sslapitest.c b/test/sslapitest.c
+index 4a27ee1ba2..d311bb2ad3 100644
+--- a/test/sslapitest.c
++++ b/test/sslapitest.c
+@@ -2 +2 @@
+- * Copyright 2016-2020 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2016-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -19,0 +20 @@
++#include <openssl/x509v3.h>
+@@ -1829 +1830,2 @@ static int execute_test_ssl_bio(int pop_ssl, bio_change_t change_bio)
+-        if (!TEST_ptr(membio2 = BIO_new(BIO_s_mem())))
++        if (!TEST_ptr(membio2 = BIO_new(BIO_s_mem()))) {
++            ssl = NULL;
+@@ -1830,0 +1833 @@ static int execute_test_ssl_bio(int pop_ssl, bio_change_t change_bio)
++        }
+@@ -6715,0 +6719,112 @@ end:
++/*
++ * Test that setting an ALPN does not violate RFC
++ */
++static int test_set_alpn(void)
++{
++    SSL_CTX *ctx = NULL;
++    SSL *ssl = NULL;
++    int testresult = 0;
++
++    unsigned char bad0[] = { 0x00, 'b', 'a', 'd' };
++    unsigned char good[] = { 0x04, 'g', 'o', 'o', 'd' };
++    unsigned char bad1[] = { 0x01, 'b', 'a', 'd' };
++    unsigned char bad2[] = { 0x03, 'b', 'a', 'd', 0x00};
++    unsigned char bad3[] = { 0x03, 'b', 'a', 'd', 0x01, 'b', 'a', 'd'};
++    unsigned char bad4[] = { 0x03, 'b', 'a', 'd', 0x06, 'b', 'a', 'd'};
++
++    /* Create an initial SSL_CTX with no certificate configured */
++    ctx = SSL_CTX_new(TLS_server_method());
++    if (!TEST_ptr(ctx))
++        goto end;
++
++    /* the set_alpn functions return 0 (false) on success, non-zero (true) on failure */
++    if (!TEST_false(SSL_CTX_set_alpn_protos(ctx, NULL, 2)))
++        goto end;
++    if (!TEST_false(SSL_CTX_set_alpn_protos(ctx, good, 0)))
++        goto end;
++    if (!TEST_false(SSL_CTX_set_alpn_protos(ctx, good, sizeof(good))))
++        goto end;
++    if (!TEST_true(SSL_CTX_set_alpn_protos(ctx, good, 1)))
++        goto end;
++    if (!TEST_true(SSL_CTX_set_alpn_protos(ctx, bad0, sizeof(bad0))))
++        goto end;
++    if (!TEST_true(SSL_CTX_set_alpn_protos(ctx, bad1, sizeof(bad1))))
++        goto end;
++    if (!TEST_true(SSL_CTX_set_alpn_protos(ctx, bad2, sizeof(bad2))))
++        goto end;
++    if (!TEST_true(SSL_CTX_set_alpn_protos(ctx, bad3, sizeof(bad3))))
++        goto end;
++    if (!TEST_true(SSL_CTX_set_alpn_protos(ctx, bad4, sizeof(bad4))))
++        goto end;
++
++    ssl = SSL_new(ctx);
++    if (!TEST_ptr(ssl))
++        goto end;
++
++    if (!TEST_false(SSL_set_alpn_protos(ssl, NULL, 2)))
++        goto end;
++    if (!TEST_false(SSL_set_alpn_protos(ssl, good, 0)))
++        goto end;
++    if (!TEST_false(SSL_set_alpn_protos(ssl, good, sizeof(good))))
++        goto end;
++    if (!TEST_true(SSL_set_alpn_protos(ssl, good, 1)))
++        goto end;
++    if (!TEST_true(SSL_set_alpn_protos(ssl, bad0, sizeof(bad0))))
++        goto end;
++    if (!TEST_true(SSL_set_alpn_protos(ssl, bad1, sizeof(bad1))))
++        goto end;
++    if (!TEST_true(SSL_set_alpn_protos(ssl, bad2, sizeof(bad2))))
++        goto end;
++    if (!TEST_true(SSL_set_alpn_protos(ssl, bad3, sizeof(bad3))))
++        goto end;
++    if (!TEST_true(SSL_set_alpn_protos(ssl, bad4, sizeof(bad4))))
++        goto end;
++
++    testresult = 1;
++
++end:
++    SSL_free(ssl);
++    SSL_CTX_free(ctx);
++    return testresult;
++}
++
++static int test_inherit_verify_param(void)
++{
++    int testresult = 0;
++
++    SSL_CTX *ctx = NULL;
++    X509_VERIFY_PARAM *cp = NULL;
++    SSL *ssl = NULL;
++    X509_VERIFY_PARAM *sp = NULL;
++    int hostflags = X509_CHECK_FLAG_NEVER_CHECK_SUBJECT;
++
++    ctx = SSL_CTX_new(TLS_server_method());
++    if (!TEST_ptr(ctx))
++        goto end;
++
++    cp = SSL_CTX_get0_param(ctx);
++    if (!TEST_ptr(cp))
++        goto end;
++    if (!TEST_int_eq(X509_VERIFY_PARAM_get_hostflags(cp), 0))
++        goto end;
++
++    X509_VERIFY_PARAM_set_hostflags(cp, hostflags);
++
++    ssl = SSL_new(ctx);
++    if (!TEST_ptr(ssl))
++        goto end;
++
++    sp = SSL_get0_param(ssl);
++    if (!TEST_ptr(sp))
++        goto end;
++    if (!TEST_int_eq(X509_VERIFY_PARAM_get_hostflags(sp), hostflags))
++        goto end;
++
++    testresult = 1;
++
++ end:
++    SSL_free(ssl);
++    SSL_CTX_free(ctx);
++
++    return testresult;
++}
+@@ -6842,0 +6958,2 @@ int setup_tests(void)
++    ADD_TEST(test_set_alpn);
++    ADD_TEST(test_inherit_verify_param);
+diff --git a/test/x509_time_test.c b/test/x509_time_test.c
+index b6fd38a5c5..93a5b07565 100644
+--- a/test/x509_time_test.c
++++ b/test/x509_time_test.c
+@@ -2 +2 @@
+- * Copyright 2017-2018 The OpenSSL Project Authors. All Rights Reserved.
++ * Copyright 2017-2021 The OpenSSL Project Authors. All Rights Reserved.
+@@ -333,4 +333,6 @@ static int test_x509_time(int idx)
+-        if (!TEST_str_eq((const char *)t->data,
+-                    x509_format_tests[idx].expected_string)) {
+-            TEST_info("test_x509_time(%d) failed: expected_string %s, got %s\n",
+-                    idx, x509_format_tests[idx].expected_string, t->data);
++        if (!TEST_mem_eq((const char *)t->data, t->length,
++                    x509_format_tests[idx].expected_string,
++                    strlen(x509_format_tests[idx].expected_string))) {
++            TEST_info("test_x509_time(%d) failed: expected_string %s, got %.*s\n",
++                    idx, x509_format_tests[idx].expected_string, t->length,
++                    t->data);

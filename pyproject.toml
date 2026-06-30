@@ -1,0 +1,9 @@
+[project]
+name = "project-nest"
+version = "0.1.0"
+description = "Necessity-guided security patch recovery from entangled commits"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

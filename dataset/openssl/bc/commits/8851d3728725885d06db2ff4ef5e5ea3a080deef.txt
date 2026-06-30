@@ -1,0 +1,40 @@
+From 8851d3728725885d06db2ff4ef5e5ea3a080deef Mon Sep 17 00:00:00 2001
+From: Bernd Edlinger <bernd.edlinger@hotmail.de>
+Date: Sun, 31 Mar 2019 12:00:16 +0200
+Subject: [PATCH] Fix the allocation size in EVP_OpenInit and PEM_SignFinal
+
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8620)
+
+(cherry picked from commit 8cf85d489978c384a3f193fb7cb25469e0559f27)
+---
+ crypto/evp/p_open.c   | 2 +-
+ crypto/pem/pem_sign.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/evp/p_open.c b/crypto/evp/p_open.c
+index f2976f8a994ae..7dcb95b2c38ea 100644
+--- a/crypto/evp/p_open.c
++++ b/crypto/evp/p_open.c
+@@ -40,7 +40,7 @@ int EVP_OpenInit(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *type,
+     }
+ 
+     size = EVP_PKEY_size(priv);
+-    key = OPENSSL_malloc(size + 2);
++    key = OPENSSL_malloc(size);
+     if (key == NULL) {
+         /* ERROR */
+         EVPerr(EVP_F_EVP_OPENINIT, ERR_R_MALLOC_FAILURE);
+diff --git a/crypto/pem/pem_sign.c b/crypto/pem/pem_sign.c
+index 9662eb14dbc9d..06fce45e7c09f 100644
+--- a/crypto/pem/pem_sign.c
++++ b/crypto/pem/pem_sign.c
+@@ -31,7 +31,7 @@ int PEM_SignFinal(EVP_MD_CTX *ctx, unsigned char *sigret,
+     int i, ret = 0;
+     unsigned int m_len;
+ 
+-    m = OPENSSL_malloc(EVP_PKEY_size(pkey) + 2);
++    m = OPENSSL_malloc(EVP_PKEY_size(pkey));
+     if (m == NULL) {
+         PEMerr(PEM_F_PEM_SIGNFINAL, ERR_R_MALLOC_FAILURE);
+         goto err;

@@ -1,0 +1,28 @@
+From deab38a4638bf0728bcdf4c161618818b5557573 Mon Sep 17 00:00:00 2001
+From: FdaSilvaYY <fdasilvayy@gmail.com>
+Date: Wed, 17 Oct 2018 22:30:32 +0200
+Subject: [PATCH] Doc: fix reference to deprecated methods.
+
+Reviewed-by: Paul Yang <yang.yang@baishancloud.com>
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+(Merged from https://github.com/openssl/openssl/pull/7705)
+
+(cherry picked from commit 56bc3ea0a49b8aa99a4b031e7cb48ea87fe28e2d)
+---
+ doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod b/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod
+index 9b448db664e17..7a4bb3427027e 100644
+--- a/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod
++++ b/doc/man3/SSL_CTX_set_tlsext_ticket_key_cb.pod
+@@ -38,7 +38,7 @@ ticket information or it starts a full TLS handshake to create a new session
+ ticket.
+ 
+ Before the callback function is started I<ctx> and I<hctx> have been
+-initialised with EVP_CIPHER_CTX_init and HMAC_CTX_init respectively.
++initialised with L<EVP_CIPHER_CTX_reset(3)> and L<HMAC_CTX_reset(3)> respectively.
+ 
+ For new sessions tickets, when the client doesn't present a session ticket, or
+ an attempted retrieval of the ticket failed, or a renew option was indicated,

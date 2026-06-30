@@ -1,0 +1,66 @@
+From 998dbb98ad27c7ad2cf2fe8a4950546690b57680 Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Tue, 23 Aug 2011 09:00:24 +0000
+Subject: [PATCH] - support <br/> in the middle of input - fixed "<br>" lookup
+ (eliminates the need in " <br/>" hacks) - fixed maximum length for
+ unbreakable input - fixed space lookup (allows a space at column 77 to break
+ a line)
+
+---
+ docs/xsls/changes.xsls | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/docs/xsls/changes.xsls b/docs/xsls/changes.xsls
+index 0004616921..c6c31f4281 100644
+--- a/docs/xsls/changes.xsls
++++ b/docs/xsls/changes.xsls
+@@ -64,10 +64,16 @@ X:template para(prefix) = "para" {
+ X:template wrap(text, prefix) {
+     X:if "$text" {
+         X:var offset = {
+-            X:if "starts-with($text, concat($br, ' '))" {
+-                !{string-length($br) + 2}
+-            } else {
+-                1
++            X:choose {
++                X:when "starts-with($text, concat($br, ' '))" {
++                    !{string-length($br) + 2}
++                }
++                X:when "starts-with($text, $br)" {
++                    !{string-length($br) + 1}
++                }
++                X:otherwise {
++                    1
++                }
+             }
+         }
+ 
+@@ -89,20 +95,23 @@ X:template wrap(text, prefix) {
+ 
+ 
+ X:template length(text, prefix, length) {
+-    X:var break = "substring-before(substring($text, 1, $length - $prefix),
++    X:var break = "substring-before(substring($text, 1,
++                                    $length - $prefix + string-length($br)),
+                                     $br)"
+ 
+     X:choose {
+         X:when "$break" { !{string-length($break)} }
+ 
+-        X:when "$length = 0" { !{$max} }
++        X:when "$length = 0" { !{$max - $prefix} }
+ 
+-        X:when "string-length($text) + $prefix &lt;= $length
+-                or substring($text, $length - $prefix, 1) = ' '"
+-        {
++        X:when "string-length($text) + $prefix &lt;= $length" {
+             !{$length - $prefix}
+         }
+ 
++        X:when "substring($text, $length - $prefix + 1, 1) = ' '" {
++            !{$length - $prefix + 1}
++        }
++
+         X:otherwise {
+             !length(text = "$text", prefix = "$prefix", length = "$length - 1")
+         }

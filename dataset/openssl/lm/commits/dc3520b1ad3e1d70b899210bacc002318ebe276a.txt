@@ -1,0 +1,40 @@
+From dc3520b1ad3e1d70b899210bacc002318ebe276a Mon Sep 17 00:00:00 2001
+From: Bernd Edlinger <bernd.edlinger@hotmail.de>
+Date: Fri, 27 Aug 2021 13:11:39 +0200
+Subject: [PATCH] Fix the "Out of memory" EVP KDF scrypt test
+
+This test did not really execute, since usually
+the OPENSSL_malloc(0) will fail and prevent the
+execution of the KDF.
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/16446)
+---
+ test/evp_test.c                          | 2 +-
+ test/recipes/30-test_evp_data/evpkdf.txt | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/test/evp_test.c b/test/evp_test.c
+index abb51384e877b..d4cca6dbcb36f 100644
+--- a/test/evp_test.c
++++ b/test/evp_test.c
+@@ -1777,7 +1777,7 @@ static int kdf_test_run(EVP_TEST *t)
+     unsigned char *got = NULL;
+     size_t got_len = expected->output_len;
+ 
+-    if (!TEST_ptr(got = OPENSSL_malloc(got_len))) {
++    if (!TEST_ptr(got = OPENSSL_malloc(got_len == 0 ? 1 : got_len))) {
+         t->err = "INTERNAL_ERROR";
+         goto err;
+     }
+diff --git a/test/recipes/30-test_evp_data/evpkdf.txt b/test/recipes/30-test_evp_data/evpkdf.txt
+index 9a6cc28385367..8fe0df39720c8 100644
+--- a/test/recipes/30-test_evp_data/evpkdf.txt
++++ b/test/recipes/30-test_evp_data/evpkdf.txt
+@@ -301,5 +301,5 @@ Ctrl.salt = salt:SodiumChloride
+ Ctrl.N = N:1048576
+ Ctrl.r = r:8
+ Ctrl.p = p:1
+-Result = INTERNAL_ERROR
++Result = KDF_MISMATCH
+ 

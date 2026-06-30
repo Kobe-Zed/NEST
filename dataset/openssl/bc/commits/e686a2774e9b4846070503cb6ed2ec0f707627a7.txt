@@ -1,0 +1,30 @@
+From e686a2774e9b4846070503cb6ed2ec0f707627a7 Mon Sep 17 00:00:00 2001
+From: x753 <PrimaryInfinity@gmail.com>
+Date: Thu, 28 Mar 2019 21:31:36 -0400
+Subject: [PATCH] Fixed typo in enc.c warning
+
+"warning: iv not use by this cipher" -> "warning: iv not used by this cipher"
+CLA: trivial
+
+Reviewed-by: Tim Hudson <tjh@openssl.org>
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8608)
+
+(cherry picked from commit 9c119bc6b54f4851898134db28c2a01947b5efba)
+---
+ apps/enc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/apps/enc.c b/apps/enc.c
+index 8e5a57d3e5d74..012d6c8382885 100644
+--- a/apps/enc.c
++++ b/apps/enc.c
+@@ -500,7 +500,7 @@ int enc_main(int argc, char **argv)
+         if (hiv != NULL) {
+             int siz = EVP_CIPHER_iv_length(cipher);
+             if (siz == 0) {
+-                BIO_printf(bio_err, "warning: iv not use by this cipher\n");
++                BIO_printf(bio_err, "warning: iv not used by this cipher\n");
+             } else if (!set_hex(hiv, iv, siz)) {
+                 BIO_printf(bio_err, "invalid hex iv value\n");
+                 goto end;

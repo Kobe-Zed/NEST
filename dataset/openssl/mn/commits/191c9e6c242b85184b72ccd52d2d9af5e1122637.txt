@@ -1,0 +1,30 @@
+From 191c9e6c242b85184b72ccd52d2d9af5e1122637 Mon Sep 17 00:00:00 2001
+From: Thomas1664 <46387399+Thomas1664@users.noreply.github.com>
+Date: Thu, 20 Jan 2022 10:02:59 +0100
+Subject: [PATCH] Correct return type for BIO_ptr_ctrl
+
+Fixes #17549
+CLA: trivial
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17636)
+
+(cherry picked from commit 984cc9a0284ee4800862aa305f9f178827baf459)
+---
+ doc/man3/BIO_ctrl.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/BIO_ctrl.pod b/doc/man3/BIO_ctrl.pod
+index 2e438c3ce9528..a87abc7994d59 100644
+--- a/doc/man3/BIO_ctrl.pod
++++ b/doc/man3/BIO_ctrl.pod
+@@ -16,7 +16,7 @@ BIO_get_info_callback, BIO_set_info_callback, BIO_info_cb
+ 
+  long BIO_ctrl(BIO *bp, int cmd, long larg, void *parg);
+  long BIO_callback_ctrl(BIO *b, int cmd, BIO_info_cb *cb);
+- char *BIO_ptr_ctrl(BIO *bp, int cmd, long larg);
++ void *BIO_ptr_ctrl(BIO *bp, int cmd, long larg);
+  long BIO_int_ctrl(BIO *bp, int cmd, long larg, int iarg);
+ 
+  int BIO_reset(BIO *b);

@@ -1,0 +1,136 @@
+{
+  "aggregate": {
+    "cases": 10,
+    "precision": 0.40959474270603097,
+    "recall": 0.8940748367742568,
+    "f1": 0.5206144550199154,
+    "exact_boundary_match": 0.1,
+    "bloated_patch": 0.9,
+    "fragmented_patch": 0.9,
+    "predicted": 16751,
+    "gold": 4186,
+    "true_positive": 3859
+  },
+  "cases": [
+    {
+      "case_id": "linux",
+      "precision": 0.6167279411764706,
+      "recall": 0.8345771144278606,
+      "f1": 0.7093023255813954,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 1088,
+      "gold": 804,
+      "true_positive": 671
+    },
+    {
+      "case_id": "nginx",
+      "precision": 0.019907100199071003,
+      "recall": 0.49586776859504134,
+      "f1": 0.03827751196172249,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 3014,
+      "gold": 121,
+      "true_positive": 60
+    },
+    {
+      "case_id": "ab",
+      "precision": 0.17201283079390536,
+      "recall": 0.9720543806646526,
+      "f1": 0.2923007040654099,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 7482,
+      "gold": 1324,
+      "true_positive": 1287
+    },
+    {
+      "case_id": "bc",
+      "precision": 0.39842983316977426,
+      "recall": 0.918552036199095,
+      "f1": 0.5557837097878164,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 1019,
+      "gold": 442,
+      "true_positive": 406
+    },
+    {
+      "case_id": "gh",
+      "precision": 0.23811563169164882,
+      "recall": 0.9553264604810997,
+      "f1": 0.381213575591361,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 2335,
+      "gold": 582,
+      "true_positive": 556
+    },
+    {
+      "case_id": "kl",
+      "precision": 0.5328310010764262,
+      "recall": 0.99,
+      "f1": 0.6927921623512946,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 929,
+      "gold": 500,
+      "true_positive": 495
+    },
+    {
+      "case_id": "lm",
+      "precision": 0.5894988066825776,
+      "recall": 0.9250936329588015,
+      "f1": 0.7201166180758017,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 419,
+      "gold": 267,
+      "true_positive": 247
+    },
+    {
+      "case_id": "mn",
+      "precision": 0.21481481481481482,
+      "recall": 0.9354838709677419,
+      "f1": 0.3493975903614458,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 270,
+      "gold": 62,
+      "true_positive": 58
+    },
+    {
+      "case_id": "no",
+      "precision": 0.3136094674556213,
+      "recall": 0.9137931034482759,
+      "f1": 0.4669603524229075,
+      "exact_boundary_match": 0.0,
+      "bloated_patch": 1.0,
+      "fragmented_patch": 1.0,
+      "predicted": 169,
+      "gold": 58,
+      "true_positive": 53
+    },
+    {
+      "case_id": "pq",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_boundary_match": 1.0,
+      "bloated_patch": 0.0,
+      "fragmented_patch": 0.0,
+      "predicted": 26,
+      "gold": 26,
+      "true_positive": 26
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+From 5dcfd143e1409b0915875f9dcbbba253db41b138 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Wed, 13 Feb 2019 04:21:59 +0100
+Subject: [PATCH] Ensure configured module specific and application specific
+ defines are used
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8220)
+
+(cherry picked from commit 2fce15b58b2502a614529707eb45b6e5cac4eb15)
+---
+ Configurations/unix-Makefile.tmpl | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/Configurations/unix-Makefile.tmpl b/Configurations/unix-Makefile.tmpl
+index 288b79202a739..1292053546f5f 100644
+--- a/Configurations/unix-Makefile.tmpl
++++ b/Configurations/unix-Makefile.tmpl
+@@ -260,8 +260,8 @@ LIB_CPPFLAGS={- our $lib_cppflags =
+                 join(' ', $target{lib_cppflags} || (),
+                           $target{shared_cppflag} || (),
+                           (map { '-D'.$_ }
+-                               @{$config{lib_defines}},
+-                               @{$config{shared_defines}}),
++                               @{$config{lib_defines} || ()},
++                               @{$config{shared_defines} || ()}),
+                           @{$config{lib_cppflags}},
+                           @{$config{shared_cppflag}});
+                 join(' ', $lib_cppflags,
+@@ -285,6 +285,9 @@ LIB_LDFLAGS={- join(' ', $target{shared_ldflag} || (),
+ LIB_EX_LIBS=$(CNF_EX_LIBS) $(EX_LIBS)
+ DSO_CPPFLAGS={- join(' ', $target{dso_cppflags} || (),
+                           $target{module_cppflags} || (),
++                          (map { '-D'.$_ }
++                               @{$config{dso_defines} || ()},
++                               @{$config{module_defines} || ()}),
+                           @{$config{dso_cppflags}},
+                           @{$config{module_cppflags}},
+                           '$(CNF_CPPFLAGS)', '$(CPPFLAGS)') -}
+@@ -305,6 +308,7 @@ DSO_LDFLAGS={- join(' ', $target{dso_ldflags} || (),
+                          '$(CNF_LDFLAGS)', '$(LDFLAGS)') -}
+ DSO_EX_LIBS=$(CNF_EX_LIBS) $(EX_LIBS)
+ BIN_CPPFLAGS={- join(' ', $target{bin_cppflags} || (),
++                          (map { '-D'.$_ } @{$config{bin_defines} || ()}),
+                           @{$config{bin_cppflags}},
+                           '$(CNF_CPPFLAGS)', '$(CPPFLAGS)') -}
+ BIN_CFLAGS={- join(' ', $target{bin_cflags} || (),

@@ -1,0 +1,52 @@
+From f46eafd6532426e9d93dc44045390ba96055fe10 Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Wed, 10 Aug 2011 12:30:19 +0000
+Subject: [PATCH] - Replaced explicit link to bugtracker with a support link  
+ (which will soon link to Trac).
+
+- Commented out reference to non-existing nginx.conf(5).
+---
+ docs/man/nginx.8 | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/docs/man/nginx.8 b/docs/man/nginx.8
+index e89fda431b..aba20c1a3c 100644
+--- a/docs/man/nginx.8
++++ b/docs/man/nginx.8
+@@ -177,26 +177,25 @@ Test configuration file
+ .Pa ~/mynginx.conf
+ with global directives for PID and quantity of worker processes.
+ .Sh SEE ALSO
+-.Xr nginx.conf 5
++.\"Xr nginx.conf 5
++.\"Pp
++Documentation at
++.Pa http://nginx.org/
++and
++.Pa http://sysoev.ru/nginx/ .
++.Pp
++For questions and technical support, please refer to
++.Pa http://nginx.org/en/support.html .
+ .Sh HISTORY
+ Development of
+ .Nm
+ started in 2002, with the first public release on October 4, 2004.
+ .Sh AUTHORS
++.An -nosplit
+ .An Igor Sysoev Aq igor@sysoev.ru
+ .Pp
+-Documentation available on
+-.Pa http://nginx.org/
+-and
+-.Pa http://sysoev.ru/nginx/ .
+-.Pp
+ This manual page was written by
+-.An -nosplit
+ .An Sergey A. Osokin Aq osa@FreeBSD.org.ru
+ as a result of compilation of many
+ .Nm
+ documents all over the world.
+-.Sh BUGS
+-Please report using
+-.Pa http://trac.nginx.org/
+-if you found one.

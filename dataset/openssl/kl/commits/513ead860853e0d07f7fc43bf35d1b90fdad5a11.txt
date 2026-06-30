@@ -1,0 +1,31 @@
+From 513ead860853e0d07f7fc43bf35d1b90fdad5a11 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Thu, 22 Apr 2021 14:37:40 +0200
+Subject: [PATCH] Don't remove $(TARFILE) when cleaning
+
+This file is outside the source tree, so we have no business removing
+it.  This is especially concerning if that was the tarball the user
+had to create the source tree.
+
+Fixes #14981
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/14985)
+
+(cherry picked from commit f58f7ec9397de7b752aa547e2677933559a657db)
+---
+ Configurations/unix-Makefile.tmpl | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/Configurations/unix-Makefile.tmpl b/Configurations/unix-Makefile.tmpl
+index 41648c952667f..66617d6f4f90f 100644
+--- a/Configurations/unix-Makefile.tmpl
++++ b/Configurations/unix-Makefile.tmpl
+@@ -523,7 +523,6 @@ clean: libclean
+ 	$(RM) -r test/test-runs
+ 	$(RM) openssl.pc libcrypto.pc libssl.pc
+ 	-$(RM) `find . -type l \! -name '.*' -print`
+-	$(RM) $(TARFILE)
+ 
+ distclean: clean
+ 	$(RM) configdata.pm

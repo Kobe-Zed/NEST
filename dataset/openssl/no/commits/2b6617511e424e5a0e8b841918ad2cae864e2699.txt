@@ -1,0 +1,28 @@
+From 2b6617511e424e5a0e8b841918ad2cae864e2699 Mon Sep 17 00:00:00 2001
+From: "Dr. Matthias St. Pierre" <matthias.st.pierre@ncp-e.com>
+Date: Mon, 28 Mar 2022 19:26:46 +0200
+Subject: [PATCH] err: fix indentation of preprocessor directive
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17975)
+---
+ crypto/err/err.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crypto/err/err.c b/crypto/err/err.c
+index d03f8e3658b6b..7af598fb81203 100644
+--- a/crypto/err/err.c
++++ b/crypto/err/err.c
+@@ -78,9 +78,9 @@ static ERR_STRING_DATA ERR_str_functs[] = {
+     {ERR_PACK(0, SYS_F_BIND, 0), "bind"},
+     {ERR_PACK(0, SYS_F_LISTEN, 0), "listen"},
+     {ERR_PACK(0, SYS_F_ACCEPT, 0), "accept"},
+-# ifdef OPENSSL_SYS_WINDOWS
++#ifdef OPENSSL_SYS_WINDOWS
+     {ERR_PACK(0, SYS_F_WSASTARTUP, 0), "WSAstartup"},
+-# endif
++#endif
+     {ERR_PACK(0, SYS_F_OPENDIR, 0), "opendir"},
+     {ERR_PACK(0, SYS_F_FREAD, 0), "fread"},
+     {ERR_PACK(0, SYS_F_GETADDRINFO, 0), "getaddrinfo"},

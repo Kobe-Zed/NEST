@@ -1,0 +1,45 @@
+From ca554c02df8fb207e346f07c70c5f4d3b84cdb1d Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Fri, 23 Nov 2018 18:53:32 +0100
+Subject: [PATCH] Avoid test_errstr in a cross compiled configuration
+
+There's too high a chance that the openssl app and perl get different
+messages for some error numbers.
+
+[extended tests]
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7699)
+
+(cherry picked from commit 0777de15ff09105593c7e778cf47f97a9144d273)
+---
+ test/recipes/02-test_errstr.t | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/test/recipes/02-test_errstr.t b/test/recipes/02-test_errstr.t
+index 3d806f02acdf3..745c3c0e72f50 100644
+--- a/test/recipes/02-test_errstr.t
++++ b/test/recipes/02-test_errstr.t
+@@ -9,6 +9,7 @@
+ use strict;
+ no strict 'refs';               # To be able to use strings as function refs
+ use OpenSSL::Test;
++use OpenSSL::Test::Utils;
+ use Errno qw(:POSIX);
+ use POSIX qw(strerror);
+ 
+@@ -22,6 +23,14 @@ use constant NUM_SYS_STR_REASONS => 127;
+ 
+ setup('test_errstr');
+ 
++# In a cross compiled situation, there are chances that our
++# application is linked against different C libraries than
++# perl, and may thereby get different error messages for the
++# same error.
++# The safest is not to test under such circumstances.
++plan skip_all => 'This is unsupported for cross compiled configurations'
++    if config('CROSS_COMPILE');
++
+ # These are POSIX error names, which Errno implements as functions
+ # (this is documented)
+ my @posix_errors = @{$Errno::EXPORT_TAGS{POSIX}};

@@ -1,0 +1,25 @@
+From 8b35838b44e83f323eaa5d7aeecc45c8e2321cf8 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Thu, 25 Nov 2021 08:58:21 +0100
+Subject: [PATCH] Fix faulty detail in BN_rand() manual
+
+Reviewed-by: Paul Dale <pauli@openssl.org>
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17131)
+---
+ doc/man3/BN_rand.pod | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/man3/BN_rand.pod b/doc/man3/BN_rand.pod
+index d57348e62b8cf..a183ff7db1eb1 100644
+--- a/doc/man3/BN_rand.pod
++++ b/doc/man3/BN_rand.pod
+@@ -38,7 +38,7 @@ the number will be set to 1, so that the product of two such random
+ numbers will always have 2*B<bits> length.
+ If B<bottom> is B<BN_RAND_BOTTOM_ODD>, the number will be odd; if it
+ is B<BN_RAND_BOTTOM_ANY> it can be odd or even.
+-If B<bits> is 1 then B<top> cannot also be B<BN_RAND_FLG_TOPTWO>.
++If B<bits> is 1 then B<top> cannot also be B<BN_RAND_TOP_TWO>.
+ 
+ BN_rand_range() generates a cryptographically strong pseudo-random
+ number B<rnd> in the range 0 E<lt>= B<rnd> E<lt> B<range>.

@@ -1,0 +1,65 @@
+From f123043faa15965c34947670ff3d3a7005d6bdb4 Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Tue, 22 Sep 2020 13:55:07 +0100
+Subject: [PATCH] Prepare for 1.1.1h release
+
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+---
+ CHANGES                    | 2 +-
+ NEWS                       | 2 +-
+ README                     | 2 +-
+ include/openssl/opensslv.h | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/CHANGES b/CHANGES
+index 150af73395c7d..7ea3d2b823222 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -7,7 +7,7 @@
+  https://github.com/openssl/openssl/commits/ and pick the appropriate
+  release branch.
+ 
+- Changes between 1.1.1g and 1.1.1h [xx XXX xxxx]
++ Changes between 1.1.1g and 1.1.1h [22 Sep 2020]
+ 
+   *) Certificates with explicit curve parameters are now disallowed in
+      verification chains if the X509_V_FLAG_X509_STRICT flag is used.
+diff --git a/NEWS b/NEWS
+index 47db6cbb5d4f6..5529a260e4e5f 100644
+--- a/NEWS
++++ b/NEWS
+@@ -5,7 +5,7 @@
+   This file gives a brief overview of the major changes between each OpenSSL
+   release. For more details please read the CHANGES file.
+ 
+-  Major changes between OpenSSL 1.1.1g and OpenSSL 1.1.1h [under development]
++  Major changes between OpenSSL 1.1.1g and OpenSSL 1.1.1h [22 Sep 2020]
+ 
+       o Disallow explicit curve parameters in verifications chains when
+         X509_V_FLAG_X509_STRICT is used
+diff --git a/README b/README
+index c7bf50c5205b7..0bcce5b487cbd 100644
+--- a/README
++++ b/README
+@@ -1,5 +1,5 @@
+ 
+- OpenSSL 1.1.1h-dev
++ OpenSSL 1.1.1h 22 Sep 2020
+ 
+  Copyright (c) 1998-2020 The OpenSSL Project
+  Copyright (c) 1995-1998 Eric A. Young, Tim J. Hudson
+diff --git a/include/openssl/opensslv.h b/include/openssl/opensslv.h
+index e6b5825b81ff2..7cf31d3625cce 100644
+--- a/include/openssl/opensslv.h
++++ b/include/openssl/opensslv.h
+@@ -39,8 +39,8 @@ extern "C" {
+  * (Prior to 0.9.5a beta1, a different scheme was used: MMNNFFRBB for
+  *  major minor fix final patch/beta)
+  */
+-# define OPENSSL_VERSION_NUMBER  0x10101080L
+-# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1h-dev  xx XXX xxxx"
++# define OPENSSL_VERSION_NUMBER  0x1010108fL
++# define OPENSSL_VERSION_TEXT    "OpenSSL 1.1.1h  22 Sep 2020"
+ 
+ /*-
+  * The macros below are to be used for shared library (.so, .dll, ...)

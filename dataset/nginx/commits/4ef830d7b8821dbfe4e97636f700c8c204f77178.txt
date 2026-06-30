@@ -1,0 +1,34 @@
+From 4ef830d7b8821dbfe4e97636f700c8c204f77178 Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Tue, 23 Aug 2011 13:35:02 +0000
+Subject: [PATCH] Removing incomplete draft documentation from release tarball
+ and zip.
+
+---
+ misc/GNUmakefile | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/misc/GNUmakefile b/misc/GNUmakefile
+index b103c282d1..9faf6bbc4d 100644
+--- a/misc/GNUmakefile
++++ b/misc/GNUmakefile
+@@ -34,6 +34,9 @@ release:
+ 
+ 	$(MAKE) -f docs/GNUmakefile changes
+ 
++	# delete incomplete draft documentation
++	rm -r $(TEMP)/$(NGINX)/html/http
++
+ 	rm -r $(TEMP)/$(NGINX)/docs
+ 	rm -r $(TEMP)/$(NGINX)/misc
+ 
+@@ -85,6 +88,9 @@ zip:
+ 	svn export -rHEAD contrib $(TEMP)/$(NGINX)/contrib/
+ 	svn export -rHEAD docs/html $(TEMP)/$(NGINX)/html/
+ 
++	# delete incomplete draft documentation
++	rm -r $(TEMP)/$(NGINX)/html/http
++
+ 	$(MAKE) -f docs/GNUmakefile changes
+ 
+ 	cp -p $(OBJS)/nginx.exe $(TEMP)/$(NGINX)

@@ -1,0 +1,29 @@
+From b09ceca2610410f2be67c3c41a92aa80d7952d50 Mon Sep 17 00:00:00 2001
+From: Maxim Dounin <mdounin@mdounin.ru>
+Date: Thu, 18 Aug 2011 15:52:00 +0000
+Subject: [PATCH] Fix body with request_body_in_single_buf.
+
+If there were preread data and request body was big enough first part
+of the request body was duplicated.
+
+See report here:
+http://mailman.nginx.org/pipermail/nginx/2011-July/027756.html
+---
+ src/http/ngx_http_request_body.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/http/ngx_http_request_body.c b/src/http/ngx_http_request_body.c
+index 57c201b9bb..03053c86a4 100644
+--- a/src/http/ngx_http_request_body.c
++++ b/src/http/ngx_http_request_body.c
+@@ -372,7 +372,9 @@ ngx_http_do_read_client_request_body(ngx_http_request_t *r)
+         }
+     }
+ 
+-    if (r->request_body_in_file_only && rb->bufs->next) {
++    if (rb->bufs->next
++        && (r->request_body_in_file_only || r->request_body_in_single_buf))
++    {
+         rb->bufs = rb->bufs->next;
+     }
+ 

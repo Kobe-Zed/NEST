@@ -1,0 +1,40 @@
+From c42be75569adf56defbe61ac46b14a70c684cd5e Mon Sep 17 00:00:00 2001
+From: Igor Sysoev <igor@sysoev.ru>
+Date: Wed, 3 Aug 2011 16:01:36 +0000
+Subject: [PATCH] removal of error message about %name log_format parameters,
+ they have been deleted long ago in 0.5.0-RELEASE
+
+---
+ src/http/modules/ngx_http_log_module.c | 19 -------------------
+ 1 file changed, 19 deletions(-)
+
+diff --git a/src/http/modules/ngx_http_log_module.c b/src/http/modules/ngx_http_log_module.c
+index e6a7fdbbfe..b2bfbf477a 100644
+--- a/src/http/modules/ngx_http_log_module.c
++++ b/src/http/modules/ngx_http_log_module.c
+@@ -1055,25 +1055,6 @@ ngx_http_log_compile_format(ngx_conf_t *cf, ngx_array_t *flushes,
+ 
+     for ( /* void */ ; s < args->nelts; s++) {
+ 
+-        for (i = 0; i < value[s].len; i++) {
+-            if (value[s].data[i] != '%') {
+-                continue;
+-            }
+-
+-            ch = value[s].data[i + 1];
+-
+-            if ((ch >= 'A' && ch <= 'Z')
+-                 || (ch >= 'a' && ch <= 'z')
+-                 || ch == '{')
+-            {
+-                ngx_conf_log_error(NGX_LOG_EMERG, cf, 0,
+-                     "the parameters in the \"%%name\" form are not supported, "
+-                     "use the \"$variable\" instead");
+-
+-                return NGX_CONF_ERROR;
+-            }
+-        }
+-
+         i = 0;
+ 
+         while (i < value[s].len) {

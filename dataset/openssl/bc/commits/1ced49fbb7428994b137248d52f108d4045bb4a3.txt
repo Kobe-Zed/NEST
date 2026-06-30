@@ -1,0 +1,49 @@
+From 1ced49fbb7428994b137248d52f108d4045bb4a3 Mon Sep 17 00:00:00 2001
+From: Joshua Lock <jlock@vmware.com>
+Date: Thu, 11 Apr 2019 15:38:56 +0100
+Subject: [PATCH] Further harmonisation of manual page HISTORY sections
+
+A couple of minor tweaks to match the style introduced in #7854:
+- BIO_connect: remove line break to make more grep friendly
+- SSL_CTX_new: harmoise the format of the HISTORY section
+
+Reviewed-by: Matthias St. Pierre <Matthias.St.Pierre@ncp-e.com>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+
+(cherry picked from commit 938e82f622eb04ebbfe534c79d234d0f6a0df035)
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8736)
+---
+ doc/man3/BIO_connect.pod | 4 ++--
+ doc/man3/SSL_CTX_new.pod | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/doc/man3/BIO_connect.pod b/doc/man3/BIO_connect.pod
+index ed2e533cf97f1..2766c3d6c5b70 100644
+--- a/doc/man3/BIO_connect.pod
++++ b/doc/man3/BIO_connect.pod
+@@ -102,8 +102,8 @@ L<BIO_ADDR(3)>
+ =head1 HISTORY
+ 
+ BIO_gethostname(), BIO_get_port(), BIO_get_host_ip(),
+-BIO_get_accept_socket() and BIO_accept() were deprecated in
+-OpenSSL 1.1.0.  Use the functions described above instead.
++BIO_get_accept_socket() and BIO_accept() were deprecated in OpenSSL 1.1.0.
++Use the functions described above instead.
+ 
+ =head1 COPYRIGHT
+ 
+diff --git a/doc/man3/SSL_CTX_new.pod b/doc/man3/SSL_CTX_new.pod
+index e21221574e802..df25a6f657fd9 100644
+--- a/doc/man3/SSL_CTX_new.pod
++++ b/doc/man3/SSL_CTX_new.pod
+@@ -203,7 +203,7 @@ removed in OpenSSL 1.1.0.
+ 
+ SSLv23_method(), SSLv23_server_method() and SSLv23_client_method()
+ were deprecated and the preferred TLS_method(), TLS_server_method()
+-and TLS_client_method() functions were introduced in OpenSSL 1.1.0.
++and TLS_client_method() functions were added in OpenSSL 1.1.0.
+ 
+ All version-specific methods were deprecated in OpenSSL 1.1.0.
+ 

@@ -1,0 +1,28 @@
+From 8c175d2d4f1fc630b5da8d4a5aeb85b21105a2b5 Mon Sep 17 00:00:00 2001
+From: Bernd Edlinger <bernd.edlinger@hotmail.de>
+Date: Fri, 21 Sep 2018 09:05:16 +0200
+Subject: [PATCH] Make ca command silently use default if .attr file does not
+ exist
+
+Reviewed-by: Nicola Tuveri <nic.tuv@gmail.com>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/7286)
+
+(cherry picked from commit ac454d8d4663e2fcf8a8437fab8aefd883091c37)
+---
+ apps/apps.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/apps/apps.c b/apps/apps.c
+index 653e3973e04da..79171d18852e7 100644
+--- a/apps/apps.c
++++ b/apps/apps.c
+@@ -1561,7 +1561,7 @@ CA_DB *load_index(const char *dbfile, DB_ATTR *db_attr)
+ #else
+     BIO_snprintf(buf, sizeof(buf), "%s-attr", dbfile);
+ #endif
+-    dbattr_conf = app_load_config(buf);
++    dbattr_conf = app_load_config_quiet(buf);
+ 
+     retdb = app_malloc(sizeof(*retdb), "new DB");
+     retdb->db = tmpdb;

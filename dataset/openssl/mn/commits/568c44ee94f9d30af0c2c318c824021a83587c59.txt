@@ -1,0 +1,31 @@
+From 568c44ee94f9d30af0c2c318c824021a83587c59 Mon Sep 17 00:00:00 2001
+From: Richard Levitte <levitte@openssl.org>
+Date: Thu, 10 Mar 2022 14:31:28 +0100
+Subject: [PATCH] Fix OPENSSL_ENGINES in Configurations/descrip.mms.tmpl
+
+Make its value an absolute path.
+
+This was already fixed in all other build file templates, but for some
+reason, not here.
+
+Reviewed-by: Tomas Mraz <tomas@openssl.org>
+Reviewed-by: Paul Dale <pauli@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/17865)
+---
+ Configurations/descrip.mms.tmpl | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/Configurations/descrip.mms.tmpl b/Configurations/descrip.mms.tmpl
+index 04c93222cce48..e1aecfafbce6e 100644
+--- a/Configurations/descrip.mms.tmpl
++++ b/Configurations/descrip.mms.tmpl
+@@ -438,7 +438,8 @@ test : tests
+         DEFINE SRCTOP {- sourcedir() -}
+         DEFINE BLDTOP {- builddir() -}
+         DEFINE RESULT_D {- builddir(qw(test test-runs)) -}
+-        DEFINE OPENSSL_ENGINES {- builddir("engines") -}
++        engines = F$PARSE("{- builddir("engines") -}","A.;",,,"syntax_only") - "A.;"
++        DEFINE OPENSSL_ENGINES 'engines'
+         DEFINE OPENSSL_DEBUG_MEMORY "on"
+         IF "$(VERBOSE)" .NES. "" THEN DEFINE VERBOSE "$(VERBOSE)"
+         $(PERL) {- sourcefile("test", "run_tests.pl") -} $(TESTS)

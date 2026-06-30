@@ -1,0 +1,36 @@
+From 9008dc9e38bc35541957eacebafac35912d20821 Mon Sep 17 00:00:00 2001
+From: Todd Short <tshort@akamai.com>
+Date: Wed, 26 May 2021 10:03:35 -0400
+Subject: [PATCH] Call SSLfatal when the generate_ticket_cb returns 0
+
+Otherwise, the state machine ends up being in a bad state:
+```
+SSL routines:write_state_machine:missing fatal:ssl/statem/statem.c:850:
+```
+
+Reviewed-by: Matt Caswell <matt@openssl.org>
+Reviewed-by: Ben Kaduk <kaduk@mit.edu>
+(Merged from https://github.com/openssl/openssl/pull/15485)
+---
+ ssl/statem/statem_srvr.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/ssl/statem/statem_srvr.c b/ssl/statem/statem_srvr.c
+index fec12f613004e..30d20f129729f 100644
+--- a/ssl/statem/statem_srvr.c
++++ b/ssl/statem/statem_srvr.c
+@@ -4139,9 +4139,12 @@ int tls_construct_new_session_ticket(SSL *s, WPACKET *pkt)
+     }
+ 
+     if (tctx->generate_ticket_cb != NULL &&
+-        tctx->generate_ticket_cb(s, tctx->ticket_cb_data) == 0)
++        tctx->generate_ticket_cb(s, tctx->ticket_cb_data) == 0) {
++        SSLfatal(s, SSL_AD_INTERNAL_ERROR,
++                 SSL_F_TLS_CONSTRUCT_NEW_SESSION_TICKET,
++                 ERR_R_INTERNAL_ERROR);
+         goto err;
+-
++    }
+     /*
+      * If we are using anti-replay protection then we behave as if
+      * SSL_OP_NO_TICKET is set - we are caching tickets anyway so there

@@ -1,0 +1,29 @@
+From 4045f688377df30bbb750696a1ef8c8ab2162393 Mon Sep 17 00:00:00 2001
+From: Nicola Tuveri <nic.tuv@gmail.com>
+Date: Sun, 24 Feb 2019 21:29:32 +0200
+Subject: [PATCH] Fix trivial typo in EVP_DigestVerifyInit doc
+
+(cherry picked from commit b3883f77df33989b0d4298ca9a21d8595dd9a8c9)
+
+Reviewed-by: Paul Yang <yang.yang@baishancloud.com>
+Reviewed-by: Matt Caswell <matt@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8319)
+---
+ doc/man3/EVP_DigestVerifyInit.pod | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/doc/man3/EVP_DigestVerifyInit.pod b/doc/man3/EVP_DigestVerifyInit.pod
+index 98a0987a3aaaf..9220d2b6d2cb9 100644
+--- a/doc/man3/EVP_DigestVerifyInit.pod
++++ b/doc/man3/EVP_DigestVerifyInit.pod
+@@ -28,8 +28,8 @@ EVP_PKEY_CTX of the verification operation will be written to B<*pctx>: this
+ can be used to set alternative verification options. Note that any existing
+ value in B<*pctx> is overwritten. The EVP_PKEY_CTX value returned must not be freed
+ directly by the application if B<ctx> is not assigned an EVP_PKEY_CTX value before
+-being passed to EVP_DigestSignInit() (which means the EVP_PKEY_CTX is created
+-inside EVP_DigestSignInit() and it will be freed automatically when the
++being passed to EVP_DigestVerifyInit() (which means the EVP_PKEY_CTX is created
++inside EVP_DigestVerifyInit() and it will be freed automatically when the
+ EVP_MD_CTX is freed).
+ 
+ No B<EVP_PKEY_CTX> will be created by EVP_DigsetSignInit() if the passed B<ctx>

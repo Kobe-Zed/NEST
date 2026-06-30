@@ -1,0 +1,57 @@
+From de4fb434c7f5fe7359dd9f57185bb98845d8e6f1 Mon Sep 17 00:00:00 2001
+From: Shigeki Ohtsu <ohtsu@ohtsu.org>
+Date: Wed, 7 Mar 2018 23:52:52 +0900
+Subject: [PATCH] deps: add s390 asm rules for OpenSSL-1.1.1
+
+Generate asm files with Makefile rules.
+
+From:
+- https://github.com/nodejs/node/commit/0d9a86c7cb3566b22becc656691282402f5026c0
+
+Reviewed-by: Bernd Edlinger <bernd.edlinger@hotmail.de>
+Reviewed-by: Richard Levitte <levitte@openssl.org>
+(Merged from https://github.com/openssl/openssl/pull/8351)
+---
+ crypto/chacha/build.info   | 2 ++
+ crypto/poly1305/build.info | 1 +
+ crypto/rc4/build.info      | 2 ++
+ 3 files changed, 5 insertions(+)
+
+diff --git a/crypto/chacha/build.info b/crypto/chacha/build.info
+index 02f8e518aeca9..e75ca72b67d4f 100644
+--- a/crypto/chacha/build.info
++++ b/crypto/chacha/build.info
+@@ -9,6 +9,8 @@ GENERATE[chacha-armv4.S]=asm/chacha-armv4.pl $(PERLASM_SCHEME)
+ INCLUDE[chacha-armv4.o]=..
+ GENERATE[chacha-armv8.S]=asm/chacha-armv8.pl $(PERLASM_SCHEME)
+ INCLUDE[chacha-armv8.o]=..
++GENERATE[chacha-s390x.S]=asm/chacha-s390x.pl $(PERLASM_SCHEME)
++INCLUDE[chacha-s390x.o]=..
+ 
+ BEGINRAW[Makefile(unix)]
+ ##### CHACHA assembler implementations
+diff --git a/crypto/poly1305/build.info b/crypto/poly1305/build.info
+index 631b32b8e099a..4e4dcca521f62 100644
+--- a/crypto/poly1305/build.info
++++ b/crypto/poly1305/build.info
+@@ -17,6 +17,7 @@ GENERATE[poly1305-armv8.S]=asm/poly1305-armv8.pl $(PERLASM_SCHEME)
+ INCLUDE[poly1305-armv8.o]=..
+ GENERATE[poly1305-mips.S]=asm/poly1305-mips.pl $(PERLASM_SCHEME)
+ INCLUDE[poly1305-mips.o]=..
++GENERATE[poly1305-s390x.S]=asm/poly1305-s390x.pl $(PERLASM_SCHEME)
+ 
+ BEGINRAW[Makefile(unix)]
+ {- $builddir -}/poly1305-%.S:	{- $sourcedir -}/asm/poly1305-%.pl
+diff --git a/crypto/rc4/build.info b/crypto/rc4/build.info
+index 46ee66b61c68a..913942b5e9800 100644
+--- a/crypto/rc4/build.info
++++ b/crypto/rc4/build.info
+@@ -11,6 +11,8 @@ GENERATE[rc4-md5-x86_64.s]=asm/rc4-md5-x86_64.pl $(PERLASM_SCHEME)
+ 
+ GENERATE[rc4-parisc.s]=asm/rc4-parisc.pl $(PERLASM_SCHEME)
+ 
++GENERATE[rc4-s390x.s]=asm/rc4-s390x.pl $(PERLASM_SCHEME)
++
+ BEGINRAW[Makefile]
+ # GNU make "catch all"
+ {- $builddir -}/rc4-%.s:	{- $sourcedir -}/asm/rc4-%.pl

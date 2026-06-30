@@ -1,0 +1,23 @@
+From 5a8a4bd20cd80675c35dfcfab4a0a2f41deadc44 Mon Sep 17 00:00:00 2001
+From: Ruslan Ermilov <ru@nginx.com>
+Date: Mon, 12 Sep 2011 09:48:33 +0000
+Subject: [PATCH] HTTP errors are now output as "code (text)".
+
+---
+ docs/xsls/content.xsls | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/docs/xsls/content.xsls b/docs/xsls/content.xsls
+index c6fe14e9fc..ddeeb8ef86 100644
+--- a/docs/xsls/content.xsls
++++ b/docs/xsls/content.xsls
+@@ -35,8 +35,7 @@ X:stylesheet {
+     X:template = "header" { <code> !!; </code> }
+ 
+     X:template = "http-error" {
+-        <i> X:text{&quot;} !{@text} X:text{&quot;} </i>
+-        X:text{ (} !{@code} X:text{)}
++        !{@code} X:text{ (} !{@text} X:text{)}
+     }
+ 
+     X:template = "link[@url]" { <a href="{@url}"> !!; </a> }

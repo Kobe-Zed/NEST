@@ -1,0 +1,98 @@
+From 46c853e03a797946326c030462d708e312f36c4a Mon Sep 17 00:00:00 2001
+From: Matt Caswell <matt@openssl.org>
+Date: Mon, 14 Jan 2019 11:22:42 +0000
+Subject: [PATCH] Check more return values in the SRP code
+
+Reviewed-by: Paul Dale <paul.dale@oracle.com>
+(Merged from https://github.com/openssl/openssl/pull/8019)
+
+(cherry picked from commit d63bde7827b0be1172f823baf25309b54aa87e0f)
+---
+ crypto/srp/srp_lib.c |  4 +++-
+ crypto/srp/srp_vfy.c | 19 ++++++++++++++++---
+ 2 files changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/crypto/srp/srp_lib.c b/crypto/srp/srp_lib.c
+index b97d630d37533..747da8813c499 100644
+--- a/crypto/srp/srp_lib.c
++++ b/crypto/srp/srp_lib.c
+@@ -26,6 +26,7 @@ static BIGNUM *srp_Calc_xy(const BIGNUM *x, const BIGNUM *y, const BIGNUM *N)
+     unsigned char *tmp = NULL;
+     int numN = BN_num_bytes(N);
+     BIGNUM *res = NULL;
++
+     if (x != N && BN_ucmp(x, N) >= 0)
+         return NULL;
+     if (y != N && BN_ucmp(y, N) >= 0)
+@@ -139,7 +140,8 @@ BIGNUM *SRP_Calc_x(const BIGNUM *s, const char *user, const char *pass)
+         || !EVP_DigestFinal_ex(ctxt, dig, NULL)
+         || !EVP_DigestInit_ex(ctxt, EVP_sha1(), NULL))
+         goto err;
+-    BN_bn2bin(s, cs);
++    if (BN_bn2bin(s, cs) < 0)
++        goto err;
+     if (!EVP_DigestUpdate(ctxt, cs, BN_num_bytes(s)))
+         goto err;
+ 
+diff --git a/crypto/srp/srp_vfy.c b/crypto/srp/srp_vfy.c
+index 1c405128c0351..f47f6d95cf1e9 100644
+--- a/crypto/srp/srp_vfy.c
++++ b/crypto/srp/srp_vfy.c
+@@ -598,10 +598,14 @@ char *SRP_create_verifier(const char *user, const char *pass, char **salt,
+         if ((len = t_fromb64(tmp, sizeof(tmp), N)) <= 0)
+             goto err;
+         N_bn_alloc = BN_bin2bn(tmp, len, NULL);
++        if (N_bn_alloc == NULL)
++            goto err;
+         N_bn = N_bn_alloc;
+         if ((len = t_fromb64(tmp, sizeof(tmp) ,g)) <= 0)
+             goto err;
+         g_bn_alloc = BN_bin2bn(tmp, len, NULL);
++        if (g_bn_alloc == NULL)
++            goto err;
+         g_bn = g_bn_alloc;
+         defgNid = "*";
+     } else {
+@@ -623,15 +627,19 @@ char *SRP_create_verifier(const char *user, const char *pass, char **salt,
+             goto err;
+         s = BN_bin2bn(tmp2, len, NULL);
+     }
++    if (s == NULL)
++        goto err;
+ 
+     if (!SRP_create_verifier_BN(user, pass, &s, &v, N_bn, g_bn))
+         goto err;
+ 
+-    BN_bn2bin(v, tmp);
++    if (BN_bn2bin(v, tmp) < 0)
++        goto err;
+     vfsize = BN_num_bytes(v) * 2;
+     if (((vf = OPENSSL_malloc(vfsize)) == NULL))
+         goto err;
+-    t_tob64(vf, tmp, BN_num_bytes(v));
++    if (!t_tob64(vf, tmp, BN_num_bytes(v)))
++        goto err;
+ 
+     if (*salt == NULL) {
+         char *tmp_salt;
+@@ -639,7 +647,10 @@ char *SRP_create_verifier(const char *user, const char *pass, char **salt,
+         if ((tmp_salt = OPENSSL_malloc(SRP_RANDOM_SALT_LEN * 2)) == NULL) {
+             goto err;
+         }
+-        t_tob64(tmp_salt, tmp2, SRP_RANDOM_SALT_LEN);
++        if (!t_tob64(tmp_salt, tmp2, SRP_RANDOM_SALT_LEN)) {
++            OPENSSL_free(tmp_salt);
++            goto err;
++        }
+         *salt = tmp_salt;
+     }
+ 
+@@ -686,6 +697,8 @@ int SRP_create_verifier_BN(const char *user, const char *pass, BIGNUM **salt,
+             goto err;
+ 
+         salttmp = BN_bin2bn(tmp2, SRP_RANDOM_SALT_LEN, NULL);
++        if (salttmp == NULL)
++            goto err;
+     } else {
+         salttmp = *salt;
+     }
